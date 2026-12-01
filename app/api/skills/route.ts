@@ -39,6 +39,10 @@ const SKILLS: Record<string, { nome: string; liberar: (email: string) => Liberac
       };
     },
   },
+  "guia-stack-startup": {
+    nome: "guia da stack de startup no Claude Code",
+    liberar: () => ({}),
+  },
   "mvp-plan-agent": {
     nome: "mvp-plan-agent, skill de especificação de produto para o Claude Code",
     liberar: (email) => {
