@@ -40,23 +40,23 @@ function Codigo({ texto }: { texto: string }) {
 
 const http = (nome: string, url: string) => `claude mcp add --scope user --transport http ${nome} ${url}`;
 
-type Item = { nome: string; papel: string; como: string; comando?: string; windows?: string };
+type Item = { nome: string; site: string; serve: string; precisa: string; papel: string; como: string; comando?: string; windows?: string };
 const BASE: Item[] = [
-  { nome: "Claude Code", papel: "Escreve o código", como: "Instale, abra o terminal na pasta do projeto, digite claude e entre na sua conta.", comando: "curl -fsSL https://claude.ai/install.sh | bash", windows: "irm https://claude.ai/install.ps1 | iex" },
-  { nome: "GitHub", papel: "Guarda todas as versões", como: "Instale a ferramenta oficial do GitHub e depois rode gh auth login. O Claude Code passa a usá-la sozinho.", comando: "brew install gh", windows: "winget install --id GitHub.cli" },
-  { nome: "Supabase", papel: "Banco de dados e backend", como: "Ele cria tabelas, roda consultas e lê os logs do projeto.", comando: http("supabase", "https://mcp.supabase.com/mcp") },
+  { nome: "Claude Code", site: "https://claude.com/product/claude-code", serve: "É o agente de programação da Anthropic. Ele entende o seu código inteiro, edita os arquivos, roda os comandos e testa o que fez.", precisa: "É quem constrói o produto. Você descreve em português o que o app precisa fazer, e as outras 12 ferramentas são ligadas nele para que faça o trabalho completo, e não só escreva código.", papel: "Escreve o código", como: "Instale, abra o terminal na pasta do projeto, digite claude e entre na sua conta.", comando: "curl -fsSL https://claude.ai/install.sh | bash", windows: "irm https://claude.ai/install.ps1 | iex" },
+  { nome: "GitHub", site: "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git", serve: "Guarda o seu projeto na nuvem e registra o histórico de tudo o que mudou, em cima do Git, que controla as versões.", precisa: "Se o agente quebrar algo, você volta para a versão que funcionava. Também é de onde a Vercel pega o código para publicar, e onde um sócio ou programador entra depois.", papel: "Guarda todas as versões", como: "Instale a ferramenta oficial do GitHub e depois rode gh auth login. O Claude Code passa a usá-la sozinho.", comando: "brew install gh", windows: "winget install --id GitHub.cli" },
+  { nome: "Supabase", site: "https://supabase.com", serve: "É o backend do app, montado sobre um banco Postgres: guarda os dados e já traz login, arquivos, tempo real e as APIs que o app usa para ler e gravar.", precisa: "Sem banco, o app esquece tudo quando a pessoa fecha a tela. Clientes, pedidos e mensagens ficam aqui. Ligado ao Claude Code, ele cria as tabelas e descobre por que um dado não apareceu.", papel: "Banco de dados e backend", como: "Ele cria tabelas, roda consultas e lê os logs do projeto.", comando: http("supabase", "https://mcp.supabase.com/mcp") },
 ];
 const RESTO: Item[] = [
-  { nome: "Vercel", papel: "Coloca o app no ar", como: "Adicione no primeiro deploy. Ele acompanha as publicações e lê os erros.", comando: http("vercel", "https://mcp.vercel.com") },
-  { nome: "Namecheap", papel: "Domínio", como: "A compra é no site. Depois aponte os nameservers para a Cloudflare: daí em diante o Claude Code cuida do DNS por lá." },
-  { nome: "Cloudflare", papel: "DNS", como: "Adicione quando comprar o domínio.", comando: http("cloudflare", "https://mcp.cloudflare.com/mcp") },
-  { nome: "Clerk", papel: "Logins", como: "Adicione quando o app precisar de contas. Ele traz os exemplos certos para o seu código.", comando: http("clerk", "https://mcp.clerk.com/mcp") },
-  { nome: "Stripe", papel: "Pagamentos", como: "Adicione na hora de cobrar. No login, escolha o modo de teste e só depois vá para o real.", comando: http("stripe", "https://mcp.stripe.com") },
-  { nome: "Resend", papel: "E-mails", como: "Adicione quando o app for mandar e-mail. Verifique o seu domínio no painel.", comando: http("resend", "https://mcp.resend.com/mcp") },
-  { nome: "Sentry", papel: "Erros", como: "Adicione com os primeiros usuários. Ele lê o erro e já sugere a correção.", comando: http("sentry", "https://mcp.sentry.dev/mcp") },
-  { nome: "PostHog", papel: "Analytics", como: "Adicione com os primeiros usuários, para ver o que eles usam.", comando: http("posthog", "https://mcp.posthog.com/mcp") },
-  { nome: "Upstash", papel: "Redis", como: "Adicione quando precisar de cache, filas ou limite de uso.", comando: http("upstash", "https://mcp.upstash.com/mcp") },
-  { nome: "Pinecone", papel: "Busca com IA", como: "Adicione se o app tiver busca por significado. Troque SUA_CHAVE pela chave do painel do Pinecone.", comando: "claude mcp add --scope user pinecone --env PINECONE_API_KEY=SUA_CHAVE '--' npx -y @pinecone-database/mcp", windows: "claude mcp add --scope user pinecone --env PINECONE_API_KEY=SUA_CHAVE '--' cmd /c npx -y @pinecone-database/mcp" },
+  { nome: "Vercel", site: "https://vercel.com/docs", serve: "Pega o código e publica na internet. Cada publicação ganha um endereço próprio, então você confere antes de ir para o ar.", precisa: "Até aqui o app só existe no seu computador. É a Vercel que dá o link que o cliente abre. Ligada ao Claude Code, ele vê por que uma publicação falhou e corrige.", papel: "Coloca o app no ar", como: "Adicione no primeiro deploy. Ele acompanha as publicações e lê os erros.", comando: http("vercel", "https://mcp.vercel.com") },
+  { nome: "Namecheap", site: "https://www.namecheap.com/domains/", serve: "É onde você registra o domínio, o endereço do seu site (suastartup.com).", precisa: "O domínio é a sua marca na internet. Sem ele, o cliente recebe um link genérico e você não consegue mandar e-mail com o nome da empresa.", papel: "Domínio", como: "A compra é no site. Depois aponte os nameservers para a Cloudflare: daí em diante o Claude Code cuida do DNS por lá." },
+  { nome: "Cloudflare", site: "https://developers.cloudflare.com/dns/", serve: "Cuida do DNS: os registros que dizem para onde o seu domínio aponta, tanto o site quanto o e-mail.", precisa: "Comprar o domínio não liga ele a nada. É aqui que suastartup.com passa a abrir o app da Vercel e a autorizar os e-mails do Resend. Ligada ao Claude Code, ele cria esses registros por você.", papel: "DNS", como: "Adicione quando comprar o domínio.", comando: http("cloudflare", "https://mcp.cloudflare.com/mcp") },
+  { nome: "Clerk", site: "https://clerk.com", serve: "É a camada de usuários do app: cadastro, login e perfil com telas prontas, e também equipes, convites e permissões.", precisa: "Sem login, o app não sabe quem é quem, e um cliente poderia ver os dados do outro. Fazer isso do zero é demorado e arriscado. Se o login do Supabase já bastar, pode pular esta.", papel: "Logins", como: "Adicione quando o app precisar de contas. Ele traz os exemplos certos para o seu código.", comando: http("clerk", "https://mcp.clerk.com/mcp") },
+  { nome: "Stripe", site: "https://stripe.com/payments", serve: "Recebe os pagamentos: tela de cobrança pronta, cartão e outros meios, com proteção contra fraude.", precisa: "É como a startup passa a faturar. O dado do cartão fica com a Stripe, e não no seu app. Ligada ao Claude Code, ele cria os produtos, os preços e a assinatura.", papel: "Pagamentos", como: "Adicione na hora de cobrar. No login, escolha o modo de teste e só depois vá para o real.", comando: http("stripe", "https://mcp.stripe.com") },
+  { nome: "Resend", site: "https://resend.com", serve: "Envia os e-mails do app: boas-vindas, troca de senha, recibos, avisos e também campanhas.", precisa: "Quem esquece a senha ou acabou de pagar espera um e-mail. Ela também configura as autorizações do domínio (SPF, DKIM e DMARC), que ajudam a mensagem a não cair no spam.", papel: "E-mails", como: "Adicione quando o app for mandar e-mail. Verifique o seu domínio no painel.", comando: http("resend", "https://mcp.resend.com/mcp") },
+  { nome: "Sentry", site: "https://docs.sentry.io/product/", serve: "Captura os erros do app no ar, agrupa os parecidos e mostra a mudança de código que provavelmente causou cada um.", precisa: "O cliente raramente avisa que deu erro: ele vai embora. O Sentry avisa você. Ligado ao Claude Code, ele lê o erro real e já corrige no lugar certo.", papel: "Erros", como: "Adicione com os primeiros usuários. Ele lê o erro e já sugere a correção.", comando: http("sentry", "https://mcp.sentry.dev/mcp") },
+  { nome: "PostHog", site: "https://posthog.com", serve: "Reúne o que as pessoas fazem no produto: páginas, cliques, gravações de tela, erros e os dados do negócio, para você perguntar e agir.", precisa: "Mostra onde o cliente desiste entre o cadastro e o pagamento. Sem isso, você decide o próximo passo no chute. Ligado ao Claude Code, você pergunta em português e ele busca a resposta.", papel: "Analytics", como: "Adicione com os primeiros usuários, para ver o que eles usam.", comando: http("posthog", "https://mcp.posthog.com/mcp") },
+  { nome: "Upstash", site: "https://upstash.com", serve: "É um Redis na nuvem: guarda dados de acesso muito rápido e cobra conforme o uso.", precisa: "Serve para o app não repetir trabalho caro, como a mesma resposta de IA duas vezes, e para limitar quantas vezes cada pessoa usa, evitando que alguém estoure a sua conta.", papel: "Redis", como: "Adicione quando precisar de cache, filas ou limite de uso.", comando: http("upstash", "https://mcp.upstash.com/mcp") },
+  { nome: "Pinecone", site: "https://docs.pinecone.io/guides/get-started/overview", serve: "É um buscador para agentes e apps de IA: encontra pelo significado e pelo texto, e não só pela palavra exata.", precisa: "Se o app vai responder com base nos documentos do seu cliente, a IA precisa achar o trecho certo antes de responder. É o Pinecone que acha. Se o app não tem isso, não precisa dela.", papel: "Busca com IA", como: "Adicione se o app tiver busca por significado. Troque SUA_CHAVE pela chave do painel do Pinecone.", comando: "claude mcp add --scope user pinecone --env PINECONE_API_KEY=SUA_CHAVE '--' npx -y @pinecone-database/mcp", windows: "claude mcp add --scope user pinecone --env PINECONE_API_KEY=SUA_CHAVE '--' cmd /c npx -y @pinecone-database/mcp" },
 ];
 const PEDIDO = "Liste quais ferramentas você tem conectadas (GitHub, Supabase e as outras) e confirme que cada uma responde, só lendo, sem alterar nada. Depois me diga qual delas eu preciso ligar primeiro para o app que quero criar: [descreva o app em uma frase].";
 
@@ -69,8 +69,13 @@ function Cartao({ item, n, so }: { item: Item; n: number; so: "mac" | "windows" 
         <h3 className="text-[17px] font-medium text-graphite">{item.nome}</h3>
         <span className="text-[14px] text-green">{item.papel}</span>
       </div>
-      <p className="mt-2 text-[14.5px] leading-relaxed text-text">{item.como}</p>
+      <dl className="mt-4 space-y-3.5 text-[15px] leading-relaxed text-text">
+        {([["Para que serve", item.serve], ["Por que a sua startup precisa", item.precisa], ["Como ligar", item.como]] as const).map(([t, d]) => (
+          <div key={t}><dt className="font-medium text-graphite">{t}</dt><dd>{d}</dd></div>
+        ))}
+      </dl>
       {cmd && <Codigo texto={cmd} />}
+      <a href={item.site} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block py-1.5 text-[14px] text-green underline decoration-green/30 underline-offset-4 hover:decoration-green">Site oficial</a>
     </li>
   );
 }
@@ -152,7 +157,7 @@ export function GuiaStackStartup() {
       </header>
       <section className="mx-auto max-w-3xl px-5 pb-10 pt-4 sm:px-8 lg:pt-10">
         <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">A stack da sua startup dentro do Claude Code</h1>
-        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-text">O comando de cada ferramenta do post, a ordem certa para ligar e o pedido para testar se tudo conectou.</p>
+        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-text">Para que serve cada ferramenta do post, por que a sua startup precisa dela e o comando para ligar no Claude Code.</p>
       </section>
       {liberado ? <Guia /> : (
         <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
