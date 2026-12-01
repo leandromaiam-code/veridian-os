@@ -1,6 +1,6 @@
 // Link curto de convite mandado no Direct: /convite/<post> abre o funil já com a UTM do post.
 // A página intermediária tem título neutro, para a prévia do link não mostrar o nome do projeto.
-const CONVITES: Record<string, string> = { next: "next-ai-startups" };
+const CONVITES: Record<string, string> = { next: "next-ai-startups", take: "take-ia" };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ post: string }> }) {
   const { post } = await params;
