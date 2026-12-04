@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SERVICOS, servicoDe, type Servico } from "@/lib/links";
+import { SERVICOS, rotulo, servicoDe, type Servico } from "@/lib/links";
 import { whatsappUrl } from "@/lib/i18n";
 
 /* Página de links da Veriddan. Cada serviço abre uma qualificação curta
@@ -163,6 +163,9 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
   const digitos = whats.replace(/\D/g, "");
   const valido = nome.trim().length >= 2 && digitos.length >= 10 && digitos.length <= 13 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
+  const resumo = s.perguntas.filter((p) => r[p.campo]).map((p) => `• ${rotulo(s, p.campo, r[p.campo])}`).join("\n");
+  const msg = `Olá, Leandro! Sou ${nome.trim()} e quero saber mais sobre ${s.titulo}.${resumo ? `\n\n${resumo}` : ""}`;
+
   async function enviar(ev: React.FormEvent) {
     ev.preventDefault();
     if (!valido || enviando) return;
@@ -172,12 +175,15 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
       body: JSON.stringify({ servico: s.slug, respostas: r, nome: nome.trim(), whatsapp: whats, email: email.trim(), utm, website: (ev.currentTarget as HTMLFormElement).website?.value || "" }),
     }).then((x) => x.json().catch(() => ({ ok: false }))).catch(() => ({ ok: false }));
     setEnviando(false);
-    if (res.ok) setFeito(true);
+    if (res.ok) {
+      setFeito(true);
+      registrar(`${s.slug}:whatsapp-auto`, utm);
+      setTimeout(() => { window.location.href = whatsappUrl(msg); }, 1400);
+    }
     else setErro("Não conseguimos salvar agora. Toque abaixo para falar com a gente pelo WhatsApp.");
   }
 
   const primeiro = nome.trim().split(" ")[0];
-  const msg = `Olá! Sou ${nome.trim()} e tenho interesse em ${s.titulo}.`;
 
   if (feito) {
     return (
@@ -187,7 +193,7 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span></Em>
           <Em i={1}><h1 className="mt-6 font-cormorant text-[38px] leading-[1.08] tracking-[-0.012em] text-graphite">{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
-          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">Vamos falar com você pelo WhatsApp para entender o seu caso e montar a proposta.</p></Em>
+          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">Abrindo o WhatsApp para você falar direto com o Leandro…</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
           <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm)} className={`${btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
