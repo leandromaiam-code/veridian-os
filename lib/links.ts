@@ -123,6 +123,38 @@ export const SERVICOS: Servico[] = [
     ],
   },
   {
+    slug: "departamento-ia",
+    titulo: "Implantação de departamento de IA",
+    chamada: "Para empresas",
+    descricao: "Montamos o departamento de IA da sua empresa: pessoas, processos, ferramentas e os primeiros projetos rodando.",
+    cta: "Quero o meu departamento de IA",
+    perguntas: [
+      {
+        campo: "ia_hoje",
+        curto: "IA na empresa hoje",
+        titulo: "Como a IA está na sua empresa hoje?",
+        opcoes: [
+          { v: "ninguem", t: "Ninguém cuida disso ainda" },
+          { v: "individual", t: "Algumas pessoas usam por conta própria" },
+          { v: "projetos", t: "Temos projetos soltos, sem um responsável" },
+          { v: "time-ti", t: "Temos time de tecnologia, mas sem foco em IA" },
+        ],
+      },
+      {
+        campo: "funcionarios",
+        curto: "Funcionários",
+        titulo: "Quantos funcionários a empresa tem?",
+        opcoes: [
+          { v: "ate-20", t: "Até 20" },
+          { v: "21-100", t: "De 21 a 100" },
+          { v: "101-500", t: "De 101 a 500" },
+          { v: "500+", t: "Mais de 500" },
+        ],
+      },
+      FATURAMENTO, JA_INVESTIU, DECISAO, QUANDO,
+    ],
+  },
+  {
     slug: "crm-erp",
     titulo: "Desenvolvimento de CRM/ERP personalizado",
     chamada: "Sistema sob medida",
