@@ -149,7 +149,7 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
 
   const voltar = () => (passo === 0 ? onSair() : setPasso(passo - 1));
   const digitos = whats.replace(/\D/g, "");
-  const valido = nome.trim().length >= 2 && digitos.length >= 10 && digitos.length <= 13 && (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+  const valido = nome.trim().length >= 2 && digitos.length >= 10 && digitos.length <= 13 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   async function enviar(ev: React.FormEvent) {
     ev.preventDefault();
@@ -220,7 +220,7 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
           <Em i={0}><h1 className="mb-5 text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">Para onde enviamos a proposta?</h1></Em>
           <Em i={1}><input className={campoCls} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
           <Em i={2}><input className={campoCls} placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
-          <Em i={3}><input className={campoCls} placeholder="E-mail (opcional)" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
+          <Em i={3}><input className={campoCls} placeholder="Seu e-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
           <Em i={4}><p className="mt-1 text-center text-[12.5px] text-muted">Seus dados ficam só com a Veriddan e são usados apenas para este contato.</p></Em>
           {erro && <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

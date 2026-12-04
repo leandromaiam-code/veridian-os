@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   const phone = telefone(limpa(body.whatsapp, 40));
   const emailBruto = limpa(body.email, 160).toLowerCase();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailBruto) ? emailBruto : null;
-  if (!servico || !nome || !phone) return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
+  if (!servico || !nome || !phone || !email) return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
 
   const url = process.env.LEADS_SUPABASE_URL;
   const key = process.env.LEADS_SUPABASE_SERVICE_KEY;
