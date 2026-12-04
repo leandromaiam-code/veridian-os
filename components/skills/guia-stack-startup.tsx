@@ -80,7 +80,7 @@ function Cartao({ item, n, so }: { item: Item; n: number; so: "mac" | "windows" 
   );
 }
 
-function Guia() {
+export function Guia() {
   const [so, setSo] = useState<"mac" | "windows">("mac");
   useEffect(() => { if (/Win/i.test(navigator.userAgent)) setSo("windows"); }, []);
   return (

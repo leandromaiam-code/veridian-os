@@ -39,6 +39,10 @@ const SKILLS: Record<string, { nome: string; liberar: (email: string) => Liberac
       };
     },
   },
+  "superagent": {
+    nome: "guia de implantação do SuperAgent",
+    liberar: () => ({}),
+  },
   "guia-stack-startup": {
     nome: "guia da stack de startup no Claude Code",
     liberar: () => ({}),
