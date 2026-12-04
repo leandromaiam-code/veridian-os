@@ -57,7 +57,13 @@ function Moldura({ children, servico, onVoltar }: { children: React.ReactNode; s
       <style>{`
         .lk-em{animation:lk-em .7s cubic-bezier(.22,1,.36,1) both}
         @keyframes lk-em{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-        @media (prefers-reduced-motion: reduce){.lk-em{animation:none}}
+        .lk-brilho{animation:lk-brilho 6.5s cubic-bezier(.4,0,.2,1) infinite}
+        @keyframes lk-brilho{0%{transform:translateX(0) skewX(-18deg)}22%,100%{transform:translateX(420%) skewX(-18deg)}}
+        .lk-pulso{animation:lk-pulso 2.4s ease-in-out infinite}
+        @keyframes lk-pulso{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(212,184,134,.55)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(212,184,134,0)}}
+        .lk-seta{animation:lk-seta 2.8s ease-in-out infinite}
+        @keyframes lk-seta{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
+        @media (prefers-reduced-motion: reduce){.lk-em,.lk-brilho,.lk-pulso,.lk-seta{animation:none}}
       `}</style>
     </div>
   );
@@ -91,23 +97,29 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
           <img src={LOGO} alt="Veriddan" className="h-16 w-16 rounded-2xl bg-white object-contain p-2 shadow-[0_20px_40px_-24px_rgba(11,74,55,.6)] ring-1 ring-line" />
           <h1 className="mt-5 font-cormorant text-[34px] leading-none tracking-[-0.01em] text-graphite">Veriddan</h1>
           <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-green">AI Studio</p>
-          <p className="mt-4 max-w-[30ch] text-[15px] leading-[1.55] text-text">IA aplicada a negócios. Escolha por onde quer começar.</p>
+          <p className="mt-4 max-w-[30ch] text-[15px] leading-[1.55] text-text">IA aplicada a negócios, do dono da empresa à equipe. Escolha por onde quer começar.</p>
         </Em>
-        <nav className="mt-9 flex flex-col gap-3">
+        <nav className="mt-9 flex flex-col gap-3.5">
           {SERVICOS.map((s, i) => {
             const destaque = !!s.href;
-            const cls = `group flex w-full items-center gap-4 rounded-[22px] px-5 py-[18px] text-left transition-[transform,box-shadow,border-color] duration-300 active:scale-[.985] ${
+            const cls = `lk-card group relative block w-full overflow-hidden rounded-[24px] bg-gradient-to-br px-6 pb-5 pt-5 text-left text-white transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 active:scale-[.985] ${
               destaque
-                ? "bg-green-3 text-white shadow-[0_30px_60px_-30px_rgba(11,74,55,.9)] hover:bg-green"
-                : "border border-line bg-white/85 text-graphite shadow-[0_18px_40px_-32px_rgba(20,24,26,.35)] backdrop-blur hover:border-green/40 hover:shadow-[0_24px_50px_-30px_rgba(11,74,55,.45)]"
+                ? "from-[#0a3d2e] via-green-3 to-green shadow-[0_34px_70px_-30px_rgba(11,74,55,.95)] ring-1 ring-gold/55"
+                : "from-green-3 to-[#0d5340] shadow-[0_26px_56px_-30px_rgba(11,74,55,.85)] ring-1 ring-white/10 hover:shadow-[0_34px_70px_-30px_rgba(11,74,55,.95)]"
             }`;
             const conteudo = (
               <>
-                <span className="flex-1">
-                  <span className={`block font-cormorant text-[21px] leading-[1.15] ${destaque ? "text-white" : "text-graphite"}`}>{s.titulo}</span>
-                  <span className={`mt-1 block text-[13.5px] leading-[1.45] ${destaque ? "text-white/75" : "text-muted"}`}>{s.descricao}</span>
+                <span aria-hidden className="lk-brilho pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[.13] to-transparent" style={{ animationDelay: `${1.4 + i * 0.9}s` }} />
+                <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(212,184,134,.22),transparent_65%)] transition-transform duration-700 group-hover:scale-125" />
+                <span className="relative flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-gold-soft">
+                  <span className="lk-pulso h-1.5 w-1.5 rounded-full bg-gold-soft" style={{ animationDelay: `${i * 0.3}s` }} />{s.chamada}
                 </span>
-                <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${destaque ? "bg-white/10 text-gold-soft" : "bg-mint text-green"}`}><Seta /></span>
+                <span className="relative mt-2.5 block font-cormorant text-[25px] leading-[1.1] tracking-[-0.005em]">{s.titulo}</span>
+                <span className="relative mt-2 block text-[14px] leading-[1.5] text-white/78">{s.descricao}</span>
+                <span className="relative mt-4 flex items-center justify-between gap-3 border-t border-white/12 pt-3.5">
+                  <span className="text-[14.5px] font-medium tracking-[0.01em] text-white">{s.cta}</span>
+                  <span className={`lk-seta flex h-9 w-9 flex-none items-center justify-center rounded-full transition-[transform,background-color] duration-300 group-hover:translate-x-1 ${destaque ? "bg-gold-soft text-green-3" : "bg-white/12 text-gold-soft group-hover:bg-white/20"}`}><Seta /></span>
+                </span>
               </>
             );
             return (

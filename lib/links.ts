@@ -3,11 +3,12 @@
 
 export type Opcao = { v: string; t: string };
 export type Pergunta = { campo: string; titulo: string; nota?: string; opcoes: Opcao[] };
-export type Servico = { slug: string; titulo: string; descricao: string; href?: string; perguntas: Pergunta[] };
+export type Servico = { slug: string; titulo: string; chamada: string; descricao: string; cta: string; href?: string; perguntas: Pergunta[] };
 
-const FATURAMENTO: Pergunta = {
+const fatura = (titulo: string, nota?: string): Pergunta => ({
   campo: "faturamento",
-  titulo: "Quanto a sua empresa fatura por mês?",
+  titulo,
+  nota,
   opcoes: [
     { v: "0", t: "Ainda não faturo" },
     { v: "ate-50k", t: "Até R$ 50 mil" },
@@ -15,7 +16,8 @@ const FATURAMENTO: Pergunta = {
     { v: "200k-1m", t: "De R$ 200 mil a R$ 1 milhão" },
     { v: "1m+", t: "Acima de R$ 1 milhão" },
   ],
-};
+});
+const FATURAMENTO = fatura("Quanto a sua empresa fatura por mês?");
 
 const JA_INVESTIU: Pergunta = {
   campo: "ja_investiu",
@@ -35,6 +37,7 @@ const DECISAO: Pergunta = {
     { v: "sozinho", t: "Decido sozinho" },
     { v: "socio", t: "Decido com sócio, que vai participar da conversa" },
     { v: "conjuge", t: "Decido com marido ou esposa, que vai participar da conversa" },
+    { v: "empresa", t: "A empresa investe, decido com a diretoria ou o RH" },
   ],
 };
 
@@ -53,25 +56,50 @@ export const SERVICOS: Servico[] = [
   {
     slug: "mentoria",
     titulo: "Mentoria de IA para Negócios",
-    descricao: "IA aplicada ao seu negócio, com acompanhamento direto.",
+    chamada: "Para donos e executivos",
+    descricao: "Você aprende a usar IA nas decisões, na equipe e nos processos da empresa, com acompanhamento individual.",
+    cta: "Quero a mentoria",
     perguntas: [
       {
-        campo: "objetivo",
-        titulo: "O que você quer resolver com IA?",
+        campo: "posicao",
+        titulo: "Qual é a sua posição hoje?",
         opcoes: [
-          { v: "vendas", t: "Vender mais" },
-          { v: "atendimento", t: "Atender melhor e mais rápido" },
-          { v: "custo", t: "Reduzir custo e tempo da operação" },
-          { v: "nao-sei", t: "Ainda não sei por onde começar" },
+          { v: "dono", t: "Dono ou sócio da empresa" },
+          { v: "executivo", t: "Executivo (CEO, diretor, C-level)" },
+          { v: "gestor", t: "Gestor ou gerente" },
+          { v: "autonomo", t: "Profissional liberal ou autônomo" },
         ],
       },
-      FATURAMENTO, JA_INVESTIU, DECISAO, QUANDO,
+      fatura("Qual é o porte da empresa que você lidera ou onde atua?", "Pelo faturamento mensal da empresa."),
+      {
+        campo: "nivel",
+        titulo: "Qual é o seu nível hoje com IA?",
+        opcoes: [
+          { v: "nao-uso", t: "Ainda não uso" },
+          { v: "as-vezes", t: "Uso o ChatGPT de vez em quando" },
+          { v: "semanal", t: "Uso no meu trabalho toda semana" },
+          { v: "implantei", t: "Já implantei IA na empresa" },
+        ],
+      },
+      {
+        campo: "meta",
+        titulo: "Onde você quer chegar?",
+        opcoes: [
+          { v: "usar-bem", t: "Usar IA no meu trabalho com segurança e resultado" },
+          { v: "liderar", t: "Liderar a adoção de IA na empresa" },
+          { v: "automatizar", t: "Automatizar processos e reduzir custo" },
+          { v: "novo-negocio", t: "Criar um novo negócio com IA" },
+        ],
+      },
+      JA_INVESTIU, DECISAO, QUANDO,
     ],
   },
   {
     slug: "in-company",
     titulo: "Treinamentos in company",
-    descricao: "Sua equipe usando IA no trabalho do dia a dia.",
+    chamada: "Para equipes",
+    descricao: "Sua equipe aplicando IA nas tarefas do dia a dia, com treinamento feito para a rotina da sua empresa.",
+    cta: "Quero para a minha equipe",
     perguntas: [
       {
         campo: "pessoas",
@@ -89,7 +117,9 @@ export const SERVICOS: Servico[] = [
   {
     slug: "crm-erp",
     titulo: "Desenvolvimento de CRM/ERP personalizado",
-    descricao: "Um sistema feito para o processo da sua empresa.",
+    chamada: "Sistema sob medida",
+    descricao: "Um sistema com IA feito para o seu processo, no lugar de planilhas e de sistemas que não conversam.",
+    cta: "Quero o meu sistema",
     perguntas: [
       {
         campo: "hoje",
@@ -107,7 +137,9 @@ export const SERVICOS: Servico[] = [
   {
     slug: "aceleracao",
     titulo: "Aceleração de Startups",
-    descricao: "Para startups que querem crescer com método e IA.",
+    chamada: "Para startups",
+    descricao: "Método, produto e vendas para levar a startup da ideia ao faturamento, com IA em cada etapa.",
+    cta: "Quero acelerar",
     perguntas: [
       {
         campo: "fase",
@@ -125,7 +157,9 @@ export const SERVICOS: Servico[] = [
   {
     slug: "empreenda",
     titulo: "Empreenda com IA",
-    descricao: "Descubra o seu perfil e o caminho para começar a sua startup.",
+    chamada: "Para quem quer começar",
+    descricao: "Descubra o seu perfil de empreendedor e o caminho para criar a sua startup com IA.",
+    cta: "Descobrir o meu perfil",
     href: "/pt/empreenda",
     perguntas: [],
   },
@@ -143,6 +177,7 @@ export function nota(r: Record<string, string>): number {
   if (r.faturamento === "1m+") n += 25; else if (r.faturamento === "200k-1m") n += 20; else if (r.faturamento === "50-200k") n += 12; else if (r.faturamento === "ate-50k") n += 5;
   if (r.ja_investiu === "10k+") n += 20; else if (r.ja_investiu === "ate-10k") n += 10;
   if (r.quando === "agora") n += 15; else if (r.quando === "30d") n += 10; else if (r.quando === "90d") n += 4;
-  if (r.decisao === "sozinho") n += 5;
+  if (r.decisao === "sozinho" || r.decisao === "empresa") n += 5;
+  if (r.posicao === "dono" || r.posicao === "executivo") n += 5;
   return Math.max(0, Math.min(100, n));
 }
