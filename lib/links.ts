@@ -2,12 +2,13 @@
  * qualificação de cada um. Uma pergunta por tela; o contato vem no fim. */
 
 export type Opcao = { v: string; t: string };
-export type Pergunta = { campo: string; titulo: string; nota?: string; opcoes: Opcao[] };
+export type Pergunta = { campo: string; titulo: string; curto?: string; nota?: string; opcoes: Opcao[] };
 export type Servico = { slug: string; titulo: string; chamada: string; descricao: string; cta: string; href?: string; perguntas: Pergunta[] };
 
-const fatura = (titulo: string, nota?: string): Pergunta => ({
+const fatura = (titulo: string, nota?: string, curto = "Faturamento mensal"): Pergunta => ({
   campo: "faturamento",
   titulo,
+  curto,
   nota,
   opcoes: [
     { v: "0", t: "Ainda não faturo" },
@@ -21,6 +22,7 @@ const FATURAMENTO = fatura("Quanto a sua empresa fatura por mês?");
 
 const JA_INVESTIU: Pergunta = {
   campo: "ja_investiu",
+  curto: "Investiu em mentoria, consultoria ou tecnologia (12 meses)",
   titulo: "Nos últimos 12 meses, você investiu em mentoria, consultoria ou tecnologia para o negócio?",
   opcoes: [
     { v: "10k+", t: "Sim, mais de R$ 10 mil" },
@@ -31,6 +33,7 @@ const JA_INVESTIU: Pergunta = {
 
 const DECISAO: Pergunta = {
   campo: "decisao",
+  curto: "Decisão",
   titulo: "Você decide sozinho ou com mais alguém?",
   nota: "A proposta é feita sob medida, numa conversa com todos que decidem presentes.",
   opcoes: [
@@ -43,6 +46,7 @@ const DECISAO: Pergunta = {
 
 const QUANDO: Pergunta = {
   campo: "quando",
+  curto: "Quer começar",
   titulo: "Quando você quer começar?",
   opcoes: [
     { v: "agora", t: "Agora" },
@@ -62,6 +66,7 @@ export const SERVICOS: Servico[] = [
     perguntas: [
       {
         campo: "posicao",
+        curto: "Posição",
         titulo: "Qual é a sua posição hoje?",
         opcoes: [
           { v: "dono", t: "Dono ou sócio da empresa" },
@@ -70,9 +75,10 @@ export const SERVICOS: Servico[] = [
           { v: "autonomo", t: "Profissional liberal ou autônomo" },
         ],
       },
-      fatura("Qual é o porte da empresa que você lidera ou onde atua?", "Pelo faturamento mensal da empresa."),
+      fatura("Qual é o porte da empresa que você lidera ou onde atua?", "Pelo faturamento mensal da empresa.", "Porte da empresa (faturamento mensal)"),
       {
         campo: "nivel",
+        curto: "Nível em IA",
         titulo: "Qual é o seu nível hoje com IA?",
         opcoes: [
           { v: "nao-uso", t: "Ainda não uso" },
@@ -83,6 +89,7 @@ export const SERVICOS: Servico[] = [
       },
       {
         campo: "meta",
+        curto: "Onde quer chegar",
         titulo: "Onde você quer chegar?",
         opcoes: [
           { v: "usar-bem", t: "Usar IA no meu trabalho com segurança e resultado" },
@@ -103,6 +110,7 @@ export const SERVICOS: Servico[] = [
     perguntas: [
       {
         campo: "pessoas",
+        curto: "Pessoas no treinamento",
         titulo: "Quantas pessoas vão participar?",
         opcoes: [
           { v: "ate-10", t: "Até 10" },
@@ -123,6 +131,7 @@ export const SERVICOS: Servico[] = [
     perguntas: [
       {
         campo: "hoje",
+        curto: "Gestão hoje",
         titulo: "O que você usa hoje para gerir a empresa?",
         opcoes: [
           { v: "planilhas", t: "Planilhas" },
@@ -143,6 +152,7 @@ export const SERVICOS: Servico[] = [
     perguntas: [
       {
         campo: "fase",
+        curto: "Fase da startup",
         titulo: "Em que fase está a sua startup?",
         opcoes: [
           { v: "ideia", t: "Ideia" },

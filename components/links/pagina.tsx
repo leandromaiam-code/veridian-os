@@ -163,8 +163,8 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
   const digitos = whats.replace(/\D/g, "");
   const valido = nome.trim().length >= 2 && digitos.length >= 10 && digitos.length <= 13 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
-  const resumo = s.perguntas.filter((p) => r[p.campo]).map((p) => `• ${rotulo(s, p.campo, r[p.campo])}`).join("\n");
-  const msg = `Olá, Leandro! Sou ${nome.trim()} e quero saber mais sobre ${s.titulo}.${resumo ? `\n\n${resumo}` : ""}`;
+  const resumo = s.perguntas.filter((p) => r[p.campo]).map((p) => `*${p.curto ?? p.titulo}:* ${rotulo(s, p.campo, r[p.campo])}`).join("\n");
+  const msg = `Olá, Leandro! Sou ${nome.trim()} e quero saber mais sobre *${s.titulo}*.\n\n${resumo}${email.trim() ? `\n*E-mail:* ${email.trim()}` : ""}`;
 
   async function enviar(ev: React.FormEvent) {
     ev.preventDefault();
