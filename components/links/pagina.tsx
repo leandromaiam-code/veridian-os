@@ -1,0 +1,273 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { SERVICOS, servicoDe, type Servico } from "@/lib/links";
+import { whatsappUrl } from "@/lib/i18n";
+
+/* Página de links da Veriddan. Cada serviço abre uma qualificação curta
+ * (uma pergunta por tela, contato no fim) que cria o lead no Vortex.
+ * "Empreenda com IA" leva ao funil próprio. Cada passo é contado no Vortex. */
+
+const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/brand-assets/workspaces/veridian/logo.png";
+
+const btn =
+  "relative w-full overflow-hidden rounded-full bg-green-3 px-6 py-[17px] text-[15px] font-medium tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_18px_40px_-18px_rgba(11,74,55,.85)] transition-[transform,background-color,opacity] duration-300 hover:bg-green active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none";
+const campoCls =
+  "block w-full rounded-2xl border border-line bg-white/80 px-5 py-4 text-[16px] text-graphite outline-none backdrop-blur transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]";
+
+function lerUtm(): Record<string, string> {
+  const q = new URLSearchParams(window.location.search);
+  const utm: Record<string, string> = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); }
+  return utm;
+}
+
+function registrar(evento: string, utm: Record<string, string>) {
+  try {
+    fetch("https://vortex.4profitai.com/api/capture/page-event", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ event: ("links:" + evento).slice(0, 60), company: "veridian-ai-studio", page_path: "/pt/links", referrer: document.referrer || undefined, ...utm }),
+    }).catch(() => {});
+  } catch {}
+}
+
+function Seta() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+}
+
+function Em({ children, i = 0, className = "" }: { children: React.ReactNode; i?: number; className?: string }) {
+  return <div className={`lk-em ${className}`} style={{ animationDelay: `${120 + i * 70}ms` }}>{children}</div>;
+}
+
+function Moldura({ children, servico, onVoltar }: { children: React.ReactNode; servico?: Servico; onVoltar?: () => void }) {
+  return (
+    <div className="relative flex min-h-[100svh] flex-col bg-studio">
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(1100px_520px_at_88%_-12%,rgba(15,93,69,.10),transparent_60%),radial-gradient(820px_460px_at_-6%_108%,rgba(184,146,90,.13),transparent_60%)]" />
+      {servico && (
+        <header className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-between px-5 pb-4 pt-5">
+          <button type="button" onClick={onVoltar} className="flex items-center gap-2.5" aria-label="Voltar para os links">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO} alt="Veriddan" className="h-7 w-7 rounded-md object-contain" />
+            <span className="font-cormorant text-[19px] text-graphite">Veriddan</span>
+          </button>
+          <span className="max-w-[55%] truncate text-right font-cormorant text-[16px] italic text-green">{servico.titulo}</span>
+        </header>
+      )}
+      <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+      <style>{`
+        .lk-em{animation:lk-em .7s cubic-bezier(.22,1,.36,1) both}
+        @keyframes lk-em{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+        @media (prefers-reduced-motion: reduce){.lk-em{animation:none}}
+      `}</style>
+    </div>
+  );
+}
+
+function Progresso({ idx, total, onVoltar }: { idx: number; total: number; onVoltar: () => void }) {
+  const pct = Math.round((idx / total) * 100);
+  return (
+    <div className="mx-auto flex w-full max-w-xl items-center gap-4 px-5">
+      <button type="button" onClick={onVoltar} aria-label="Voltar" className="-ml-2 rounded-full p-2 text-muted transition-colors hover:text-green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <div className="relative h-[2px] flex-1 rounded-full bg-line">
+        <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-green-3 to-green transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${pct}%` }} />
+        <span className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_0_4px_rgba(184,146,90,.18)] transition-[left] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ left: `${pct}%` }} />
+      </div>
+      <span className="w-6" />
+    </div>
+  );
+}
+
+/* --------------------------------- links -------------------------------- */
+
+function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Record<string, string> }) {
+  const qs = new URLSearchParams(utm).toString();
+  return (
+    <Moldura>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-14 pt-14">
+        <Em i={0} className="flex flex-col items-center text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO} alt="Veriddan" className="h-16 w-16 rounded-2xl bg-white object-contain p-2 shadow-[0_20px_40px_-24px_rgba(11,74,55,.6)] ring-1 ring-line" />
+          <h1 className="mt-5 font-cormorant text-[34px] leading-none tracking-[-0.01em] text-graphite">Veriddan</h1>
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-green">AI Studio</p>
+          <p className="mt-4 max-w-[30ch] text-[15px] leading-[1.55] text-text">IA aplicada a negócios. Escolha por onde quer começar.</p>
+        </Em>
+        <nav className="mt-9 flex flex-col gap-3">
+          {SERVICOS.map((s, i) => {
+            const destaque = !!s.href;
+            const cls = `group flex w-full items-center gap-4 rounded-[22px] px-5 py-[18px] text-left transition-[transform,box-shadow,border-color] duration-300 active:scale-[.985] ${
+              destaque
+                ? "bg-green-3 text-white shadow-[0_30px_60px_-30px_rgba(11,74,55,.9)] hover:bg-green"
+                : "border border-line bg-white/85 text-graphite shadow-[0_18px_40px_-32px_rgba(20,24,26,.35)] backdrop-blur hover:border-green/40 hover:shadow-[0_24px_50px_-30px_rgba(11,74,55,.45)]"
+            }`;
+            const conteudo = (
+              <>
+                <span className="flex-1">
+                  <span className={`block font-cormorant text-[21px] leading-[1.15] ${destaque ? "text-white" : "text-graphite"}`}>{s.titulo}</span>
+                  <span className={`mt-1 block text-[13.5px] leading-[1.45] ${destaque ? "text-white/75" : "text-muted"}`}>{s.descricao}</span>
+                </span>
+                <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${destaque ? "bg-white/10 text-gold-soft" : "bg-mint text-green"}`}><Seta /></span>
+              </>
+            );
+            return (
+              <Em key={s.slug} i={i + 1}>
+                {s.href
+                  ? <a href={qs ? `${s.href}?${qs}` : s.href} onClick={() => registrar(`clique:${s.slug}`, utm)} className={cls}>{conteudo}</a>
+                  : <button type="button" onClick={() => onEscolher(s)} className={cls}>{conteudo}</button>}
+              </Em>
+            );
+          })}
+        </nav>
+        <Em i={SERVICOS.length + 1}><p className="mt-10 text-center text-[12.5px] text-muted">studio.veriddan.com</p></Em>
+      </main>
+    </Moldura>
+  );
+}
+
+/* ------------------------------ qualificação ----------------------------- */
+
+function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string> ; onSair: () => void }) {
+  const [passo, setPasso] = useState(0);
+  const [r, setR] = useState<Record<string, string>>({});
+  const [nome, setNome] = useState("");
+  const [whats, setWhats] = useState("");
+  const [email, setEmail] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [feito, setFeito] = useState(false);
+  const total = s.perguntas.length + 1;
+  const visto = useRef("");
+
+  useEffect(() => {
+    const chave = feito ? "fim" : passo < s.perguntas.length ? `q:${s.perguntas[passo].campo}` : "contato";
+    if (visto.current === chave) return;
+    visto.current = chave;
+    registrar(`${s.slug}:${chave}`, utm);
+    window.scrollTo({ top: 0 });
+  }, [passo, feito, s, utm]);
+
+  const voltar = () => (passo === 0 ? onSair() : setPasso(passo - 1));
+  const digitos = whats.replace(/\D/g, "");
+  const valido = nome.trim().length >= 2 && digitos.length >= 10 && digitos.length <= 13 && (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+
+  async function enviar(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (!valido || enviando) return;
+    setEnviando(true); setErro("");
+    const res = await fetch("/api/servicos", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ servico: s.slug, respostas: r, nome: nome.trim(), whatsapp: whats, email: email.trim(), utm, website: (ev.currentTarget as HTMLFormElement).website?.value || "" }),
+    }).then((x) => x.json().catch(() => ({ ok: false }))).catch(() => ({ ok: false }));
+    setEnviando(false);
+    if (res.ok) setFeito(true);
+    else setErro("Não conseguimos salvar agora. Toque abaixo para falar com a gente pelo WhatsApp.");
+  }
+
+  const primeiro = nome.trim().split(" ")[0];
+  const msg = `Olá! Sou ${nome.trim()} e tenho interesse em ${s.titulo}.`;
+
+  if (feito) {
+    return (
+      <Moldura servico={s} onVoltar={onSair}>
+        <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-5 pb-16 text-center">
+          <Em i={0}><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-mint text-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          </span></Em>
+          <Em i={1}><h1 className="mt-6 font-cormorant text-[38px] leading-[1.08] tracking-[-0.012em] text-graphite">{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
+          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">Vamos falar com você pelo WhatsApp para entender o seu caso e montar a proposta.</p></Em>
+        </main>
+        <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
+          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm)} className={`${btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
+          <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">Voltar aos links</button>
+        </div></div>
+      </Moldura>
+    );
+  }
+
+  if (passo < s.perguntas.length) {
+    const p = s.perguntas[passo];
+    return (
+      <Moldura servico={s} onVoltar={onSair}>
+        <Progresso idx={passo} total={total} onVoltar={voltar} />
+        <main key={p.campo} className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-16 pt-10">
+          <Em i={0}><h1 className="text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">{p.titulo}</h1></Em>
+          {p.nota && <Em i={1}><p className="mx-auto mt-4 max-w-[36ch] text-center text-[14.5px] leading-[1.55] text-text">{p.nota}</p></Em>}
+          <div className="mt-8 flex flex-col gap-3">
+            {p.opcoes.map((o, i) => {
+              const marcado = r[p.campo] === o.v;
+              return (
+                <Em key={o.v} i={i + 2}>
+                  <button type="button"
+                    onClick={() => { setR({ ...r, [p.campo]: o.v }); setTimeout(() => setPasso(passo + 1), 220); }}
+                    className={`w-full rounded-2xl border px-5 py-4 text-left text-[15.5px] transition-[border-color,background-color,box-shadow] duration-300 ${
+                      marcado ? "border-green bg-mint text-graphite shadow-[0_0_0_4px_rgba(15,93,69,.08)]" : "border-line bg-white/85 text-graphite hover:border-green/40"
+                    }`}>{o.t}</button>
+                </Em>
+              );
+            })}
+          </div>
+        </main>
+      </Moldura>
+    );
+  }
+
+  return (
+    <Moldura servico={s} onVoltar={onSair}>
+      <Progresso idx={passo} total={total} onVoltar={voltar} />
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-10">
+        <form id="lk-contato" onSubmit={enviar} className="flex flex-col gap-3">
+          <Em i={0}><h1 className="mb-5 text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">Para onde enviamos a proposta?</h1></Em>
+          <Em i={1}><input className={campoCls} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
+          <Em i={2}><input className={campoCls} placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
+          <Em i={3}><input className={campoCls} placeholder="E-mail (opcional)" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+          <Em i={4}><p className="mt-1 text-center text-[12.5px] text-muted">Seus dados ficam só com a Veriddan e são usados apenas para este contato.</p></Em>
+          {erro && <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {erro} <a className="underline" href={whatsappUrl(msg)} target="_blank" rel="noopener">Abrir WhatsApp</a>
+          </div>}
+        </form>
+      </main>
+      <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6 [background:linear-gradient(to_top,var(--color-studio)_55%,transparent)]">
+        <div className="mx-auto max-w-xl"><button type="submit" form="lk-contato" className={btn} disabled={!valido || enviando}>{enviando ? "Enviando…" : "Enviar"}</button></div>
+      </div>
+    </Moldura>
+  );
+}
+
+/* -------------------------------- principal ------------------------------- */
+
+export function PaginaLinks() {
+  const [utm, setUtm] = useState<Record<string, string> | null>(null);
+  const [aberto, setAberto] = useState<Servico | null>(null);
+
+  useEffect(() => {
+    const u = lerUtm();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUtm(u);
+    const s = servicoDe(new URLSearchParams(window.location.search).get("s") || "");
+    if (s) setAberto(s);
+    registrar(s ? `abriu:${s.slug}` : "view", u);
+    const onPop = () => setAberto(servicoDe(new URLSearchParams(window.location.search).get("s") || "") || null);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  if (!utm) return <div className="min-h-[100svh] bg-studio" />;
+
+  const abrir = (s: Servico) => {
+    registrar(`clique:${s.slug}`, utm);
+    const q = new URLSearchParams(window.location.search); q.set("s", s.slug);
+    window.history.pushState(null, "", `?${q.toString()}`);
+    setAberto(s);
+  };
+  const fechar = () => {
+    const q = new URLSearchParams(window.location.search); q.delete("s");
+    const qs = q.toString();
+    window.history.pushState(null, "", qs ? `?${qs}` : window.location.pathname);
+    setAberto(null);
+    window.scrollTo({ top: 0 });
+  };
+
+  return aberto ? <Formulario key={aberto.slug} s={aberto} utm={utm} onSair={fechar} /> : <Links onEscolher={abrir} utm={utm} />;
+}
