@@ -81,7 +81,7 @@ const INCLUI = [
 const FAQ = [
   { q: "Preciso saber programar?", a: "Não. O projeto é construído ao vivo e cada decisão é explicada. Quem é técnico sai com o caminho para construir; quem decide sai sabendo o que pedir e como avaliar." },
   { q: "Como funciona o certificado?", a: "Ao final você recebe o certificado de 40 horas emitido pela Veriddan AI Studio. A carga horária soma os encontros ao vivo e o material de apoio." },
-  { q: "Qual é o investimento?", a: "R$ 8.000 por vaga. As vagas são limitadas e as condições de pagamento o Leandro passa direto no WhatsApp para quem registrar interesse." },
+  { q: "Qual é o investimento?", a: "R$ 8.000 por vaga, com pagamento em até 12x. As vagas são limitadas e os detalhes o Leandro passa direto no WhatsApp para quem registrar interesse." },
   { q: "E se não for o que eu esperava?", a: "Satisfação garantida ou o seu dinheiro de volta. Basta pedir antes da emissão do certificado e devolvemos o valor." },
   { q: "O que acontece depois que eu registro interesse?", a: "Você escolhe a turma, responde quatro perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
 ];
@@ -363,7 +363,7 @@ export function PaginaImersao() {
             </Revela>
             <Revela d={180} className="mt-9 flex flex-col items-center gap-3.5">
               <Botao onClick={() => abrir("hero")} />
-              <span className="text-[13px] text-muted">Vagas limitadas{faltam ? ` · ${faltam.toLowerCase()}` : ""}</span>
+              <span className="text-[13px] text-muted">R$ 8.000 · <strong className="font-semibold text-green-2">em até 12x</strong> · vagas limitadas{faltam ? ` · ${faltam.toLowerCase()}` : ""}</span>
             </Revela>
           </div>
         </section>
@@ -581,6 +581,10 @@ export function PaginaImersao() {
                     <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Conta v="8.000" /></span>
                   </div>
                   <span className="mt-2 block text-[14px] text-muted">por vaga · vagas limitadas</span>
+                  <span className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-green-2/25 bg-green-2/[.08] px-4 py-2 text-[15px] font-semibold tracking-[-0.01em] text-green-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
+                    Pagamento em até 12x
+                  </span>
                   <ul className="mt-8 flex flex-col gap-3.5 border-t border-black/[.07] pt-7">
                     {INCLUI.map((x) => (
                       <li key={x} className="flex gap-3.5 text-[15px] leading-[1.5] text-graphite">
