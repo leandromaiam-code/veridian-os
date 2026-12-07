@@ -112,7 +112,7 @@ export async function POST(request: Request) {
     respostas: r,
     atualizado_em: new Date().toISOString(),
   };
-  const tags = ["empreenda-com-ia", r.ideia === "nao" ? "sem-ideia" : r.ideia ? "com-ideia" : null, dest ? "destino-" + dest : null, dest ? "perfil-" + perfil(r) : null, teste ? "teste" : null].filter(Boolean) as string[];
+  const tags = ["Site · Empreenda com IA", r.ideia === "nao" ? "sem-ideia" : r.ideia ? "com-ideia" : null, dest ? "destino-" + dest : null, dest ? "perfil-" + perfil(r) : null, teste ? "teste" : null].filter(Boolean) as string[];
   const notes = `Empreenda com IA · ${dest ? DESTINO_TXT[dest] + " · " + PERFIS[perfil(r)].nome : "parou depois do contato"}\nMeta: ${meta(r) ? reais(meta(r)) + " por mês em 12 meses" : "—"}\n\n${resumo(r)}`;
 
   let ok = false;

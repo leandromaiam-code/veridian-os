@@ -105,7 +105,9 @@ export async function POST(request: Request) {
 
   const referrer = limpa(body.referrer, 300);
   const canal = canalDe(limpa(utm.utm_source, 120), referrer);
-  const tag = `skill-${slug}`;
+  // Tag no padrão "Tipo · Tema" (Vortex): identifica a ação que trouxe o lead.
+  const NOMES: Record<string, string> = { superagent: "SuperAgent", "self-learning-agent": "Self-learning agent", "guia-stack-startup": "Guia stack de startup", "mvp-plan-agent": "MVP plan agent", "planejamento-de-conteudo": "Planejamento de conteúdo", "especificacao-de-produto": "Especificação de produto", "content-planner-agent": "Content planner agent" };
+  const tag = `Skill · ${NOMES[slug] ?? slug.replace(/-/g, " ")}`;
   const registro = {
     skill: slug,
     instagram: ig,

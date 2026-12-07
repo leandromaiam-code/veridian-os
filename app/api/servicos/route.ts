@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       company_id: COMPANY_ID, tenant_id: TENANT_ID, name: nome, email, phone, segment: servico.titulo,
       source: "website", bucket: "captacao", score: nota(r), notes,
-      tags: ["links", `servico-${servico.slug}`, ...(teste ? ["teste"] : [])],
+      tags: [`Links · ${servico.titulo}`, ...(teste ? ["teste"] : [])],
       metadata: {
         origem: `links-${servico.slug}`,
         servico: servico.titulo,
