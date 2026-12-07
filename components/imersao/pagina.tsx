@@ -20,7 +20,7 @@ const FAIXA = [
   { v: "1", t: "Projeto real, do início ao fim" },
   { v: "14", t: "Produtos com IA entregues" },
   { v: "47", t: "Automações em produção" },
-  { v: "EUA", t: "Certificado validado" },
+  { v: "40h", t: "Certificado Veriddan AI Studio" },
   { v: "28", t: "Agentes de IA em produção" },
   { v: "R$200M+", t: "Portfólio gerenciado" },
   { v: "2 a 16", t: "Semanas por produto" },
@@ -66,10 +66,18 @@ const TRAJETORIA = [
   { ic: "camadas", t: "Módulos proprietários", d: "Fabric, Vortex e Jarvis: ferramentas próprias que aceleram cada entrega." },
 ];
 
+const INCLUI = [
+  "3 encontros ao vivo no Zoom: 7, 8 e 9 de janeiro",
+  "Projeto real de AI Agent na indústria, do início ao fim",
+  "Material de apoio para levar à sua empresa",
+  "Certificado de 40 horas emitido pela Veriddan AI Studio",
+];
+
 const FAQ = [
   { q: "Preciso saber programar?", a: "Não. O projeto é construído ao vivo e cada decisão é explicada. Quem é técnico sai com o caminho para construir; quem decide sai sabendo o que pedir e como avaliar." },
-  { q: "Como funciona o certificado?", a: "Ao final dos três encontros você recebe certificado de participação validado por instituição americana." },
-  { q: "Qual é o investimento?", a: "As vagas são limitadas. O Leandro passa valores e condições da turma direto no WhatsApp para quem registrar interesse." },
+  { q: "Como funciona o certificado?", a: "Ao final você recebe o certificado de 40 horas emitido pela Veriddan AI Studio. A carga horária soma os três encontros ao vivo e o material de apoio." },
+  { q: "Qual é o investimento?", a: "R$ 8.000 por vaga. As vagas são limitadas e as condições de pagamento o Leandro passa direto no WhatsApp para quem registrar interesse." },
+  { q: "E se não for o que eu esperava?", a: "Satisfação garantida ou o seu dinheiro de volta. Basta pedir antes da emissão do certificado e devolvemos o valor." },
   { q: "O que acontece depois que eu registro interesse?", a: "Você responde quatro perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
 ];
 
@@ -205,6 +213,57 @@ function Console() {
   );
 }
 
+/* Arte do certificado (HTML, sem imagem): papel claro, moldura verde, selo girando. */
+function Selo() {
+  const txt = "VERIDDAN AI STUDIO · 40 HORAS · CERTIFICADO · ";
+  return (
+    <div className="relative h-[92px] w-[92px] flex-none sm:h-[108px] sm:w-[108px]">
+      <svg viewBox="0 0 120 120" className="im-selo absolute inset-0 h-full w-full text-green-2">
+        <defs><path id="im-selo-c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5" />
+        <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5" />
+        <text fill="currentColor" style={{ fontSize: 9.2, letterSpacing: 2.2, fontFamily: "var(--font-mono, monospace)" }}><textPath href="#im-selo-c">{txt}{txt}</textPath></text>
+      </svg>
+      <div className="absolute inset-[26%] flex flex-col items-center justify-center rounded-full bg-[#0b2e24] text-white">
+        <span className="text-[19px] font-semibold leading-none tracking-[-0.04em] sm:text-[22px]">40h</span>
+      </div>
+    </div>
+  );
+}
+
+function Certificado() {
+  return (
+    <div className="im-cert relative aspect-[1.414] w-full overflow-hidden rounded-[10px] bg-[#fbfaf5] p-[3.2%] text-graphite shadow-[0_50px_100px_-40px_rgba(11,46,36,.55),0_0_0_1px_rgba(11,46,36,.08)]">
+      <Feixe />
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[.5] [background:repeating-radial-gradient(circle_at_100%_0%,transparent_0_10px,rgba(15,107,79,.05)_10px_11px)]" />
+      <div className="relative flex h-full flex-col rounded-[6px] border-[1.5px] border-green-2/70 p-[5%] outline outline-1 outline-offset-[5px] outline-green-2/25">
+        <div className="flex items-start justify-between">
+          <div className="flex items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO} alt="" className="h-6 w-6 object-contain sm:h-8 sm:w-8" />
+            <span className="text-[10px] font-semibold tracking-[-0.01em] sm:text-[13px]">Veriddan <span className="font-normal text-muted">AI Studio</span></span>
+          </div>
+          <span className="font-mono text-[7px] uppercase tracking-[.18em] text-muted sm:text-[9px]">Turma janeiro 2027</span>
+        </div>
+        <div className="mt-[4%] flex-1">
+          <span className="block font-mono text-[7.5px] uppercase tracking-[.32em] text-green-2 sm:text-[10px]">Certificado de conclusão</span>
+          <span className="mt-[2.5%] block text-[9px] text-text sm:text-[12px]">Certificamos que</span>
+          <span className="mt-[1.5%] block border-b border-black/10 pb-[1.5%] text-[20px] font-semibold leading-none tracking-[-0.04em] sm:text-[30px]">Seu nome aqui</span>
+          <p className="mt-[3%] max-w-[46ch] text-[8.5px] leading-[1.55] text-text sm:text-[11.5px]">concluiu a imersão <strong className="font-semibold text-graphite">Projeto real de AI Agent na indústria</strong>, com carga horária de <strong className="font-semibold text-graphite">40 horas</strong>, incluindo os encontros ao vivo e o material de apoio.</p>
+        </div>
+        <div className="flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <span className="block w-[150px] border-b border-graphite/60 pb-1 text-[12px] font-semibold tracking-[-0.03em] text-green sm:w-[190px] sm:text-[15px]">Leandro M. Mallet</span>
+            <span className="mt-1 block text-[7.5px] text-muted sm:text-[10px]">Fundador · Veriddan AI Studio</span>
+            <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[.14em] text-muted sm:text-[8.5px]">7, 8 e 9 de janeiro de 2027</span>
+          </div>
+          <Selo />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Pergunta({ q, a }: { q: string; a: string }) {
   const [aberta, setAberta] = useState(false);
   return (
@@ -247,7 +306,7 @@ export function PaginaImersao() {
     addEventListener("scroll", rolar, { passive: true }); addEventListener("pointermove", mover, { passive: true }); rolar();
     const links = document.querySelectorAll<HTMLAnchorElement>(".im-nav a");
     const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle("im-ativo", l.getAttribute("href") === `#${e.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
-    ["programa", "quem", "perguntas"].forEach((id) => { const el = document.getElementById(id); if (el) so.observe(el); });
+    ["programa", "quem", "investimento", "perguntas"].forEach((id) => { const el = document.getElementById(id); if (el) so.observe(el); });
     return () => { removeEventListener("scroll", rolar); removeEventListener("pointermove", mover); so.disconnect(); };
   }, [utm, aberto]);
 
@@ -272,6 +331,7 @@ export function PaginaImersao() {
           <nav className="im-nav hidden items-center gap-0.5 rounded-full border border-black/[.08] bg-white/60 p-1 text-[13.5px] text-text md:flex">
             <a href="#programa" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Programa</a>
             <a href="#quem" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Quem conduz</a>
+            <a href="#investimento" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Investimento</a>
             <a href="#perguntas" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Perguntas</a>
           </nav>
           <button type="button" onClick={() => abrir("topo")} className={`${CTA} px-4 py-2 text-[13.5px]`}>Quero participar</button>
@@ -394,7 +454,7 @@ export function PaginaImersao() {
               </Revela>
             ))}
           </div>
-          <Revela className="mt-6"><p className="text-[14px] text-muted">Certificado de participação validado por instituição americana ao final.</p></Revela>
+          <Revela className="mt-6"><p className="text-[14px] text-muted">Certificado de 40 horas emitido pela Veriddan AI Studio, somando os encontros ao vivo e o material de apoio.</p></Revela>
         </section>
 
         {/* 04 · casos reais (portfólio) */}
@@ -484,9 +544,53 @@ export function PaginaImersao() {
           </div>
         </section>
 
+        {/* 07 · investimento: certificado + preço + garantia */}
+        <section id="investimento" className="relative scroll-mt-24 overflow-hidden border-t border-black/[.08] bg-white/40">
+          <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+            <div className="text-center">
+              <Revela><Rotulo n="07" t="Investimento" centro /></Revela>
+              <Revela d={60}><h2 className={`${H} mx-auto mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Três dias que viram 40 horas de certificado.</h2></Revela>
+            </div>
+            <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
+              <Revela d={80}>
+                <Inclina><Certificado /></Inclina>
+                <p className="mt-5 text-center font-mono text-[10.5px] uppercase tracking-[.16em] text-muted">Certificado de 40 horas · emitido pela Veriddan AI Studio</p>
+              </Revela>
+              <Revela d={140}>
+                <div className="im-spot im-card relative overflow-hidden rounded-[28px] border border-black/[.08] bg-white p-8 sm:p-10">
+                  <Feixe />
+                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma de janeiro</span>
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className="text-[22px] font-semibold tracking-[-0.03em] text-graphite">R$</span>
+                    <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Conta v="8.000" /></span>
+                  </div>
+                  <span className="mt-2 block text-[14px] text-muted">por vaga · vagas limitadas</span>
+                  <ul className="mt-8 flex flex-col gap-3.5 border-t border-black/[.07] pt-7">
+                    {INCLUI.map((x) => (
+                      <li key={x} className="flex gap-3.5 text-[15px] leading-[1.5] text-graphite">
+                        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-green-2/10 text-green-2">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                        </span>{x}
+                      </li>
+                    ))}
+                  </ul>
+                  <Botao onClick={() => abrir("preco")} className="mt-9 w-full" />
+                  <div className="mt-6 flex gap-4 rounded-[18px] border border-green-2/15 bg-green-2/[.05] p-5">
+                    <Icone n="escudo" />
+                    <div>
+                      <span className="block text-[15px] font-semibold tracking-[-0.02em] text-graphite">Satisfação garantida ou o seu dinheiro de volta</span>
+                      <span className="mt-1 block text-[13.5px] leading-[1.55] text-text">Não era o que você esperava? Devolvemos o valor. Basta pedir antes da emissão do certificado.</span>
+                    </div>
+                  </div>
+                </div>
+              </Revela>
+            </div>
+          </div>
+        </section>
+
         {/* perguntas */}
         <section id="perguntas" className="mx-auto max-w-3xl scroll-mt-24 px-5 pb-24 md:pb-32">
-          <Revela><Rotulo n="07" t="Perguntas frequentes" /></Revela>
+          <Revela><Rotulo n="08" t="Perguntas frequentes" /></Revela>
           <Revela d={60}><h2 className={`${H} mt-6 text-[34px] leading-[1.05] sm:text-[44px]`}>Antes de registrar seu interesse.</h2></Revela>
           <div className="mt-10 border-t border-black/[.08]">
             {FAQ.map((f) => <Pergunta key={f.q} q={f.q} a={f.a} />)}
@@ -544,8 +648,10 @@ export function PaginaImersao() {
         @keyframes im-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.08)}}
         .im-anel{position:absolute;top:50%;left:50%;width:min(760px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.8;background:conic-gradient(from 0deg,transparent 0deg,rgba(62,224,166,.55) 60deg,transparent 120deg,rgba(34,211,197,.35) 220deg,transparent 280deg);-webkit-mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 70.4%,transparent 71%);mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 70.4%,transparent 71%);animation:im-anel 22s linear infinite}
         .im-anel-2{width:min(1060px,180vw);opacity:.45;animation-duration:34s;animation-direction:reverse}
+        .im-selo{animation:im-selo 30s linear infinite;transform-origin:50% 50%}
+        @keyframes im-selo{to{transform:rotate(360deg)}}
         @keyframes im-anel{to{transform:translate(-50%,-50%) rotate(360deg)}}
-        @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.im-rv{opacity:1;transform:none;filter:none;transition:none}.im-dot,.im-glow,.im-linha,.im-cursor,.im-grao,.im-ticker-trilho,.im-beam,.im-orbe,.im-anel{animation:none}.im-tilt{transform:none}}
+        @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.im-rv{opacity:1;transform:none;filter:none;transition:none}.im-dot,.im-glow,.im-linha,.im-cursor,.im-grao,.im-ticker-trilho,.im-beam,.im-orbe,.im-anel,.im-selo{animation:none}.im-tilt{transform:none}}
       `}</style>
     </div>
   );
