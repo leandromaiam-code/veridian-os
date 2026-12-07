@@ -12,6 +12,8 @@ const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/
 
 export const btn =
   "relative w-full overflow-hidden rounded-full bg-green-3 px-6 py-[17px] text-[15px] font-medium tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_18px_40px_-18px_rgba(11,74,55,.85)] transition-[transform,background-color,opacity] duration-300 hover:bg-green active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none";
+// Páginas próprias (ex.: Imersão) usam uma cor de destaque só no botão principal.
+const btnDestaque = btn.replace("bg-green-3", "bg-[#6d28ff]").replace("hover:bg-green", "hover:bg-[#5b1ee0]").replace("rgba(11,74,55,.85)", "rgba(109,40,255,.75)");
 const campoCls =
   "block w-full rounded-2xl border border-line bg-white/80 px-5 py-4 text-[16px] text-graphite outline-none backdrop-blur transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]";
 
@@ -199,7 +201,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
           <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
-          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
+          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${s.pagina ? btnDestaque : btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
           <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">{s.pagina ? "Voltar" : "Voltar aos links"}</button>
         </div></div>
       </Moldura>
@@ -250,7 +252,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
         </form>
       </main>
       <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6 [background:linear-gradient(to_top,var(--color-studio)_55%,transparent)]">
-        <div className="mx-auto max-w-xl"><button type="submit" form="lk-contato" className={btn} disabled={!valido || enviando}>{enviando ? "Enviando…" : "Enviar"}</button></div>
+        <div className="mx-auto max-w-xl"><button type="submit" form="lk-contato" className={s.pagina ? btnDestaque : btn} disabled={!valido || enviando}>{enviando ? "Enviando…" : "Enviar"}</button></div>
       </div>
     </Moldura>
   );

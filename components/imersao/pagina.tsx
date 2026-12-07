@@ -5,6 +5,7 @@ import { IMERSAO } from "@/lib/links";
 import { Formulario, lerUtm, registrar } from "@/components/links/pagina";
 
 /* Imersão de janeiro (/pt/imersao): registro de interesse na turma.
+ * Cores: verde e bege fazem 90% do trabalho; o violeta só aparece no botão que leva ao WhatsApp.
  * Visual do site Veriddan (fundo claro, verde e dourado) com a estrutura do
  * portfólio do Leandro. O formulário é o mesmo da página de links; o lead entra
  * no Vortex com a tag "Imersão · AI Agent na indústria" e o Leandro é avisado. */
@@ -64,7 +65,7 @@ function Botao({ onClick, ghost = false, children }: { onClick: () => void; ghos
   return (
     <button type="button" onClick={onClick}
       className={`group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full px-7 text-[15px] font-medium transition-[background-color,transform,box-shadow] duration-300 active:scale-[.985] ${
-        ghost ? "border border-line-2 bg-white/70 text-graphite hover:bg-white" : "bg-green text-white shadow-[0_18px_40px_-18px_rgba(11,74,55,.85)] hover:bg-green-3"
+        ghost ? "border border-line-2 bg-white/70 text-graphite hover:bg-white" : "bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0]"
       }`}>
       {children}{!ghost && <span className="transition-transform duration-300 group-hover:translate-x-1"><Seta /></span>}
     </button>
@@ -82,20 +83,20 @@ export function PaginaImersao() {
     registrar("view", u, PAGINA);
   }, []);
 
-  if (!utm) return <div className="min-h-[100svh] bg-studio" />;
+  if (!utm) return <div className="min-h-[100svh] bg-[#f3f0e7]" />;
   if (aberto) return <Formulario s={IMERSAO} utm={utm} onSair={() => { setAberto(false); window.scrollTo({ top: 0 }); }} />;
 
   const abrir = (onde: string) => { registrar(`clique:${onde}`, utm, PAGINA); setAberto(true); };
   const verComo = () => document.getElementById("como")?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <div className="relative min-h-[100svh] overflow-x-hidden bg-studio text-graphite">
+    <div className="relative min-h-[100svh] overflow-x-hidden bg-[#f3f0e7] text-graphite">
       {/* fundo: grade fina + luz verde e dourada */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[1100px] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,#000_30%,transparent_75%)] opacity-70" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_85%_-5%,rgba(15,93,69,.13),transparent_60%),radial-gradient(700px_420px_at_0%_40%,rgba(184,146,90,.12),transparent_60%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_85%_-5%,rgba(15,93,69,.13),transparent_60%),radial-gradient(700px_420px_at_0%_40%,rgba(15,93,69,.07),transparent_60%)]" />
 
       {/* topo */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-studio/80 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-[#f3f0e7]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
           <a href="/pt" className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -105,7 +106,7 @@ export function PaginaImersao() {
               <small className="mt-1 block font-mono text-[9px] uppercase tracking-[.3em] text-green-2">AI Studio &amp; Ventures</small>
             </span>
           </a>
-          <button type="button" onClick={() => abrir("topo")} className="rounded-full bg-green px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-green-3">Quero participar</button>
+          <button type="button" onClick={() => abrir("topo")} className="rounded-full bg-[#6d28ff] px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#5b1ee0]">Quero participar</button>
         </div>
       </header>
 
@@ -120,7 +121,7 @@ export function PaginaImersao() {
             </Revela>
             <Revela d={80}>
               <h1 className="mt-5 font-cormorant text-[44px] font-normal leading-[1.02] tracking-[-.02em] sm:text-[58px] lg:text-[70px]">
-                Projeto real de <em className="text-green-2">AI Agent</em> na <em className="text-gold">indústria</em>.
+                Projeto real de <em className="text-green-2">AI Agent</em> na <em className="text-green-2">indústria</em>.
               </h1>
             </Revela>
             <Revela d={160}>
@@ -134,7 +135,7 @@ export function PaginaImersao() {
               <Botao ghost onClick={verComo}>Como funciona</Botao>
             </Revela>
             <Revela d={400}>
-              <p className="mt-5 flex items-center gap-2 text-[13.5px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-gold" /><Faltam /> · registro de interesse na turma</p>
+              <p className="mt-5 flex items-center gap-2 text-[13.5px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-green-2" /><Faltam /> · registro de interesse na turma</p>
             </Revela>
           </div>
 
@@ -151,7 +152,7 @@ export function PaginaImersao() {
                 </div>
                 <div className="relative px-6 py-7">
                   <div aria-hidden className="absolute bottom-10 left-[39px] top-10 w-px bg-line" />
-                  <div aria-hidden className="im-flui absolute left-[37px] top-10 h-10 w-[5px] rounded-full bg-gradient-to-b from-transparent via-gold to-transparent" />
+                  <div aria-hidden className="im-flui absolute left-[37px] top-10 h-10 w-[5px] rounded-full bg-gradient-to-b from-transparent via-green-2 to-transparent" />
                   <ol className="relative flex flex-col gap-5">
                     {FLUXO.map((f, i) => (
                       <li key={f} className="flex items-center gap-4">
@@ -190,10 +191,10 @@ export function PaginaImersao() {
             {COMO.map((c, i) => (
               <Revela key={c.n} d={i * 100}>
                 <div className="group h-full rounded-[24px] border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-36px_rgba(11,74,55,.5)]">
-                  <span className="font-mono text-[11px] tracking-[.18em] text-gold">{c.n}</span>
+                  <span className="font-mono text-[11px] tracking-[.18em] text-green-2">{c.n}</span>
                   <h3 className="mt-5 font-cormorant text-[28px] leading-[1.1] text-graphite">{c.t}</h3>
                   <p className="mt-3 text-[15px] leading-[1.6] text-text">{c.d}</p>
-                  <span className="mt-6 block h-px w-10 bg-gold transition-[width] duration-500 group-hover:w-20" />
+                  <span className="mt-6 block h-px w-10 bg-green-2 transition-[width] duration-500 group-hover:w-20" />
                 </div>
               </Revela>
             ))}
@@ -205,13 +206,13 @@ export function PaginaImersao() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[.9fr_1.1fr] md:px-8 md:py-28">
             <div>
               <Revela><span className="font-mono text-[11px] uppercase tracking-[.22em] text-green-2">02 · Para quem é</span></Revela>
-              <Revela d={80}><h2 className="mt-4 font-cormorant text-[38px] font-normal leading-[1.05] tracking-[-.015em] sm:text-[52px]">Para quem vai levar IA para <em className="text-gold">dentro da operação</em>.</h2></Revela>
+              <Revela d={80}><h2 className="mt-4 font-cormorant text-[38px] font-normal leading-[1.05] tracking-[-.015em] sm:text-[52px]">Para quem vai levar IA para <em className="text-green-2">dentro da operação</em>.</h2></Revela>
             </div>
             <ul className="flex flex-col">
               {PARA.map((p, i) => (
                 <Revela key={p} d={i * 80}>
                   <li className="flex items-center gap-5 border-b border-line py-5 text-[16.5px] text-graphite">
-                    <span className="font-mono text-[11px] text-gold">{String(i + 1).padStart(2, "0")}</span>{p}
+                    <span className="font-mono text-[11px] text-green-2">{String(i + 1).padStart(2, "0")}</span>{p}
                   </li>
                 </Revela>
               ))}
@@ -232,7 +233,7 @@ export function PaginaImersao() {
               <Revela d={260}>
                 <p className="mt-5 max-w-[60ch] text-[15.5px] leading-[1.65] text-text">Hoje lidero a 4Profit AI LLC (Delaware, EUA) e a Veriddan AI Studio. Entreguei 14 produtos com IA, do conceito à receita, e implantei um ERP de operações com 47 automações para uma empresa de engenharia com 19 obras ativas.</p>
               </Revela>
-              <Revela d={320}><a href="https://portfolio.4profitai.com" target="_blank" rel="noopener" className="mt-6 inline-block text-[14.5px] font-medium text-green [background:linear-gradient(var(--color-gold),var(--color-gold))_0_100%/100%_1px_no-repeat] hover:[background-size:0_1px]">Ver o portfólio ↗</a></Revela>
+              <Revela d={320}><a href="https://portfolio.4profitai.com" target="_blank" rel="noopener" className="mt-6 inline-block text-[14.5px] font-medium text-green [background:linear-gradient(var(--color-green),var(--color-green))_0_100%/100%_1px_no-repeat] hover:[background-size:0_1px]">Ver o portfólio ↗</a></Revela>
             </div>
             <div className="grid grid-cols-2 gap-3 self-start">
               {NUMEROS.map((n, i) => (
@@ -252,11 +253,11 @@ export function PaginaImersao() {
           <Revela>
             <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0a3d2e] via-green-3 to-green px-7 py-14 text-center text-white shadow-[0_40px_90px_-40px_rgba(11,74,55,.9)] sm:px-14 sm:py-20">
               <span aria-hidden className="im-brilho pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/[.12] to-transparent" />
-              <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(212,184,134,.28),transparent_65%)]" />
-              <span className="relative font-mono text-[11px] uppercase tracking-[.22em] text-gold-soft">7, 8 e 9 de janeiro · ao vivo no Zoom</span>
-              <h2 className="relative mx-auto mt-5 max-w-[20ch] font-cormorant text-[38px] font-normal leading-[1.05] sm:text-[56px]">Comece o ano preparado para essa <em className="text-gold-soft">nova era</em>.</h2>
+              <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.10),transparent_65%)]" />
+              <span className="relative font-mono text-[11px] uppercase tracking-[.22em] text-white/60">7, 8 e 9 de janeiro · ao vivo no Zoom</span>
+              <h2 className="relative mx-auto mt-5 max-w-[20ch] font-cormorant text-[38px] font-normal leading-[1.05] sm:text-[56px]">Comece o ano preparado para essa <em className="text-white">nova era</em>.</h2>
               <p className="relative mx-auto mt-5 max-w-[44ch] text-[15.5px] leading-[1.6] text-white/75">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
-              <button type="button" onClick={() => abrir("final")} className="group relative mt-9 inline-flex min-h-[54px] items-center gap-3 rounded-full bg-gold-soft px-8 text-[15px] font-medium text-green-3 transition-[transform,background-color] duration-300 hover:bg-white active:scale-[.985]">
+              <button type="button" onClick={() => abrir("final")} className="group relative mt-9 inline-flex min-h-[54px] items-center gap-3 rounded-full px-8 text-[15px] font-medium bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0] transition-[transform,background-color] duration-300 active:scale-[.985]">
                 Quero ser contatado no WhatsApp <span className="transition-transform duration-300 group-hover:translate-x-1"><Seta /></span>
               </button>
             </div>
@@ -267,7 +268,7 @@ export function PaginaImersao() {
 
       {/* botão fixo no celular */}
       <div className="fixed inset-x-0 bottom-0 z-30 px-4 pb-4 pt-6 [background:linear-gradient(to_top,var(--color-studio)_55%,transparent)] md:hidden">
-        <button type="button" onClick={() => abrir("fixo")} className="flex w-full items-center justify-center gap-3 rounded-full bg-green py-4 text-[15px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(11,74,55,.85)]">Quero ser contatado no WhatsApp <Seta /></button>
+        <button type="button" onClick={() => abrir("fixo")} className="flex w-full items-center justify-center gap-3 rounded-full py-4 text-[15px] font-medium bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0]">Quero ser contatado no WhatsApp <Seta /></button>
       </div>
 
       <style>{`
