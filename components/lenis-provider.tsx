@@ -11,8 +11,9 @@ declare global {
   }
 }
 
-// Páginas com rolagem normal (sem o slideshow por zonas): o funil Empreenda com IA.
-const SEM_SNAP = /\/empreenda(\/|$)/;
+// Páginas com rolagem normal do navegador (sem o slideshow por zonas):
+// funil Empreenda com IA, página de links e Imersão.
+const SEM_SNAP = /\/(empreenda|links|imersao)(\/|$)/;
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
