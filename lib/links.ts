@@ -9,6 +9,8 @@ export type Servico = {
   tag?: string; pagina?: string; contato?: string;
   /** Depois do cadastro, abre a página da opção escolhida (campo -> valor -> endereço). */
   destino?: { campo: string; urls: Record<string, string> };
+  /** Página em inglês: textos fixos do formulário em inglês. */
+  en?: boolean;
 };
 
 const fatura = (titulo: string, nota?: string, curto = "Faturamento mensal"): Pergunta => ({
@@ -295,7 +297,31 @@ export const ANO_2027: Servico = {
   destino: { campo: "caminho", urls: { empresa: "/pt/ia-integrada", capacitar: "/pt/imersao" } },
 };
 
-export const servicoDe = (slug: string) => [...SERVICOS, IMERSAO, ANO_2027].find((s) => s.slug === slug && !s.href);
+export const ANO_2027_EN: Servico = {
+  slug: "2027-en",
+  titulo: "2027 · Ahead of the competition",
+  chamada: "AI agents",
+  descricao: "How to start the year ahead of the competition.",
+  cta: "Continue",
+  tag: "Post · 2027 Agentes",
+  pagina: "/en/2027",
+  contato: "Where should we send it?",
+  en: true,
+  perguntas: [
+    {
+      campo: "caminho",
+      curto: "Wants",
+      titulo: "How do you want to start 2027?",
+      opcoes: [
+        { v: "empresa", t: "Put AI agents to work in my company" },
+        { v: "capacitar", t: "Learn to build AI agents" },
+      ],
+    },
+  ],
+  destino: { campo: "caminho", urls: { empresa: "/", capacitar: "/en/skills/self-learning-agent" } },
+};
+
+export const servicoDe = (slug: string) => [...SERVICOS, IMERSAO, ANO_2027, ANO_2027_EN].find((s) => s.slug === slug && !s.href);
 
 export function rotulo(s: Servico, campo: string, v: string): string {
   return s.perguntas.find((p) => p.campo === campo)?.opcoes.find((o) => o.v === v)?.t ?? v;

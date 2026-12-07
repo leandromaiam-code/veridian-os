@@ -155,6 +155,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
   const [erro, setErro] = useState("");
   const [feito, setFeito] = useState(false);
   const total = s.perguntas.length + 1;
+  const tx = (pt: string, en: string) => (s.en ? en : pt);
   const visto = useRef("");
 
   useEffect(() => {
@@ -195,7 +196,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
         setTimeout(() => { window.location.href = whatsappUrl(msg); }, 1400);
       }
     }
-    else setErro("Não conseguimos salvar agora. Toque abaixo para falar com a gente pelo WhatsApp.");
+    else setErro(tx("Não conseguimos salvar agora. Toque abaixo para falar com a gente pelo WhatsApp.", "We couldn't save it right now. Tap below to reach us on WhatsApp."));
   }
 
   const primeiro = nome.trim().split(" ")[0];
@@ -207,12 +208,12 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
           <Em i={0}><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-mint text-green">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span></Em>
-          <Em i={1}><h1 className={`mt-6 ${tituloCls(s)} text-[38px] leading-[1.08] text-graphite`}>{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
-          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.destino ? "Abrindo a próxima página…" : s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
+          <Em i={1}><h1 className={`mt-6 ${tituloCls(s)} text-[38px] leading-[1.08] text-graphite`}>{primeiro ? tx(`Recebemos, ${primeiro}.`, `Thanks, ${primeiro}.`) : tx("Recebemos.", "Thanks.")}</h1></Em>
+          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.destino ? tx("Abrindo a próxima página…", "Opening the next page…") : s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
-          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${s.pagina ? btnDestaque : btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
-          <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">{s.pagina ? "Voltar" : "Voltar aos links"}</button>
+          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${s.pagina ? btnDestaque : btn} flex items-center justify-center`}>{tx("Falar agora no WhatsApp", "Talk to us on WhatsApp")}</a>
+          <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">{s.pagina ? tx("Voltar", "Back") : "Voltar aos links"}</button>
         </div></div>
       </Moldura>
     );
@@ -251,18 +252,18 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-10">
         <form id="lk-contato" onSubmit={enviar} className="flex flex-col gap-3">
           <Em i={0}><h1 className={`mb-5 text-center ${tituloCls(s)} text-[31px] leading-[1.1] text-graphite sm:text-[38px]`}>{s.contato ?? "Para onde enviamos a proposta?"}</h1></Em>
-          <Em i={1}><input className={campoCls} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
-          <Em i={2}><input className={campoCls} placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
-          <Em i={3}><input className={campoCls} placeholder="Seu e-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
+          <Em i={1}><input className={campoCls} placeholder={tx("Seu nome", "Your name")} autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
+          <Em i={2}><input className={campoCls} placeholder={tx("WhatsApp com DDD", "WhatsApp with country code")} inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
+          <Em i={3}><input className={campoCls} placeholder={tx("Seu e-mail", "Your email")} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-          <Em i={4}><p className="mt-1 text-center text-[12.5px] text-muted">Seus dados ficam só com a Veriddan e são usados apenas para este contato.</p></Em>
+          <Em i={4}><p className="mt-1 text-center text-[12.5px] text-muted">{tx("Seus dados ficam só com a Veriddan e são usados apenas para este contato.", "Your details stay with Veriddan and are only used for this contact.")}</p></Em>
           {erro && <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {erro} <a className="underline" href={whatsappUrl(msg)} target="_blank" rel="noopener">Abrir WhatsApp</a>
+            {erro} <a className="underline" href={whatsappUrl(msg)} target="_blank" rel="noopener">{tx("Abrir WhatsApp", "Open WhatsApp")}</a>
           </div>}
         </form>
       </main>
       <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6 [background:linear-gradient(to_top,var(--color-studio)_55%,transparent)]">
-        <div className="mx-auto max-w-xl"><button type="submit" form="lk-contato" className={s.pagina ? btnDestaque : btn} disabled={!valido || enviando}>{enviando ? "Enviando…" : "Enviar"}</button></div>
+        <div className="mx-auto max-w-xl"><button type="submit" form="lk-contato" className={s.pagina ? btnDestaque : btn} disabled={!valido || enviando}>{enviando ? tx("Enviando…", "Sending…") : tx("Enviar", "Send")}</button></div>
       </div>
     </Moldura>
   );
