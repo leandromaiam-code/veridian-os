@@ -16,7 +16,7 @@ const PAGINA = "/pt/imersao";
 const INICIO = Date.parse("2027-01-07T00:00:00-03:00");
 
 const FAIXA = [
-  { v: "3", t: "Encontros ao vivo" },
+  { v: "2", t: "Turmas ao vivo em janeiro" },
   { v: "1", t: "Projeto real, do início ao fim" },
   { v: "14", t: "Produtos com IA entregues" },
   { v: "47", t: "Automações em produção" },
@@ -39,10 +39,15 @@ const CONSTROI = [
   { ic: "escudo", t: "Aprovação humana", d: "O agente prepara a decisão; uma pessoa aprova, dentro do fluxo." },
 ];
 
+const TURMAS = [
+  { n: "Turma 1", dias: "7, 8 e 9 de janeiro" },
+  { n: "Turma 2", dias: "27, 28, 29 e 30 de janeiro" },
+];
+
 const PROGRAMA = [
-  { d: "Dia 1", data: "7 de janeiro", t: "Do processo ao desenho do agente", i: ["Onde um agente dá retorno na indústria", "Escolha do processo do projeto real", "Mapa de dados, regras e decisões"] },
-  { d: "Dia 2", data: "8 de janeiro", t: "Construção ao vivo", i: ["O agente lendo os dados da operação", "Integração com os sistemas da empresa", "Testes com casos reais"] },
-  { d: "Dia 3", data: "9 de janeiro", t: "Em operação", i: ["Aprovação humana e acompanhamento", "Como medir o resultado", "Plano para levar à sua empresa e certificado"] },
+  { d: "Etapa 1", t: "Do processo ao desenho do agente", i: ["Onde um agente dá retorno na indústria", "Escolha do processo do projeto real", "Mapa de dados, regras e decisões"] },
+  { d: "Etapa 2", t: "Construção ao vivo", i: ["O agente lendo os dados da operação", "Integração com os sistemas da empresa", "Testes com casos reais"] },
+  { d: "Etapa 3", t: "Em operação", i: ["Aprovação humana e acompanhamento", "Como medir o resultado", "Plano para levar à sua empresa e certificado"] },
 ];
 
 const SHOTS = "https://portfolio.4profitai.com/images/shots";
@@ -67,7 +72,7 @@ const TRAJETORIA = [
 ];
 
 const INCLUI = [
-  "3 encontros ao vivo no Zoom: 7, 8 e 9 de janeiro",
+  "Encontros ao vivo no Zoom, na turma que você escolher",
   "Projeto real de AI Agent na indústria, do início ao fim",
   "Material de apoio para levar à sua empresa",
   "Certificado de 40 horas emitido pela Veriddan AI Studio",
@@ -75,10 +80,10 @@ const INCLUI = [
 
 const FAQ = [
   { q: "Preciso saber programar?", a: "Não. O projeto é construído ao vivo e cada decisão é explicada. Quem é técnico sai com o caminho para construir; quem decide sai sabendo o que pedir e como avaliar." },
-  { q: "Como funciona o certificado?", a: "Ao final você recebe o certificado de 40 horas emitido pela Veriddan AI Studio. A carga horária soma os três encontros ao vivo e o material de apoio." },
+  { q: "Como funciona o certificado?", a: "Ao final você recebe o certificado de 40 horas emitido pela Veriddan AI Studio. A carga horária soma os encontros ao vivo e o material de apoio." },
   { q: "Qual é o investimento?", a: "R$ 8.000 por vaga. As vagas são limitadas e as condições de pagamento o Leandro passa direto no WhatsApp para quem registrar interesse." },
   { q: "E se não for o que eu esperava?", a: "Satisfação garantida ou o seu dinheiro de volta. Basta pedir antes da emissão do certificado e devolvemos o valor." },
-  { q: "O que acontece depois que eu registro interesse?", a: "Você responde quatro perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
+  { q: "O que acontece depois que eu registro interesse?", a: "Você escolhe a turma, responde quatro perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
 ];
 
 const FLUXO = ["Dados da operação", "AI Agent", "Sistemas da empresa", "Decisão com aprovação"];
@@ -255,7 +260,7 @@ function Certificado() {
           <div className="min-w-0">
             <span className="block w-[150px] border-b border-graphite/60 pb-1 text-[12px] font-semibold tracking-[-0.03em] text-green sm:w-[190px] sm:text-[15px]">Leandro M. Mallet</span>
             <span className="mt-1 block text-[7.5px] text-muted sm:text-[10px]">Fundador · Veriddan AI Studio</span>
-            <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[.14em] text-muted sm:text-[8.5px]">7, 8 e 9 de janeiro de 2027</span>
+            <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[.14em] text-muted sm:text-[8.5px]">Janeiro de 2027</span>
           </div>
           <Selo />
         </div>
@@ -345,7 +350,7 @@ export function PaginaImersao() {
           <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-32 text-center md:pt-40">
             <Revela>
               <span className="inline-flex items-center gap-2.5 rounded-full border border-black/[.08] bg-white/80 px-4 py-1.5 text-[13px] font-medium text-text">
-                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 7, 8 e 9 de janeiro
+                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 2 turmas em janeiro
               </span>
             </Revela>
             <Revela d={60}>
@@ -354,7 +359,7 @@ export function PaginaImersao() {
               </h1>
             </Revela>
             <Revela d={120}>
-              <p className="mx-auto mt-6 max-w-[36ch] text-[18px] leading-[1.55] text-text sm:text-[20px]">Três dias construindo, ao vivo, um agente de IA para a operação de uma indústria. Comece o ano preparado para essa nova era.</p>
+              <p className="mx-auto mt-6 max-w-[36ch] text-[18px] leading-[1.55] text-text sm:text-[20px]">Construindo, ao vivo, um agente de IA para a operação de uma indústria. Comece o ano preparado para essa nova era.</p>
             </Revela>
             <Revela d={180} className="mt-9 flex flex-col items-center gap-3.5">
               <Botao onClick={() => abrir("hero")} />
@@ -436,7 +441,18 @@ export function PaginaImersao() {
         {/* 03 · programa */}
         <section id="programa" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
           <Revela><Rotulo n="03" t="Programa" /></Revela>
-          <Revela d={60}><h2 className={`${H} mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Três encontros, um projeto do início ao fim.</h2></Revela>
+          <Revela d={60}><h2 className={`${H} mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Duas turmas, um projeto do início ao fim.</h2></Revela>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {TURMAS.map((t, i) => (
+              <Revela key={t.n} d={i * 70}>
+                <div className="im-spot im-card relative overflow-hidden rounded-[22px] border border-black/[.08] bg-white/70 p-7">
+                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">{t.n} · ao vivo no Zoom</span>
+                  <span className="mt-3 block text-[26px] font-semibold leading-[1.15] tracking-[-0.04em] text-graphite sm:text-[30px]">{t.dias}</span>
+                  <span className="mt-2 block text-[14px] text-muted">Você escolhe a turma no formulário.</span>
+                </div>
+              </Revela>
+            ))}
+          </div>
           <div className="relative mt-14 overflow-hidden border-t border-black/[.1]">
             <Feixe />
             {PROGRAMA.map((p, i) => (
@@ -444,7 +460,7 @@ export function PaginaImersao() {
                 <div className="im-spot group grid gap-5 border-b border-black/[.1] px-2 py-9 transition-colors duration-300 hover:bg-white/55 md:grid-cols-[180px_1fr_1.1fr] md:gap-10 md:px-4">
                   <div>
                     <span className="block text-[28px] font-semibold leading-none tracking-[-0.04em] text-green-2 transition-transform duration-500 group-hover:translate-x-1">{p.d}</span>
-                    <span className="mt-2.5 block font-mono text-[10.5px] uppercase tracking-[.16em] text-muted">{p.data} · Zoom</span>
+                    <span className="mt-2.5 block font-mono text-[10.5px] uppercase tracking-[.16em] text-muted">Ao vivo · Zoom</span>
                   </div>
                   <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.03em] text-graphite">{p.t}</h3>
                   <ul className="flex flex-col gap-2.5">
@@ -549,7 +565,7 @@ export function PaginaImersao() {
           <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
             <div className="text-center">
               <Revela><Rotulo n="07" t="Investimento" centro /></Revela>
-              <Revela d={60}><h2 className={`${H} mx-auto mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Três dias que viram 40 horas de certificado.</h2></Revela>
+              <Revela d={60}><h2 className={`${H} mx-auto mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Um projeto real que vira 40 horas de certificado.</h2></Revela>
             </div>
             <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
               <Revela d={80}>
@@ -559,7 +575,7 @@ export function PaginaImersao() {
               <Revela d={140}>
                 <div className="im-spot im-card relative overflow-hidden rounded-[28px] border border-black/[.08] bg-white p-8 sm:p-10">
                   <Feixe />
-                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma de janeiro</span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma que você escolher</span>
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className="text-[22px] font-semibold tracking-[-0.03em] text-graphite">R$</span>
                     <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Conta v="8.000" /></span>
@@ -603,7 +619,7 @@ export function PaginaImersao() {
             <div aria-hidden className="im-anel" />
             <div aria-hidden className="im-anel im-anel-2" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(126,226,184,.14),transparent)]" />
-            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">7, 8 e 9 de janeiro · ao vivo no Zoom</span>
+            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">Turma 1: 7 a 9 · Turma 2: 27 a 30 de janeiro · Zoom</span>
             <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px]">Comece o ano preparado para essa nova era.</h2>
             <p className="relative mx-auto mt-6 max-w-[42ch] text-[16px] leading-[1.6] text-white/70">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
             <Botao onClick={() => abrir("final")} className="relative mt-10" />

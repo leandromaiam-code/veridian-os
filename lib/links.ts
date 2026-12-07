@@ -215,13 +215,23 @@ export const SERVICOS: Servico[] = [
 export const IMERSAO: Servico = {
   slug: "imersao",
   titulo: "Imersão · Projeto real de AI Agent na indústria",
-  chamada: "7, 8 e 9 de janeiro · ao vivo no Zoom",
+  chamada: "2 turmas em janeiro · ao vivo no Zoom",
   descricao: "Comece o ano preparado para essa nova era.",
   cta: "Quero ser contatado no WhatsApp",
   tag: "Imersão · AI Agent na indústria",
   pagina: "/pt/imersao",
   contato: "Para quem o Leandro manda os detalhes da turma?",
   perguntas: [
+    {
+      campo: "turma",
+      curto: "Turma",
+      titulo: "Qual turma você prefere?",
+      nota: "Encontros ao vivo no Zoom.",
+      opcoes: [
+        { v: "turma-1", t: "Turma 1 · 7, 8 e 9 de janeiro" },
+        { v: "turma-2", t: "Turma 2 · 27, 28, 29 e 30 de janeiro" },
+      ],
+    },
     {
       campo: "posicao",
       curto: "Posição",
