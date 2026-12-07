@@ -15,25 +15,41 @@ const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/
 const PAGINA = "/pt/imersao";
 const INICIO = Date.parse("2027-01-07T00:00:00-03:00");
 
-const CONFIANCA = ["Ao vivo no Zoom", "3 encontros", "1 projeto real do início ao fim", "Certificado validado nos EUA"];
+const FAIXA = [
+  { v: "3", t: "Encontros ao vivo" },
+  { v: "1", t: "Projeto real, do início ao fim" },
+  { v: "14", t: "Produtos com IA entregues" },
+  { v: "47", t: "Automações em produção" },
+  { v: "EUA", t: "Certificado validado" },
+  { v: "28", t: "Agentes de IA em produção" },
+  { v: "R$200M+", t: "Portfólio gerenciado" },
+  { v: "2 a 16", t: "Semanas por produto" },
+];
 
 const POR_QUE = [
-  { t: "O agente executa, não só responde", d: "A IA deixou de ser chat. Agentes já leem dados, cruzam sistemas e preparam decisões dentro da operação." },
-  { t: "Quem começa agora define o padrão", d: "Em 2027 a pergunta deixa de ser se a empresa vai usar agentes e passa a ser quem na empresa sabe implantar." },
-  { t: "Indústria tem o maior ganho", d: "Compras, manutenção, qualidade e planejamento são processos repetitivos, com dado e regra: o terreno ideal para um agente." },
+  { ic: "raio", t: "O agente executa, não só responde", d: "A IA deixou de ser chat. Agentes já leem dados, cruzam sistemas e preparam decisões dentro da operação." },
+  { ic: "alvo", t: "Quem começa agora define o padrão", d: "Em 2027 a pergunta deixa de ser se a empresa vai usar agentes e passa a ser quem na empresa sabe implantar." },
+  { ic: "fabrica", t: "Indústria tem o maior ganho", d: "Compras, manutenção, qualidade e planejamento são processos repetitivos, com dado e regra: o terreno ideal para um agente." },
 ];
 
 const CONSTROI = [
-  "Escolher o processo certo e medir o ganho antes de construir",
-  "Desenhar o agente: dados de entrada, regras e ferramentas",
-  "Conectar o agente aos sistemas que a empresa já usa",
-  "Manter a decisão final com uma pessoa, com aprovação no fluxo",
+  { ic: "alvo", t: "Processo certo", d: "Escolher onde o agente dá retorno e medir o ganho antes de construir." },
+  { ic: "camadas", t: "Desenho do agente", d: "Dados de entrada, regras de negócio e as ferramentas que ele pode usar." },
+  { ic: "codigo", t: "Integração", d: "O agente conectado aos sistemas que a empresa já usa, sem trocar nada." },
+  { ic: "escudo", t: "Aprovação humana", d: "O agente prepara a decisão; uma pessoa aprova, dentro do fluxo." },
 ];
 
 const PROGRAMA = [
   { d: "Dia 1", data: "7 de janeiro", t: "Do processo ao desenho do agente", i: ["Onde um agente dá retorno na indústria", "Escolha do processo do projeto real", "Mapa de dados, regras e decisões"] },
   { d: "Dia 2", data: "8 de janeiro", t: "Construção ao vivo", i: ["O agente lendo os dados da operação", "Integração com os sistemas da empresa", "Testes com casos reais"] },
   { d: "Dia 3", data: "9 de janeiro", t: "Em operação", i: ["Aprovação humana e acompanhamento", "Como medir o resultado", "Plano para levar à sua empresa e certificado"] },
+];
+
+const SHOTS = "https://portfolio.4profitai.com/images/shots";
+const CASOS = [
+  { selo: "Interno", nome: "ERP de Operações para Construtora", img: `${SHOTS}/erp.jpg`, d: "ERP de operações para uma empresa de engenharia com 180 colaboradores: compras, fiscal, contratos, frota e RH automatizados. 19 obras ativas.", m: [{ v: "47", t: "workflows" }, { v: "R$200M+", t: "em portfólio" }], tags: ["n8n", "PostgreSQL", "WhatsApp", "ERP"] },
+  { selo: "Enterprise", nome: "Vortex Sales", img: `${SHOTS}/vortex-app.jpg`, d: "CRM autônomo. 28 agentes de IA cuidam de prospecção, qualificação, abordagem e follow-up, sem intervenção humana.", m: [{ v: "28", t: "agentes de IA" }, { v: "226+", t: "testes" }], tags: ["Next.js", "TypeScript", "Supabase"] },
+  { selo: "Ao vivo", nome: "Conciera", img: `${SHOTS}/conciera.jpg`, d: "Agente nativo de WhatsApp para clínicas: agenda, perfil comportamental do paciente e cobrança. Autônomo, 24/7.", m: [{ v: "24/7", t: "autônomo" }, { v: "WhatsApp", t: "nativo" }], tags: ["n8n", "Supabase", "WhatsApp API", "LLM"] },
 ];
 
 const PARA = [
@@ -43,11 +59,11 @@ const PARA = [
   "Engenheiros, analistas e desenvolvedores que vão construir",
 ];
 
-const NUMEROS = [
-  { v: "14", t: "Produtos com IA entregues" },
-  { v: "28", t: "Agentes de IA" },
-  { v: "47", t: "Automações em produção" },
-  { v: "R$200M+", t: "Portfólio gerenciado" },
+const TRAJETORIA = [
+  { ic: "maleta", t: "Experiência executiva C-level", d: "CFO, diretor, líder de PMO. Entendo P&L e dinâmica de equipes, não só código." },
+  { ic: "globo", t: "Empresa nos EUA", d: "4Profit AI LLC (Delaware). Contratos claros e entrega por etapa." },
+  { ic: "grafico", t: "Ideia → receita em semanas", d: "14 produtos do zero à produção, cada um em 2 a 16 semanas." },
+  { ic: "camadas", t: "Módulos proprietários", d: "Fabric, Vortex e Jarvis: ferramentas próprias que aceleram cada entrega." },
 ];
 
 const FAQ = [
@@ -61,8 +77,70 @@ const FLUXO = ["Dados da operação", "AI Agent", "Sistemas da empresa", "Decis�
 const LOG = ["lendo os dados da operação", "cruzando com os sistemas da empresa", "montando a recomendação", "aguardando aprovação humana"];
 
 const H = "font-sans font-semibold tracking-[-0.045em] text-graphite";
-const ROTULO = "font-mono text-[11px] uppercase tracking-[.2em] text-green-2";
 const CTA = "im-glow inline-flex items-center justify-center gap-3 rounded-full bg-[#6d28ff] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-[#5b1ee0] active:scale-[.985]";
+
+const ICONES: Record<string, React.ReactNode> = {
+  raio: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />,
+  alvo: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
+  fabrica: <><path d="M3 21V10l6 4V10l6 4V6l6 3v12H3z" /><path d="M7 17h2M12 17h2M17 17h1" /></>,
+  camadas: <><path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" /></>,
+  codigo: <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />,
+  escudo: <><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z" /><path d="m9 12 2 2 4-4" /></>,
+  maleta: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>,
+  globo: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+  grafico: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />,
+};
+
+function Icone({ n, escuro = false }: { n: string; escuro?: boolean }) {
+  return (
+    <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-[10px] border ${escuro ? "border-[#7ee2b8]/25 bg-[#7ee2b8]/10 text-[#7ee2b8]" : "border-green-2/15 bg-green-2/[.07] text-green-2"}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONES[n]}</svg>
+    </span>
+  );
+}
+
+function Rotulo({ n, t, escuro = false, centro = false }: { n: string; t: string; escuro?: boolean; centro?: boolean }) {
+  return (
+    <span className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.2em] ${escuro ? "text-[#7ee2b8]" : "text-green-2"} ${centro ? "justify-center" : ""}`}>
+      <span className={`h-px w-7 ${escuro ? "bg-[#7ee2b8]/60" : "bg-green-2/60"}`} />{n} · {t}
+    </span>
+  );
+}
+
+/* Número que conta até o valor quando aparece (igual ao portfólio). */
+function Conta({ v }: { v: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current; const m = v.match(/^(\D*)(\d+)(\D.*)?$/);
+    if (!el || !m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fim = m[3] ?? ""; el.textContent = `${m[1]}0${fim}`;
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const n = +m[2]; let t0 = 0;
+      const f = (ts: number) => { if (!t0) t0 = ts; const k = Math.min(1, (ts - t0) / 1500); el.textContent = `${m[1]}${Math.round(n * (1 - Math.pow(1 - k, 3)))}${fim}`; if (k < 1) raf = requestAnimationFrame(f); };
+      raf = requestAnimationFrame(f);
+    }, { threshold: 0.4 });
+    io.observe(el); return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [v]);
+  return <span ref={ref}>{v}</span>;
+}
+
+/* Inclinação 3D que segue o mouse (vitrine do hero do portfólio). */
+function Inclina({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const mover = (e: React.PointerEvent) => {
+    const el = ref.current; if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", `${(x - 0.5) * 9}deg`); el.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+  };
+  const sair = () => { ref.current?.style.setProperty("--ry", "0deg"); ref.current?.style.setProperty("--rx", "0deg"); };
+  return <div className="[perspective:1400px]" onPointerMove={mover} onPointerLeave={sair}><div ref={ref} className="im-tilt">{children}</div></div>;
+}
+
+function Feixe({ escuro = false }: { escuro?: boolean }) {
+  return <span aria-hidden className={`im-beam ${escuro ? "im-beam-d" : ""}`} />;
+}
 
 function Seta() {
   return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
@@ -156,6 +234,23 @@ export function PaginaImersao() {
     registrar("view", u, PAGINA);
   }, []);
 
+  // Progresso de leitura, luz que segue o mouse nos cards e menu que acende a seção atual.
+  useEffect(() => {
+    if (!utm || aberto) return;
+    const de = document.documentElement;
+    const barra = document.getElementById("im-progresso");
+    const rolar = () => { const m = de.scrollHeight - de.clientHeight; barra?.style.setProperty("--p", String(m > 0 ? de.scrollTop / m : 0)); };
+    const mover = (e: PointerEvent) => {
+      const c = (e.target as HTMLElement | null)?.closest?.(".im-spot") as HTMLElement | null; if (!c) return;
+      const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    addEventListener("scroll", rolar, { passive: true }); addEventListener("pointermove", mover, { passive: true }); rolar();
+    const links = document.querySelectorAll<HTMLAnchorElement>(".im-nav a");
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle("im-ativo", l.getAttribute("href") === `#${e.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
+    ["programa", "quem", "perguntas"].forEach((id) => { const el = document.getElementById(id); if (el) so.observe(el); });
+    return () => { removeEventListener("scroll", rolar); removeEventListener("pointermove", mover); so.disconnect(); };
+  }, [utm, aberto]);
+
   if (!utm) return <div className="min-h-[100svh] bg-[#f3f0e7]" />;
   if (aberto) return <Formulario s={IMERSAO} utm={utm} onSair={() => { setAberto(false); window.scrollTo({ top: 0 }); }} />;
 
@@ -164,6 +259,8 @@ export function PaginaImersao() {
 
   return (
     <div className="relative min-h-[100svh] overflow-x-hidden bg-[#f3f0e7] text-graphite">
+      <div id="im-progresso" aria-hidden className="im-progresso" />
+      <div aria-hidden className="im-grao" />
       {/* topo */}
       <header className="fixed inset-x-0 top-0 z-30 border-b border-black/[.06] bg-[#f3f0e7]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
@@ -172,10 +269,10 @@ export function PaginaImersao() {
             <img src={LOGO} alt="Veriddan" className="h-8 w-8 object-contain" />
             <span className="text-[15px] font-semibold tracking-[-0.02em]">Veriddan <span className="font-normal text-muted">AI Studio</span></span>
           </a>
-          <nav className="hidden items-center gap-8 text-[14px] text-text md:flex">
-            <a href="#programa" className="hover:text-green">Programa</a>
-            <a href="#quem" className="hover:text-green">Quem conduz</a>
-            <a href="#perguntas" className="hover:text-green">Perguntas</a>
+          <nav className="im-nav hidden items-center gap-0.5 rounded-full border border-black/[.08] bg-white/60 p-1 text-[13.5px] text-text md:flex">
+            <a href="#programa" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Programa</a>
+            <a href="#quem" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Quem conduz</a>
+            <a href="#perguntas" className="rounded-full px-4 py-1.5 transition-colors hover:text-green">Perguntas</a>
           </nav>
           <button type="button" onClick={() => abrir("topo")} className={`${CTA} px-4 py-2 text-[13.5px]`}>Quero participar</button>
         </div>
@@ -206,28 +303,41 @@ export function PaginaImersao() {
           </div>
         </section>
 
-        {/* faixa de confiança */}
-        <section className="border-y border-black/[.07] bg-white/50">
-          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-y-4 px-5 py-6 text-[14px] font-medium text-text md:flex md:items-center md:justify-between md:px-8">
-            {CONFIANCA.map((c) => (
-              <li key={c} className="flex items-center gap-2.5"><span className="h-1.5 w-1.5 flex-none rounded-full bg-green-2" />{c}</li>
+        {/* faixa de números rolando (ticker do portfólio) */}
+        <section className="im-ticker relative overflow-hidden border-y border-black/[.08] bg-white/45 py-8">
+          <Feixe />
+          <div className="im-ticker-trilho flex w-max gap-14">
+            {[...FAIXA, ...FAIXA].map((f, i) => (
+              <div key={i} aria-hidden={i >= FAIXA.length} className="flex flex-none items-baseline gap-3.5">
+                <span className="text-[40px] font-semibold leading-none tracking-[-0.05em] text-graphite">{f.v}</span>
+                <span className="whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[.14em] text-muted">{f.t}</span>
+                <span className="ml-10 h-1 w-1 self-center rounded-full bg-green-2/60" />
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
-        {/* por que agora */}
+        {/* 01 · por que agora */}
         <section className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-          <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
-              <Revela><span className={ROTULO}>Por que agora</span></Revela>
-              <Revela d={60}><h2 className={`${H} mt-4 text-[36px] leading-[1.04] sm:text-[50px]`}>A IA saiu do chat e entrou na operação.</h2></Revela>
+              <Revela><Rotulo n="01" t="Por que agora" /></Revela>
+              <Revela d={60}>
+                <p className="mt-6 text-[28px] font-medium leading-[1.3] tracking-[-0.025em] text-graphite sm:text-[32px]"><span className="text-green-2">A IA saiu do chat e entrou na operação.</span> Agora ela lê os dados, cruza os sistemas e prepara a decisão, e quem sabe implantar isso vira peça central da empresa.</p>
+              </Revela>
+              <Revela d={120}>
+                <p className="mt-6 max-w-[52ch] text-[15.5px] leading-[1.7] text-text">Nesta imersão você acompanha, ao vivo, a construção de <strong className="font-semibold text-graphite">um agente real para a operação de uma indústria</strong>: do processo escolhido até o agente rodando, com o raciocínio de cada decisão. <span className="text-green-2">Sem teoria solta.</span></p>
+              </Revela>
             </div>
             <div className="flex flex-col">
               {POR_QUE.map((p, i) => (
                 <Revela key={p.t} d={i * 70}>
-                  <div className="border-t border-black/[.08] py-7">
-                    <h3 className="text-[20px] font-semibold tracking-[-0.025em] text-graphite">{p.t}</h3>
-                    <p className="mt-2 max-w-[54ch] text-[15.5px] leading-[1.65] text-text">{p.d}</p>
+                  <div className={`im-spot -mx-4 flex gap-5 rounded-[18px] px-4 py-7 transition-colors duration-300 hover:bg-white/60 ${i > 0 ? "border-t border-black/[.08]" : ""}`}>
+                    <Icone n={p.ic} />
+                    <div>
+                      <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-graphite">{p.t}</h3>
+                      <p className="mt-2 text-[14.5px] leading-[1.65] text-text">{p.d}</p>
+                    </div>
                   </div>
                 </Revela>
               ))}
@@ -235,66 +345,107 @@ export function PaginaImersao() {
           </div>
         </section>
 
-        {/* o que você vai construir: bloco escuro com o console */}
-        <section className="px-3 md:px-5">
-          <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-[#0b2e24] px-6 py-20 text-white md:px-16 md:py-28">
-            <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(126,226,184,.14),transparent_65%)]" />
-            <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
-              <div>
-                <Revela><span className="font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">O que você vai construir</span></Revela>
-                <Revela d={60}><h2 className="mt-4 text-[36px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[50px]">Um agente que prepara a decisão. Uma pessoa aprova.</h2></Revela>
-                <ul className="mt-10 flex flex-col gap-4">
-                  {CONSTROI.map((c, i) => (
-                    <Revela key={c} d={i * 60}>
-                      <li className="flex gap-4 text-[16px] leading-[1.55] text-white/85">
-                        <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[#7ee2b8]/15 text-[#7ee2b8]">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                        </span>{c}
-                      </li>
-                    </Revela>
-                  ))}
-                </ul>
-              </div>
-              <Revela d={120}><Console /></Revela>
+        {/* 02 · o que você vai construir: faixa escura de ponta a ponta */}
+        <section className="relative overflow-hidden bg-[#0b2e24] text-white">
+          <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:64px_64px]" />
+          <div aria-hidden className="im-orbe im-orbe-1" />
+          <div aria-hidden className="im-orbe im-orbe-2" />
+          <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+            <div className="text-center">
+              <Revela><Rotulo n="02" t="O que você vai construir" escuro centro /></Revela>
+              <Revela d={60}><h2 className="mx-auto mt-6 max-w-[18ch] text-[36px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[52px]">Um agente que prepara a decisão. Uma pessoa aprova.</h2></Revela>
+              <Revela d={120}><p className="mx-auto mt-6 max-w-[54ch] text-[16px] leading-[1.65] text-white/65">O mesmo desenho que uso nos produtos que entrego: dados da operação entram, o agente trabalha, os sistemas da empresa são atualizados e a decisão final fica com uma pessoa.</p></Revela>
+            </div>
+            <Revela d={160} className="mx-auto mt-14 max-w-3xl"><Inclina><Console /></Inclina></Revela>
+            <div className="relative mt-16 grid overflow-hidden border-y border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              <Feixe escuro />
+              {CONSTROI.map((c, i) => (
+                <Revela key={c.t} d={i * 70} className={`im-spot im-spot-d border-white/10 px-6 py-9 transition-[background] duration-500 hover:bg-[linear-gradient(180deg,rgba(126,226,184,.06),transparent_75%)] ${i > 0 ? "border-t sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i === 2 ? "sm:border-t lg:border-t-0" : ""} ${i === 3 ? "sm:border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""}`}>
+                  <div className="flex items-start justify-between">
+                    <span className="bg-gradient-to-b from-white/95 to-white/[.06] bg-clip-text text-[64px] font-light leading-[.9] tracking-[-0.05em] text-transparent">{String(i + 1).padStart(2, "0")}</span>
+                    <Icone n={c.ic} escuro />
+                  </div>
+                  <h3 className="mt-8 text-[17px] font-semibold tracking-[-0.02em]">{c.t}</h3>
+                  <p className="mt-2.5 text-[14px] leading-[1.65] text-white/55">{c.d}</p>
+                </Revela>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* programa dia a dia */}
+        {/* 03 · programa */}
         <section id="programa" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
-          <Revela><span className={ROTULO}>Programa</span></Revela>
-          <Revela d={60}><h2 className={`${H} mt-4 max-w-[18ch] text-[36px] leading-[1.04] sm:text-[50px]`}>Três encontros, um projeto do início ao fim.</h2></Revela>
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
+          <Revela><Rotulo n="03" t="Programa" /></Revela>
+          <Revela d={60}><h2 className={`${H} mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Três encontros, um projeto do início ao fim.</h2></Revela>
+          <div className="relative mt-14 overflow-hidden border-t border-black/[.1]">
+            <Feixe />
             {PROGRAMA.map((p, i) => (
-              <Revela key={p.d} d={i * 80}>
-                <div className="flex h-full flex-col rounded-[24px] border border-black/[.06] bg-white p-8">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-[15px] font-semibold text-green-2">{p.d}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-[.14em] text-muted">{p.data}</span>
+              <Revela key={p.d} d={i * 70}>
+                <div className="im-spot group grid gap-5 border-b border-black/[.1] px-2 py-9 transition-colors duration-300 hover:bg-white/55 md:grid-cols-[180px_1fr_1.1fr] md:gap-10 md:px-4">
+                  <div>
+                    <span className="block text-[28px] font-semibold leading-none tracking-[-0.04em] text-green-2 transition-transform duration-500 group-hover:translate-x-1">{p.d}</span>
+                    <span className="mt-2.5 block font-mono text-[10.5px] uppercase tracking-[.16em] text-muted">{p.data} · Zoom</span>
                   </div>
-                  <h3 className="mt-5 text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] text-graphite">{p.t}</h3>
-                  <ul className="mt-6 flex flex-col gap-3 border-t border-black/[.06] pt-6">
-                    {p.i.map((x) => <li key={x} className="flex gap-3 text-[15px] leading-[1.5] text-text"><span className="mt-2 h-1 w-1 flex-none rounded-full bg-green-2" />{x}</li>)}
+                  <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.03em] text-graphite">{p.t}</h3>
+                  <ul className="flex flex-col gap-2.5">
+                    {p.i.map((x) => <li key={x} className="flex gap-3 text-[15px] leading-[1.5] text-text"><span className="mt-[9px] h-px w-3 flex-none bg-green-2" />{x}</li>)}
                   </ul>
                 </div>
               </Revela>
             ))}
           </div>
-          <Revela className="mt-6"><p className="text-[14px] text-muted">Ao vivo no Zoom. Certificado de participação validado por instituição americana ao final.</p></Revela>
+          <Revela className="mt-6"><p className="text-[14px] text-muted">Certificado de participação validado por instituição americana ao final.</p></Revela>
         </section>
 
-        {/* para quem é */}
-        <section className="mx-auto max-w-6xl px-5 pb-24 md:px-8 md:pb-32">
-          <div className="grid gap-12 rounded-[32px] border border-black/[.06] bg-white px-7 py-14 md:grid-cols-[.9fr_1.1fr] md:px-14 md:py-16">
-            <div>
-              <Revela><span className={ROTULO}>Para quem é</span></Revela>
-              <Revela d={60}><h2 className={`${H} mt-4 text-[32px] leading-[1.06] sm:text-[42px]`}>Para quem vai levar IA para dentro da operação.</h2></Revela>
+        {/* 04 · casos reais (portfólio) */}
+        <section className="border-t border-black/[.08] bg-white/40">
+          <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+            <Revela><Rotulo n="04" t="Na prática" /></Revela>
+            <Revela d={60}><h2 className={`${H} mt-6 max-w-[20ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Agentes que já estão em produção.</h2></Revela>
+            <Revela d={120}><p className="mt-5 max-w-[52ch] text-[16px] leading-[1.65] text-text">O que você vai ver na imersão é o mesmo método destes produtos. Usuários reais, operação real.</p></Revela>
+            <div className="mt-14 flex flex-col gap-5">
+              {CASOS.map((c, i) => (
+                <Revela key={c.nome} d={60}>
+                  <article className="im-spot im-card group relative grid items-center gap-8 overflow-hidden rounded-[24px] border border-black/[.07] bg-white p-4 md:grid-cols-2 md:gap-10 md:p-5">
+                    <Feixe />
+                    <div className={`overflow-hidden rounded-[16px] border border-black/[.08] bg-[#eceae3] ${i % 2 === 1 ? "md:order-2" : ""}`}>
+                      <div className="flex gap-1.5 border-b border-black/[.06] px-3 py-2.5"><span className="h-2 w-2 rounded-full bg-black/15" /><span className="h-2 w-2 rounded-full bg-black/15" /><span className="h-2 w-2 rounded-full bg-black/15" /></div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.img} alt={c.nome} loading="lazy" className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035]" />
+                    </div>
+                    <div className="px-2 pb-4 md:px-4 md:pb-0">
+                      <span className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">{String(i + 1).padStart(2, "0")}<span className="h-px w-6 bg-green-2/50" />{c.selo}</span>
+                      <h3 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.04em] text-graphite">{c.nome}</h3>
+                      <p className="mt-4 text-[15px] leading-[1.65] text-text">{c.d}</p>
+                      <div className="mt-6 flex gap-8 border-t border-black/[.07] pt-6">
+                        {c.m.map((m) => <div key={m.t}><span className="block text-[24px] font-semibold leading-none tracking-[-0.04em] text-graphite"><Conta v={m.v} /></span><span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[.14em] text-muted">{m.t}</span></div>)}
+                      </div>
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {c.tags.map((t) => <span key={t} className="rounded-full border border-black/[.08] px-3 py-1 text-[12px] text-text">{t}</span>)}
+                      </div>
+                    </div>
+                  </article>
+                </Revela>
+              ))}
             </div>
-            <ul className="flex flex-col">
+            <Revela className="mt-8"><a href="https://portfolio.4profitai.com" target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-[15px] font-medium text-green underline decoration-green/30 underline-offset-[6px] hover:decoration-green">Ver todos os produtos no portfólio <Seta /></a></Revela>
+          </div>
+        </section>
+
+        {/* 05 · para quem é */}
+        <section className="relative overflow-hidden bg-[#0b2e24] text-white">
+          <div aria-hidden className="im-orbe im-orbe-1" />
+          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-[.9fr_1.1fr] md:px-8 md:py-28">
+            <div>
+              <Revela><Rotulo n="05" t="Para quem é" escuro /></Revela>
+              <Revela d={60}><h2 className="mt-6 text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[46px]">Para quem vai levar IA para dentro da operação.</h2></Revela>
+            </div>
+            <ul className="flex flex-col border-t border-white/10">
               {PARA.map((p, i) => (
                 <Revela key={p} d={i * 60}>
-                  <li className="flex items-center gap-5 border-b border-black/[.07] py-5 text-[16.5px] text-graphite last:border-0">
-                    <span className="font-mono text-[11px] text-green-2">{String(i + 1).padStart(2, "0")}</span>{p}
+                  <li className="im-spot im-spot-d group flex items-center gap-5 border-b border-white/10 px-2 py-6 text-[16.5px] text-white/85 transition-colors duration-300 hover:text-white">
+                    <span className="font-mono text-[11px] text-[#7ee2b8]">{String(i + 1).padStart(2, "0")}</span>{p}
+                    <span className="ml-auto text-white/25 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-[#7ee2b8]"><Seta /></span>
                   </li>
                 </Revela>
               ))}
@@ -302,27 +453,30 @@ export function PaginaImersao() {
           </div>
         </section>
 
-        {/* quem conduz */}
-        <section id="quem" className="scroll-mt-24 border-t border-black/[.07]">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+        {/* 06 · quem conduz (padrão "O construtor" do portfólio) */}
+        <section id="quem" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
+          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
-              <Revela><span className={ROTULO}>Quem conduz</span></Revela>
-              <Revela d={60}><h2 className={`${H} mt-4 text-[40px] leading-[1] sm:text-[56px]`}>Leandro M. Mallet</h2></Revela>
-              <Revela d={100}><p className="mt-3 text-[15px] text-muted">Arquiteto de IA aplicada · Fundador da Veriddan AI Studio</p></Revela>
+              <Revela><Rotulo n="06" t="Quem conduz" /></Revela>
+              <Revela d={60}><h2 className={`${H} mt-6 text-[40px] leading-[1] sm:text-[54px]`}>Leandro M. Mallet</h2></Revela>
+              <Revela d={100}><p className="mt-3 font-mono text-[10.5px] uppercase tracking-[.16em] text-muted">Arquiteto de IA aplicada · Fundador da Veriddan AI Studio</p></Revela>
               <Revela d={140}>
-                <p className="mt-8 max-w-[36ch] text-[22px] font-medium leading-[1.4] tracking-[-0.02em] text-graphite"><span className="text-green-2">Não comecei em tecnologia.</span> Comecei em engenharia de energia, gerenciando portfólios de R$200M+ e liderando organizações com 180 pessoas.</p>
+                <p className="mt-8 text-[24px] font-medium leading-[1.35] tracking-[-0.025em] text-graphite"><span className="text-green-2">Não comecei em tecnologia.</span> Comecei em engenharia de energia, gerenciando portfólios de R$200M+ e liderando organizações com 180 pessoas. Diretor aos 33. CFO aos 34.</p>
               </Revela>
               <Revela d={180}>
-                <p className="mt-5 max-w-[58ch] text-[15.5px] leading-[1.65] text-text">Hoje lidero a 4Profit AI LLC (Delaware, EUA) e a Veriddan AI Studio. Entreguei 14 produtos com IA, do conceito à receita, e implantei um ERP de operações com 47 automações para uma empresa de engenharia com 19 obras ativas.</p>
+                <p className="mt-6 max-w-[54ch] text-[15.5px] leading-[1.7] text-text">Então descobri que <strong className="font-semibold text-graphite">a IA podia assumir departamentos inteiros</strong>, não na teoria, na prática. Hoje lidero a <strong className="font-semibold text-graphite">4Profit AI LLC</strong> (Delaware, EUA) e a <strong className="font-semibold text-graphite">Veriddan AI Studio</strong>, e cada produto que entrego resolve <span className="text-green-2">um problema real de um negócio real</span>.</p>
               </Revela>
               <Revela d={220}><a href="https://portfolio.4profitai.com" target="_blank" rel="noopener" className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-green underline decoration-green/30 underline-offset-[6px] hover:decoration-green">Ver o portfólio <Seta /></a></Revela>
             </div>
-            <div className="grid grid-cols-2 gap-3 self-center">
-              {NUMEROS.map((n, i) => (
-                <Revela key={n.t} d={i * 60}>
-                  <div className="rounded-[22px] border border-black/[.06] bg-white px-6 py-7">
-                    <span className="block text-[38px] font-semibold leading-none tracking-[-0.05em] text-graphite">{n.v}</span>
-                    <span className="mt-2.5 block text-[13px] text-muted">{n.t}</span>
+            <div className="flex flex-col lg:pt-12">
+              {TRAJETORIA.map((p, i) => (
+                <Revela key={p.t} d={i * 60}>
+                  <div className={`im-spot -mx-4 flex gap-5 rounded-[18px] px-4 py-7 transition-colors duration-300 hover:bg-white/60 ${i > 0 ? "border-t border-black/[.08]" : ""}`}>
+                    <Icone n={p.ic} />
+                    <div>
+                      <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-graphite">{p.t}</h3>
+                      <p className="mt-2 text-[14.5px] leading-[1.65] text-text">{p.d}</p>
+                    </div>
                   </div>
                 </Revela>
               ))}
@@ -332,8 +486,8 @@ export function PaginaImersao() {
 
         {/* perguntas */}
         <section id="perguntas" className="mx-auto max-w-3xl scroll-mt-24 px-5 pb-24 md:pb-32">
-          <Revela><span className={ROTULO}>Perguntas frequentes</span></Revela>
-          <Revela d={60}><h2 className={`${H} mt-4 text-[34px] leading-[1.05] sm:text-[44px]`}>Antes de registrar seu interesse.</h2></Revela>
+          <Revela><Rotulo n="07" t="Perguntas frequentes" /></Revela>
+          <Revela d={60}><h2 className={`${H} mt-6 text-[34px] leading-[1.05] sm:text-[44px]`}>Antes de registrar seu interesse.</h2></Revela>
           <div className="mt-10 border-t border-black/[.08]">
             {FAQ.map((f) => <Pergunta key={f.q} q={f.q} a={f.a} />)}
           </div>
@@ -342,7 +496,9 @@ export function PaginaImersao() {
         {/* chamada final */}
         <section className="px-3 pb-28 md:px-5">
           <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-[#0b2e24] px-6 py-20 text-center text-white md:py-28">
-            <div aria-hidden className="pointer-events-none absolute left-1/2 top-full h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(126,226,184,.2),transparent)]" />
+            <div aria-hidden className="im-anel" />
+            <div aria-hidden className="im-anel im-anel-2" />
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(126,226,184,.14),transparent)]" />
             <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">7, 8 e 9 de janeiro · ao vivo no Zoom</span>
             <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px]">Comece o ano preparado para essa nova era.</h2>
             <p className="relative mx-auto mt-6 max-w-[42ch] text-[16px] leading-[1.6] text-white/70">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
@@ -362,15 +518,34 @@ export function PaginaImersao() {
         .im-glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 26px rgba(124,58,255,.45),0 14px 34px -12px rgba(109,40,255,.7);animation:im-glow 3.2s ease-in-out infinite}
         .im-glow:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 44px rgba(124,58,255,.62),0 16px 40px -12px rgba(109,40,255,.8)}
         @keyframes im-glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 22px rgba(124,58,255,.38),0 14px 34px -12px rgba(109,40,255,.65)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 38px rgba(124,58,255,.6),0 14px 34px -12px rgba(109,40,255,.75)}}
-        .im-rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
-        .im-rv.im-on{opacity:1;transform:none}
-        .im-dot{animation:im-dot 2.4s ease-in-out infinite}
-        @keyframes im-dot{0%,100%{box-shadow:0 0 0 0 rgba(15,107,79,.4)}50%{box-shadow:0 0 0 6px rgba(15,107,79,0)}}
-        .im-linha{animation:im-linha .5s cubic-bezier(.22,1,.36,1) both}
-        @keyframes im-linha{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-        .im-cursor{animation:im-cursor 1s steps(1) infinite}
-        @keyframes im-cursor{50%{opacity:0}}
-        @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.im-rv{opacity:1;transform:none;transition:none}.im-dot,.im-glow,.im-linha,.im-cursor{animation:none}}
+        .im-rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1)}
+        .im-rv.im-on{opacity:1;transform:none;filter:none}
+        .im-progresso{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#0b4a37,#0f6b4f,#3ee0a6);box-shadow:0 0 12px rgba(62,224,166,.7)}
+        .im-grao{position:fixed;inset:-50%;width:200%;height:200%;z-index:55;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:im-grao 8s steps(8) infinite}
+        @keyframes im-grao{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}}
+        .im-nav a.im-ativo{background:#0b2e24;color:#fff}
+        .im-ticker{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+        .im-ticker-trilho{animation:im-ticker 45s linear infinite}
+        .im-ticker:hover .im-ticker-trilho{animation-play-state:paused}
+        @keyframes im-ticker{to{transform:translateX(-50%)}}
+        .im-beam{position:absolute;top:-1px;left:0;z-index:2;width:28%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(15,107,79,.85),transparent);animation:im-beam 7s cubic-bezier(.22,1,.36,1) infinite}
+        .im-beam-d{background:linear-gradient(90deg,transparent,rgba(126,226,184,.9),transparent)}
+        @keyframes im-beam{0%{transform:translateX(-110%)}60%,100%{transform:translateX(380%)}}
+        .im-spot{position:relative}
+        .im-spot::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(15,107,79,.09),transparent 45%)}
+        .im-spot-d::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(126,226,184,.10),transparent 45%)}
+        .im-spot:hover::after{opacity:1}
+        .im-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+        .im-card:hover{transform:translateY(-4px);box-shadow:0 34px 70px -36px rgba(11,74,55,.45),0 0 44px -20px rgba(62,224,166,.45)}
+        .im-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;will-change:transform}
+        .im-orbe{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+        .im-orbe-1{top:-25%;right:-12%;width:820px;height:820px;background:radial-gradient(circle,rgba(34,211,197,.18) 0%,rgba(62,224,166,.07) 35%,transparent 65%);animation:im-drift 18s cubic-bezier(.22,1,.36,1) infinite alternate}
+        .im-orbe-2{bottom:-30%;left:-15%;width:720px;height:720px;background:radial-gradient(circle,rgba(62,224,166,.10) 0%,rgba(34,211,197,.05) 40%,transparent 70%);filter:blur(50px);animation:im-drift 22s cubic-bezier(.22,1,.36,1) infinite alternate-reverse}
+        @keyframes im-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.08)}}
+        .im-anel{position:absolute;top:50%;left:50%;width:min(760px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.8;background:conic-gradient(from 0deg,transparent 0deg,rgba(62,224,166,.55) 60deg,transparent 120deg,rgba(34,211,197,.35) 220deg,transparent 280deg);-webkit-mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 70.4%,transparent 71%);mask:radial-gradient(circle,transparent 69.5%,#000 70%,#000 70.4%,transparent 71%);animation:im-anel 22s linear infinite}
+        .im-anel-2{width:min(1060px,180vw);opacity:.45;animation-duration:34s;animation-direction:reverse}
+        @keyframes im-anel{to{transform:translate(-50%,-50%) rotate(360deg)}}
+        @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.im-rv{opacity:1;transform:none;filter:none;transition:none}.im-dot,.im-glow,.im-linha,.im-cursor,.im-grao,.im-ticker-trilho,.im-beam,.im-orbe,.im-anel{animation:none}.im-tilt{transform:none}}
       `}</style>
     </div>
   );
