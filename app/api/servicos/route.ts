@@ -66,6 +66,7 @@ export async function POST(request: Request) {
         utm_source: limpa(utm.utm_source, 120) || null,
         utm_medium: limpa(utm.utm_medium, 120) || null,
         utm_campaign: limpa(utm.utm_campaign, 120) || null,
+        utm_content: limpa(utm.utm_content, 120) || null,
         respostas: r,
       },
     }),

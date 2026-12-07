@@ -7,6 +7,8 @@ export type Servico = {
   slug: string; titulo: string; chamada: string; descricao: string; cta: string; href?: string; perguntas: Pergunta[];
   /** Página própria (fora da lista de links): tag do lead, página de origem e título do passo de contato. */
   tag?: string; pagina?: string; contato?: string;
+  /** Depois do cadastro, abre a página da opção escolhida (campo -> valor -> endereço). */
+  destino?: { campo: string; urls: Record<string, string> };
 };
 
 const fatura = (titulo: string, nota?: string, curto = "Faturamento mensal"): Pergunta => ({
@@ -269,7 +271,31 @@ export const IMERSAO: Servico = {
   ],
 };
 
-export const servicoDe = (slug: string) => [...SERVICOS, IMERSAO].find((s) => s.slug === slug && !s.href);
+/* Post "2027" (Instagram e LinkedIn, 07/12/2026): quem comenta recebe o link desta página (/pt/2027). */
+export const ANO_2027: Servico = {
+  slug: "2027",
+  titulo: "2027 · À frente da concorrência",
+  chamada: "Agentes de IA",
+  descricao: "Como começar o ano à frente da concorrência.",
+  cta: "Continuar",
+  tag: "Post · 2027 Agentes",
+  pagina: "/pt/2027",
+  contato: "Para quem enviamos?",
+  perguntas: [
+    {
+      campo: "caminho",
+      curto: "Quer",
+      titulo: "Como você quer começar 2027?",
+      opcoes: [
+        { v: "empresa", t: "Aplicar agentes de IA na minha empresa" },
+        { v: "capacitar", t: "Me capacitar em agentes de IA" },
+      ],
+    },
+  ],
+  destino: { campo: "caminho", urls: { empresa: "/pt/ia-integrada", capacitar: "/pt/imersao" } },
+};
+
+export const servicoDe = (slug: string) => [...SERVICOS, IMERSAO, ANO_2027].find((s) => s.slug === slug && !s.href);
 
 export function rotulo(s: Servico, campo: string, v: string): string {
   return s.perguntas.find((p) => p.campo === campo)?.opcoes.find((o) => o.v === v)?.t ?? v;
