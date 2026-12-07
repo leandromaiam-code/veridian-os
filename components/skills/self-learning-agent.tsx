@@ -73,7 +73,7 @@ function Portao() {
     setEnviando(true);
     const r = await fetch("/api/skills", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, website: hp }),
+      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp }),
     }).then((x) => x.json()).catch(() => ({ ok: false }));
     setEnviando(false);
     if (!r?.ok || !r.comandos) { setErro("Não consegui liberar agora. Tente de novo em instantes."); return; }

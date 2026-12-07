@@ -64,6 +64,24 @@ const SKILLS: Record<string, { nome: string; liberar: (email: string) => Liberac
 
 const limpa = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+// Canal de origem: o utm_source quando existe; senão, a página de onde a pessoa veio.
+function canalDe(utmSource: string, referrer: string): string | null {
+  const u = utmSource.toLowerCase();
+  if (u) return u;
+  let host = "";
+  try { host = new URL(referrer).hostname.toLowerCase(); } catch { host = referrer.toLowerCase(); }
+  if (!host) return null;
+  if (/linkedin|lnkd\.in/.test(host)) return "linkedin";
+  if (/instagram/.test(host)) return "instagram";
+  if (/facebook|fb\.com|fb\.me/.test(host)) return "facebook";
+  if (/(^|\.)t\.co$|twitter|(^|\.)x\.com$/.test(host)) return "x";
+  if (/youtube|youtu\.be/.test(host)) return "youtube";
+  if (/google\./.test(host)) return "google";
+  if (/whatsapp|wa\.me/.test(host)) return "whatsapp";
+  if (/veriddan|4profitai/.test(host)) return null;
+  return host.slice(0, 60);
+}
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 }); }
@@ -85,6 +103,8 @@ export async function POST(request: Request) {
   if (!url || !key) return NextResponse.json({ ok: false, error: "storage_unavailable" }, { status: 503 });
   const h = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
 
+  const referrer = limpa(body.referrer, 300);
+  const canal = canalDe(limpa(utm.utm_source, 120), referrer);
   const tag = `skill-${slug}`;
   const registro = {
     skill: slug,
@@ -115,7 +135,7 @@ export async function POST(request: Request) {
     const meta = existente.metadata || {};
     const skills = { ...((meta.skills as Record<string, unknown>) || {}), [slug]: registro };
     const patch: Record<string, unknown> = {
-      metadata: { ...meta, skills },
+      metadata: { ...meta, skills, ...(!meta.canal && canal ? { canal, canal_por: registro.utm_source ? "utm" : "referrer" } : {}) },
       tags: Array.from(new Set([...(existente.tags || []), "skills", tag])),
     };
     if (ig && !existente.instagram) patch.instagram = ig;
@@ -133,7 +153,10 @@ export async function POST(request: Request) {
         automation_paused: true,
         tags: ["skills", tag, ig ? "instagram" : null, teste ? "teste" : null].filter(Boolean),
         notes: `Liberou ${skill.nome} em studio.veriddan.com/skills/${slug}${ig ? ` (veio do Instagram, @${ig})` : ""}.`,
-        metadata: { origem: `skill:${slug}`, landing_page: `https://studio.veriddan.com/skills/${slug}`, skills: { [slug]: registro } },
+        metadata: {
+          origem: `skill:${slug}`, landing_page: `https://studio.veriddan.com/skills/${slug}`, skills: { [slug]: registro },
+          ...(canal ? { canal, canal_por: registro.utm_source ? "utm" : "referrer" } : {}),
+        },
       }),
     }).catch(() => null);
     ok = !!res && res.ok;

@@ -73,7 +73,7 @@ function Portao() {
     setEnviando(true);
     const r = await fetch("/api/skills", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, website: hp, lang: "en" }),
+      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp, lang: "en" }),
     }).then((x) => x.json()).catch(() => ({ ok: false }));
     setEnviando(false);
     if (!r?.ok || !r.comandos) { setErro("Could not unlock it right now. Please try again in a moment."); return; }
