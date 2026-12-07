@@ -13,7 +13,7 @@ const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/
 export const btn =
   "relative w-full overflow-hidden rounded-full bg-green-3 px-6 py-[17px] text-[15px] font-medium tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_18px_40px_-18px_rgba(11,74,55,.85)] transition-[transform,background-color,opacity] duration-300 hover:bg-green active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none";
 // Páginas próprias (ex.: Imersão) usam uma cor de destaque só no botão principal.
-const btnDestaque = btn.replace("bg-green-3", "bg-[#6d28ff]").replace("hover:bg-green", "hover:bg-[#5b1ee0]").replace("rgba(11,74,55,.85)", "rgba(109,40,255,.75)");
+const btnDestaque = btn.replace("bg-green-3", "bg-[#6d28ff]").replace("hover:bg-green", "hover:bg-[#5b1ee0]").replace("shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_18px_40px_-18px_rgba(11,74,55,.85)]", "shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_0_26px_rgba(124,58,255,.45),0_14px_34px_-12px_rgba(109,40,255,.7)]");
 const campoCls =
   "block w-full rounded-2xl border border-line bg-white/80 px-5 py-4 text-[16px] text-graphite outline-none backdrop-blur transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]";
 

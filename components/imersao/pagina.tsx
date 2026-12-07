@@ -65,7 +65,7 @@ function Botao({ onClick, ghost = false, children }: { onClick: () => void; ghos
   return (
     <button type="button" onClick={onClick}
       className={`group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full px-7 text-[15px] font-medium transition-[background-color,transform,box-shadow] duration-300 active:scale-[.985] ${
-        ghost ? "border border-line-2 bg-white/70 text-graphite hover:bg-white" : "bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0]"
+        ghost ? "border border-line-2 bg-white/70 text-graphite hover:bg-white" : "im-glow bg-[#6d28ff] text-white hover:bg-[#5b1ee0]"
       }`}>
       {children}{!ghost && <span className="transition-transform duration-300 group-hover:translate-x-1"><Seta /></span>}
     </button>
@@ -106,7 +106,7 @@ export function PaginaImersao() {
               <small className="mt-1 block font-mono text-[9px] uppercase tracking-[.3em] text-green-2">AI Studio &amp; Ventures</small>
             </span>
           </a>
-          <button type="button" onClick={() => abrir("topo")} className="rounded-full bg-[#6d28ff] px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#5b1ee0]">Quero participar</button>
+          <button type="button" onClick={() => abrir("topo")} className="im-glow-sm rounded-full bg-[#6d28ff] px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#5b1ee0]">Quero participar</button>
         </div>
       </header>
 
@@ -257,7 +257,7 @@ export function PaginaImersao() {
               <span className="relative font-mono text-[11px] uppercase tracking-[.22em] text-white/60">7, 8 e 9 de janeiro · ao vivo no Zoom</span>
               <h2 className="relative mx-auto mt-5 max-w-[20ch] font-cormorant text-[38px] font-normal leading-[1.05] sm:text-[56px]">Comece o ano preparado para essa <em className="text-white">nova era</em>.</h2>
               <p className="relative mx-auto mt-5 max-w-[44ch] text-[15.5px] leading-[1.6] text-white/75">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
-              <button type="button" onClick={() => abrir("final")} className="group relative mt-9 inline-flex min-h-[54px] items-center gap-3 rounded-full px-8 text-[15px] font-medium bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0] transition-[transform,background-color] duration-300 active:scale-[.985]">
+              <button type="button" onClick={() => abrir("final")} className="group relative mt-9 inline-flex min-h-[54px] items-center gap-3 rounded-full px-8 text-[15px] font-medium im-glow bg-[#6d28ff] text-white hover:bg-[#5b1ee0] transition-[transform,background-color] duration-300 active:scale-[.985]">
                 Quero ser contatado no WhatsApp <span className="transition-transform duration-300 group-hover:translate-x-1"><Seta /></span>
               </button>
             </div>
@@ -268,10 +268,14 @@ export function PaginaImersao() {
 
       {/* botão fixo no celular */}
       <div className="fixed inset-x-0 bottom-0 z-30 px-4 pb-4 pt-6 [background:linear-gradient(to_top,var(--color-studio)_55%,transparent)] md:hidden">
-        <button type="button" onClick={() => abrir("fixo")} className="flex w-full items-center justify-center gap-3 rounded-full py-4 text-[15px] font-medium bg-[#6d28ff] text-white shadow-[0_18px_44px_-16px_rgba(109,40,255,.75)] hover:bg-[#5b1ee0]">Quero ser contatado no WhatsApp <Seta /></button>
+        <button type="button" onClick={() => abrir("fixo")} className="flex w-full items-center justify-center gap-3 rounded-full py-4 text-[15px] font-medium im-glow bg-[#6d28ff] text-white hover:bg-[#5b1ee0]">Quero ser contatado no WhatsApp <Seta /></button>
       </div>
 
       <style>{`
+        .im-glow{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 26px rgba(124,58,255,.45),0 14px 34px -12px rgba(109,40,255,.7);animation:im-glow 3.2s ease-in-out infinite}
+        .im-glow:hover{box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 0 40px rgba(124,58,255,.6),0 16px 40px -12px rgba(109,40,255,.8)}
+        @keyframes im-glow{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 22px rgba(124,58,255,.38),0 14px 34px -12px rgba(109,40,255,.65)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 36px rgba(124,58,255,.58),0 14px 34px -12px rgba(109,40,255,.75)}}
+        .im-glow-sm{box-shadow:0 0 18px rgba(124,58,255,.4)}
         .im-rv{opacity:0;transform:translateY(22px);filter:blur(4px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s}
         .im-rv.im-on{opacity:1;transform:none;filter:none}
         .im-dot{animation:im-dot 2.6s ease-in-out infinite}
@@ -280,7 +284,7 @@ export function PaginaImersao() {
         @keyframes im-flui{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
         .im-brilho{animation:im-brilho 7s cubic-bezier(.4,0,.2,1) infinite}
         @keyframes im-brilho{0%{transform:translateX(0) skewX(-18deg)}25%,100%{transform:translateX(450%) skewX(-18deg)}}
-        @media (prefers-reduced-motion: reduce){.im-rv{opacity:1;transform:none;filter:none;transition:none}.im-dot,.im-flui,.im-brilho{animation:none}}
+        @media (prefers-reduced-motion: reduce){.im-rv{opacity:1;transform:none;filter:none;transition:none}.im-dot,.im-flui,.im-brilho,.im-glow{animation:none}}
       `}</style>
     </div>
   );
