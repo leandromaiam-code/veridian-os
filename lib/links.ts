@@ -229,7 +229,7 @@ export const IMERSAO: Servico = {
       nota: "Encontros ao vivo no Zoom.",
       opcoes: [
         { v: "turma-1", t: "Turma 1 · 7, 8 e 9 de janeiro" },
-        { v: "turma-2", t: "Turma 2 · 27, 28, 29 e 30 de janeiro" },
+        { v: "turma-2", t: "Turma 2 · 28, 29 e 30 de janeiro" },
       ],
     },
     {

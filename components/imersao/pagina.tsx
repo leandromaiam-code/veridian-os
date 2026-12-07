@@ -41,7 +41,7 @@ const CONSTROI = [
 
 const TURMAS = [
   { n: "Turma 1", dias: "7, 8 e 9 de janeiro" },
-  { n: "Turma 2", dias: "27, 28, 29 e 30 de janeiro" },
+  { n: "Turma 2", dias: "28, 29 e 30 de janeiro" },
 ];
 
 const PROGRAMA = [
@@ -623,7 +623,7 @@ export function PaginaImersao() {
             <div aria-hidden className="im-anel" />
             <div aria-hidden className="im-anel im-anel-2" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(126,226,184,.14),transparent)]" />
-            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">Turma 1: 7 a 9 · Turma 2: 27 a 30 de janeiro · Zoom</span>
+            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">Turma 1: 7 a 9 · Turma 2: 28 a 30 de janeiro · Zoom</span>
             <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px]">Comece o ano preparado para essa nova era.</h2>
             <p className="relative mx-auto mt-6 max-w-[42ch] text-[16px] leading-[1.6] text-white/70">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
             <Botao onClick={() => abrir("final")} className="relative mt-10" />
