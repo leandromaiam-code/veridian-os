@@ -42,6 +42,9 @@ export function Em({ children, i = 0, className = "" }: { children: React.ReactN
   return <div className={`lk-em ${className}`} style={{ animationDelay: `${120 + i * 70}ms` }}>{children}</div>;
 }
 
+const SANS = "font-sans font-semibold tracking-[-0.035em]";
+const tituloCls = (sv?: Servico) => (sv?.pagina ? SANS : "font-cormorant tracking-[-0.012em]");
+
 export function Moldura({ children, servico, onVoltar }: { children: React.ReactNode; servico?: Servico; onVoltar?: () => void }) {
   return (
     <div className="relative flex min-h-[100svh] flex-col bg-studio">
@@ -51,9 +54,9 @@ export function Moldura({ children, servico, onVoltar }: { children: React.React
           <button type="button" onClick={onVoltar} className="flex items-center gap-2.5" aria-label="Voltar">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Veriddan" className="h-7 w-7 rounded-md object-contain" />
-            <span className="font-cormorant text-[19px] text-graphite">Veriddan</span>
+            <span className={servico.pagina ? "text-[15px] font-semibold tracking-[-0.02em] text-graphite" : "font-cormorant text-[19px] text-graphite"}>Veriddan</span>
           </button>
-          <span className="max-w-[55%] truncate text-right font-cormorant text-[16px] italic text-green">{servico.titulo}</span>
+          <span className={servico.pagina ? "max-w-[55%] truncate text-right font-mono text-[10.5px] uppercase tracking-[0.16em] text-green" : "max-w-[55%] truncate text-right font-cormorant text-[16px] italic text-green"}>{servico.titulo}</span>
         </header>
       )}
       <div className="relative z-10 flex flex-1 flex-col">{children}</div>
@@ -72,7 +75,7 @@ export function Moldura({ children, servico, onVoltar }: { children: React.React
   );
 }
 
-function Progresso({ idx, total, onVoltar }: { idx: number; total: number; onVoltar: () => void }) {
+function Progresso({ idx, total, onVoltar, verde }: { idx: number; total: number; onVoltar: () => void; verde?: boolean }) {
   const pct = Math.round((idx / total) * 100);
   return (
     <div className="mx-auto flex w-full max-w-xl items-center gap-4 px-5">
@@ -81,7 +84,7 @@ function Progresso({ idx, total, onVoltar }: { idx: number; total: number; onVol
       </button>
       <div className="relative h-[2px] flex-1 rounded-full bg-line">
         <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-green-3 to-green transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${pct}%` }} />
-        <span className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_0_4px_rgba(184,146,90,.18)] transition-[left] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ left: `${pct}%` }} />
+        <span className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${verde ? "bg-green shadow-[0_0_0_4px_rgba(15,93,69,.15)]" : "bg-gold shadow-[0_0_0_4px_rgba(184,146,90,.18)]"} transition-[left] duration-700 ease-[cubic-bezier(.22,1,.36,1)]`} style={{ left: `${pct}%` }} />
       </div>
       <span className="w-6" />
     </div>
@@ -197,7 +200,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
           <Em i={0}><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-mint text-green">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span></Em>
-          <Em i={1}><h1 className="mt-6 font-cormorant text-[38px] leading-[1.08] tracking-[-0.012em] text-graphite">{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
+          <Em i={1}><h1 className={`mt-6 ${tituloCls(s)} text-[38px] leading-[1.08] text-graphite`}>{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
           <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
@@ -212,9 +215,9 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
     const p = s.perguntas[passo];
     return (
       <Moldura servico={s} onVoltar={onSair}>
-        <Progresso idx={passo} total={total} onVoltar={voltar} />
+        <Progresso idx={passo} total={total} onVoltar={voltar} verde={!!s.pagina} />
         <main key={p.campo} className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-16 pt-10">
-          <Em i={0}><h1 className="text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">{p.titulo}</h1></Em>
+          <Em i={0}><h1 className={`text-center ${tituloCls(s)} text-[31px] leading-[1.1] text-graphite sm:text-[38px]`}>{p.titulo}</h1></Em>
           {p.nota && <Em i={1}><p className="mx-auto mt-4 max-w-[36ch] text-center text-[14.5px] leading-[1.55] text-text">{p.nota}</p></Em>}
           <div className="mt-8 flex flex-col gap-3">
             {p.opcoes.map((o, i) => {
@@ -237,10 +240,10 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
 
   return (
     <Moldura servico={s} onVoltar={onSair}>
-      <Progresso idx={passo} total={total} onVoltar={voltar} />
+      <Progresso idx={passo} total={total} onVoltar={voltar} verde={!!s.pagina} />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-10">
         <form id="lk-contato" onSubmit={enviar} className="flex flex-col gap-3">
-          <Em i={0}><h1 className="mb-5 text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">{s.contato ?? "Para onde enviamos a proposta?"}</h1></Em>
+          <Em i={0}><h1 className={`mb-5 text-center ${tituloCls(s)} text-[31px] leading-[1.1] text-graphite sm:text-[38px]`}>{s.contato ?? "Para onde enviamos a proposta?"}</h1></Em>
           <Em i={1}><input className={campoCls} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
           <Em i={2}><input className={campoCls} placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
           <Em i={3}><input className={campoCls} placeholder="Seu e-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
