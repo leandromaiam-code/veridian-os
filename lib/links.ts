@@ -3,7 +3,11 @@
 
 export type Opcao = { v: string; t: string };
 export type Pergunta = { campo: string; titulo: string; curto?: string; nota?: string; opcoes: Opcao[] };
-export type Servico = { slug: string; titulo: string; chamada: string; descricao: string; cta: string; href?: string; perguntas: Pergunta[] };
+export type Servico = {
+  slug: string; titulo: string; chamada: string; descricao: string; cta: string; href?: string; perguntas: Pergunta[];
+  /** Página própria (fora da lista de links): tag do lead, página de origem e título do passo de contato. */
+  tag?: string; pagina?: string; contato?: string;
+};
 
 const fatura = (titulo: string, nota?: string, curto = "Faturamento mensal"): Pergunta => ({
   campo: "faturamento",
@@ -207,7 +211,55 @@ export const SERVICOS: Servico[] = [
   },
 ];
 
-export const servicoDe = (slug: string) => SERVICOS.find((s) => s.slug === slug && !s.href);
+/* Imersão de janeiro: registro de interesse na turma (página /pt/imersao, fora da lista de links). */
+export const IMERSAO: Servico = {
+  slug: "imersao",
+  titulo: "Imersão · Projeto real de AI Agent na indústria",
+  chamada: "7, 8 e 9 de janeiro · ao vivo no Zoom",
+  descricao: "Comece o ano preparado para essa nova era.",
+  cta: "Quero ser contatado no WhatsApp",
+  tag: "Imersão · AI Agent na indústria",
+  pagina: "/pt/imersao",
+  contato: "Para quem o Leandro manda os detalhes da turma?",
+  perguntas: [
+    {
+      campo: "posicao",
+      curto: "Posição",
+      titulo: "Qual é a sua posição hoje?",
+      opcoes: [
+        { v: "dono", t: "Dono ou sócio da empresa" },
+        { v: "executivo", t: "Executivo (CEO, diretor, C-level)" },
+        { v: "gestor", t: "Gestor ou gerente" },
+        { v: "tecnico", t: "Engenheiro, analista ou desenvolvedor" },
+        { v: "autonomo", t: "Consultor ou autônomo" },
+      ],
+    },
+    fatura("Qual é o porte da empresa onde você atua?", "Pelo faturamento mensal da empresa.", "Porte da empresa (faturamento mensal)"),
+    {
+      campo: "nivel",
+      curto: "Nível em IA",
+      titulo: "Qual é o seu nível hoje com IA?",
+      opcoes: [
+        { v: "nao-uso", t: "Ainda não uso" },
+        { v: "as-vezes", t: "Uso o ChatGPT de vez em quando" },
+        { v: "semanal", t: "Uso no meu trabalho toda semana" },
+        { v: "implantei", t: "Já implantei IA ou montei agentes" },
+      ],
+    },
+    {
+      campo: "investe",
+      curto: "Quem investe na vaga",
+      titulo: "Quem investiria na sua vaga?",
+      opcoes: [
+        { v: "eu", t: "Eu mesmo" },
+        { v: "empresa", t: "A empresa onde trabalho" },
+        { v: "nao-sei", t: "Ainda não sei" },
+      ],
+    },
+  ],
+};
+
+export const servicoDe = (slug: string) => [...SERVICOS, IMERSAO].find((s) => s.slug === slug && !s.href);
 
 export function rotulo(s: Servico, campo: string, v: string): string {
   return s.perguntas.find((p) => p.campo === campo)?.opcoes.find((o) => o.v === v)?.t ?? v;
@@ -221,5 +273,6 @@ export function nota(r: Record<string, string>): number {
   if (r.quando === "agora") n += 15; else if (r.quando === "30d") n += 10; else if (r.quando === "90d") n += 4;
   if (r.decisao === "sozinho" || r.decisao === "empresa") n += 5;
   if (r.posicao === "dono" || r.posicao === "executivo") n += 5;
+  if (r.investe === "empresa" || r.investe === "eu") n += 5;
   return Math.max(0, Math.min(100, n));
 }

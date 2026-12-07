@@ -49,7 +49,8 @@ export async function POST(request: Request) {
   const linhas = servico.perguntas.filter((p) => r[p.campo]).map((p) => `${p.titulo} ${rotulo(servico, p.campo, r[p.campo])}`);
   const teste = /^\[teste\]/i.test(nome);
   const utm = (body.utm && typeof body.utm === "object" ? body.utm : {}) as Record<string, unknown>;
-  const notes = `Página de links: ${servico.titulo}\n\n${linhas.join("\n")}`;
+  const pagina = servico.pagina ?? "/pt/links";
+  const notes = `${servico.pagina ? "Registro de interesse" : "Página de links"}: ${servico.titulo}\n\n${linhas.join("\n")}`;
 
   const res = await fetch(`${url}/rest/v1/vortex_leads`, {
     method: "POST",
@@ -57,11 +58,11 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       company_id: COMPANY_ID, tenant_id: TENANT_ID, name: nome, email, phone, segment: servico.titulo,
       source: "website", bucket: "captacao", score: nota(r), notes,
-      tags: [`Links · ${servico.titulo}`, ...(teste ? ["teste"] : [])],
+      tags: [servico.tag ?? `Links · ${servico.titulo}`, ...(teste ? ["teste"] : [])],
       metadata: {
-        origem: `links-${servico.slug}`,
+        origem: servico.pagina ? servico.slug : `links-${servico.slug}`,
         servico: servico.titulo,
-        landing_page: "https://studio.veriddan.com/pt/links",
+        landing_page: `https://studio.veriddan.com${pagina}`,
         utm_source: limpa(utm.utm_source, 120) || null,
         utm_medium: limpa(utm.utm_medium, 120) || null,
         utm_campaign: limpa(utm.utm_campaign, 120) || null,
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
 
   const evoUrl = process.env.LEADS_EVOLUTION_URL, evoKey = process.env.LEADS_EVOLUTION_APIKEY, inst = process.env.LEADS_EVOLUTION_INSTANCE, numero = process.env.LEADS_NOTIFY_NUMBER;
   if (!teste && evoUrl && evoKey && inst && numero) {
-    const text = `Novo lead na página de links: ${servico.titulo}\n\n${nome}\nWhatsApp: ${phone}${email ? `\nE-mail: ${email}` : ""}\n\n${linhas.join("\n")}`.slice(0, 3500);
+    const text = `${servico.pagina ? "Novo interessado" : "Novo lead na página de links"}: ${servico.titulo}\n\n${nome}\nWhatsApp: ${phone}${email ? `\nE-mail: ${email}` : ""}\n\n${linhas.join("\n")}`.slice(0, 3500);
     await fetch(`${evoUrl.replace(/\/$/, "")}/message/sendText/${inst}`, {
       method: "POST", headers: { apikey: evoKey, "Content-Type": "application/json" },
       body: JSON.stringify({ number: numero, text }), signal: AbortSignal.timeout(8000),

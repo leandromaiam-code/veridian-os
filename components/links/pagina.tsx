@@ -10,42 +10,43 @@ import { whatsappUrl } from "@/lib/i18n";
 
 const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/brand-assets/workspaces/veridian/logo.png";
 
-const btn =
+export const btn =
   "relative w-full overflow-hidden rounded-full bg-green-3 px-6 py-[17px] text-[15px] font-medium tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_18px_40px_-18px_rgba(11,74,55,.85)] transition-[transform,background-color,opacity] duration-300 hover:bg-green active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none";
 const campoCls =
   "block w-full rounded-2xl border border-line bg-white/80 px-5 py-4 text-[16px] text-graphite outline-none backdrop-blur transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]";
 
-function lerUtm(): Record<string, string> {
+export function lerUtm(): Record<string, string> {
   const q = new URLSearchParams(window.location.search);
   const utm: Record<string, string> = {};
   for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); }
   return utm;
 }
 
-function registrar(evento: string, utm: Record<string, string>) {
+export function registrar(evento: string, utm: Record<string, string>, pagina = "/pt/links") {
   try {
+    const prefixo = pagina.split("/").filter(Boolean).pop() || "links";
     fetch("https://vortex.4profitai.com/api/capture/page-event", {
       method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ event: ("links:" + evento).slice(0, 60), company: "veridian-ai-studio", page_path: "/pt/links", referrer: document.referrer || undefined, ...utm }),
+      body: JSON.stringify({ event: (prefixo + ":" + evento).slice(0, 60), company: "veridian-ai-studio", page_path: pagina, referrer: document.referrer || undefined, ...utm }),
     }).catch(() => {});
   } catch {}
 }
 
-function Seta() {
+export function Seta() {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 }
 
-function Em({ children, i = 0, className = "" }: { children: React.ReactNode; i?: number; className?: string }) {
+export function Em({ children, i = 0, className = "" }: { children: React.ReactNode; i?: number; className?: string }) {
   return <div className={`lk-em ${className}`} style={{ animationDelay: `${120 + i * 70}ms` }}>{children}</div>;
 }
 
-function Moldura({ children, servico, onVoltar }: { children: React.ReactNode; servico?: Servico; onVoltar?: () => void }) {
+export function Moldura({ children, servico, onVoltar }: { children: React.ReactNode; servico?: Servico; onVoltar?: () => void }) {
   return (
     <div className="relative flex min-h-[100svh] flex-col bg-studio">
       <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(1100px_520px_at_88%_-12%,rgba(15,93,69,.10),transparent_60%),radial-gradient(820px_460px_at_-6%_108%,rgba(184,146,90,.13),transparent_60%)]" />
       {servico && (
         <header className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-between px-5 pb-4 pt-5">
-          <button type="button" onClick={onVoltar} className="flex items-center gap-2.5" aria-label="Voltar para os links">
+          <button type="button" onClick={onVoltar} className="flex items-center gap-2.5" aria-label="Voltar">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Veriddan" className="h-7 w-7 rounded-md object-contain" />
             <span className="font-cormorant text-[19px] text-graphite">Veriddan</span>
@@ -139,7 +140,7 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
 
 /* ------------------------------ qualificação ----------------------------- */
 
-function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string> ; onSair: () => void }) {
+export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string> ; onSair: () => void }) {
   const [passo, setPasso] = useState(0);
   const [r, setR] = useState<Record<string, string>>({});
   const [nome, setNome] = useState("");
@@ -155,7 +156,7 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
     const chave = feito ? "fim" : passo < s.perguntas.length ? `q:${s.perguntas[passo].campo}` : "contato";
     if (visto.current === chave) return;
     visto.current = chave;
-    registrar(`${s.slug}:${chave}`, utm);
+    registrar(`${s.slug}:${chave}`, utm, s.pagina);
     window.scrollTo({ top: 0 });
   }, [passo, feito, s, utm]);
 
@@ -177,8 +178,10 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
     setEnviando(false);
     if (res.ok) {
       setFeito(true);
-      registrar(`${s.slug}:whatsapp-auto`, utm);
-      setTimeout(() => { window.location.href = whatsappUrl(msg); }, 1400);
+      if (!s.pagina) {
+        registrar(`${s.slug}:whatsapp-auto`, utm, s.pagina);
+        setTimeout(() => { window.location.href = whatsappUrl(msg); }, 1400);
+      }
     }
     else setErro("Não conseguimos salvar agora. Toque abaixo para falar com a gente pelo WhatsApp.");
   }
@@ -193,11 +196,11 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span></Em>
           <Em i={1}><h1 className="mt-6 font-cormorant text-[38px] leading-[1.08] tracking-[-0.012em] text-graphite">{primeiro ? `Recebemos, ${primeiro}.` : "Recebemos."}</h1></Em>
-          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">Abrindo o WhatsApp para você falar direto com o Leandro…</p></Em>
+          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
-          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm)} className={`${btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
-          <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">Voltar aos links</button>
+          <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${btn} flex items-center justify-center`}>Falar agora no WhatsApp</a>
+          <button type="button" onClick={onSair} className="mt-3 w-full py-2 text-[14px] text-muted hover:text-green">{s.pagina ? "Voltar" : "Voltar aos links"}</button>
         </div></div>
       </Moldura>
     );
@@ -235,7 +238,7 @@ function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string, string
       <Progresso idx={passo} total={total} onVoltar={voltar} />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-10">
         <form id="lk-contato" onSubmit={enviar} className="flex flex-col gap-3">
-          <Em i={0}><h1 className="mb-5 text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">Para onde enviamos a proposta?</h1></Em>
+          <Em i={0}><h1 className="mb-5 text-center font-cormorant text-[31px] leading-[1.1] tracking-[-0.012em] text-graphite sm:text-[38px]">{s.contato ?? "Para onde enviamos a proposta?"}</h1></Em>
           <Em i={1}><input className={campoCls} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} /></Em>
           <Em i={2}><input className={campoCls} placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" value={whats} onChange={(e) => setWhats(e.target.value)} /></Em>
           <Em i={3}><input className={campoCls} placeholder="Seu e-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Em>
