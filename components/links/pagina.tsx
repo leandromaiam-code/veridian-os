@@ -162,20 +162,17 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
       <div aria-hidden className="lk-grao" />
       <Efeitos />
       <main className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[420px] flex-col px-5 pb-8 pt-[clamp(28px,7vh,64px)]">
-        <Em i={0} className="flex flex-col items-center text-center">
-          <div className="lk-logo relative grid h-[88px] w-[88px] place-items-center">
-            <span aria-hidden className="lk-halo absolute inset-0 rounded-full" />
-            <span aria-hidden className="absolute inset-[2.5px] rounded-full bg-white shadow-[0_20px_44px_-18px_rgba(11,74,55,.55)]" />
+        <Em i={0} className="flex justify-center">
+          <div className="flex items-center gap-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO} alt="Veriddan" className="relative h-[54px] w-[54px] object-contain" />
+            <img src={LOGO} alt="" className="h-12 w-12 object-contain" />
+            <span className="text-left">
+              <b className="lk-titulo block font-cormorant text-[27px] font-medium leading-none tracking-[0.26em]">VERIDDAN</b>
+              <small className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.26em] text-green">AI Studio &amp; Ventures</small>
+            </span>
           </div>
-          <h1 className="lk-titulo mt-5 font-cormorant text-[42px] leading-none tracking-[-0.01em]">Veriddan</h1>
-          <p className="mt-3 flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.32em] text-green">
-            <span className="h-px w-7 bg-gradient-to-r from-transparent to-green/50" />AI Studio<span className="h-px w-7 bg-gradient-to-l from-transparent to-green/50" />
-          </p>
-          <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.55] text-text">IA aplicada a negócios, do dono da empresa à equipe.</p>
         </Em>
-        <nav className="mt-[clamp(22px,4.5vh,40px)] flex flex-col gap-2.5">
+        <nav className="mt-[clamp(26px,5vh,44px)] flex flex-col gap-2.5">
           {LISTA.map((s, i) => {
             const destaque = s.slug === "imersao";
             const cls = `lk-btn group relative flex w-full items-center gap-4 overflow-hidden rounded-[18px] py-3 pl-4 pr-3 text-left ${destaque ? "lk-dest" : ""}`;
