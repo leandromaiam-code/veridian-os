@@ -69,16 +69,7 @@ export function Moldura({ children, servico, onVoltar }: { children: React.React
         @keyframes lk-pulso{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(212,184,134,.55)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(212,184,134,0)}}
         .lk-seta{animation:lk-seta 2.8s ease-in-out infinite}
         @keyframes lk-seta{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
-        .lk-anel.preso{border-color:rgba(184,146,90,.9);box-shadow:0 0 0 4px rgba(184,146,90,.12),0 0 30px rgba(184,146,90,.35)}
-        .lk-part{position:absolute;border-radius:50%;pointer-events:none}
-        .lk-intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#f2f3f0;pointer-events:none;animation:lk-cortina .75s cubic-bezier(.76,0,.24,1) 1s both}
-        @keyframes lk-cortina{to{clip-path:inset(0 0 100% 0)}}
-        .lk-intro-logo{animation:lk-ilogo .8s cubic-bezier(.22,1,.36,1) both}
-        @keyframes lk-ilogo{from{opacity:0;transform:scale(.6) rotate(-20deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-        .lk-intro-nome{animation:lk-em .7s cubic-bezier(.22,1,.36,1) .15s both}
-        .lk-intro-barra{transform-origin:left;animation:lk-barra .9s cubic-bezier(.65,0,.35,1) .1s both}
-        @keyframes lk-barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-        @media (prefers-reduced-motion: reduce){.lk-intro{display:none}.lk-em,.lk-brilho,.lk-pulso,.lk-seta{animation:none}}
+        @media (prefers-reduced-motion: reduce){.lk-em,.lk-brilho,.lk-pulso,.lk-seta{animation:none}}
       `}</style>
     </div>
   );
@@ -305,7 +296,16 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
         .lk-dest .lk-tit{color:#1c2420}
         .lk-dest .lk-ir{background:#0b4a37;color:#fff}
         .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
-        @media (prefers-reduced-motion: reduce){.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
+        .lk-anel.preso{border-color:rgba(184,146,90,.9);box-shadow:0 0 0 4px rgba(184,146,90,.12),0 0 30px rgba(184,146,90,.35)}
+        .lk-part{position:absolute;border-radius:50%;pointer-events:none}
+        .lk-intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#f2f3f0;pointer-events:none;animation:lk-cortina .75s cubic-bezier(.76,0,.24,1) 1s both}
+        @keyframes lk-cortina{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+        .lk-intro-logo{animation:lk-ilogo .8s cubic-bezier(.22,1,.36,1) both}
+        @keyframes lk-ilogo{from{opacity:0;transform:scale(.6) rotate(-20deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+        .lk-intro-nome{animation:lk-em .7s cubic-bezier(.22,1,.36,1) .15s both}
+        .lk-intro-barra{transform-origin:left;animation:lk-barra .9s cubic-bezier(.65,0,.35,1) .1s both}
+        @keyframes lk-barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+        @media (prefers-reduced-motion: reduce){.lk-intro{display:none}.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
       `}</style>
     </div>
   );
