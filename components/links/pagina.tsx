@@ -108,6 +108,7 @@ const CURTO: Record<string, string> = {
   "departamento-ia": "Implantação Dpto de IA",
   "crm-erp": "CRM/ERP sob medida",
   aceleracao: "Aceleração de Startups",
+  "vc-ancora": "Seja um VC âncora",
   empreenda: "Empreenda com IA",
   imersao: "Imersão IA · Projeto Real",
 };
@@ -376,7 +377,7 @@ export function Formulario({ s, utm, onSair }: { s: Servico; utm: Record<string,
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span></Em>
           <Em i={1}><h1 className={`mt-6 ${tituloCls(s)} text-[38px] leading-[1.08] text-graphite`}>{primeiro ? tx(`Recebemos, ${primeiro}.`, `Thanks, ${primeiro}.`) : tx("Recebemos.", "Thanks.")}</h1></Em>
-          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.destino ? tx("Abrindo a próxima página…", "Opening the next page…") : s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
+          <Em i={2}><p className="mx-auto mt-4 max-w-[32ch] text-[15.5px] leading-[1.6] text-text">{s.destino ? (Object.values(s.destino.urls)[0]?.startsWith("http") ? tx("Abrindo a agenda para marcar a reunião…", "Opening the calendar to book the meeting…") : tx("Abrindo a próxima página…", "Opening the next page…")) : s.pagina ? "O Leandro vai te chamar no WhatsApp com os detalhes da turma." : "Abrindo o WhatsApp para você falar direto com o Leandro…"}</p></Em>
         </main>
         <div className="sticky bottom-0 mt-auto w-full px-5 pb-5 pt-6"><div className="mx-auto max-w-xl">
           <a href={whatsappUrl(msg)} target="_blank" rel="noopener" onClick={() => registrar(`${s.slug}:whatsapp`, utm, s.pagina)} className={`${s.pagina ? btnDestaque : btn} flex items-center justify-center`}>{tx("Falar agora no WhatsApp", "Talk to us on WhatsApp")}</a>

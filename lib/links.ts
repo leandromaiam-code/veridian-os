@@ -1,6 +1,8 @@
 /* Página de links da Veriddan (/pt/links): os serviços e as perguntas de
  * qualificação de cada um. Uma pergunta por tela; o contato vem no fim. */
 
+import { AGENDA_URL } from "@/lib/empreenda";
+
 export type Opcao = { v: string; t: string };
 export type Pergunta = { campo: string; titulo: string; curto?: string; nota?: string; opcoes: Opcao[] };
 export type Servico = {
@@ -212,6 +214,41 @@ export const SERVICOS: Servico[] = [
     cta: "Descobrir o meu perfil",
     href: "/pt/empreenda",
     perguntas: [],
+  },
+  {
+    slug: "vc-ancora",
+    titulo: "Seja um VC âncora",
+    chamada: "Para investidores",
+    descricao: "Entre como investidor âncora nas rodadas das startups da Veriddan.",
+    cta: "Marcar reunião",
+    tag: "Site · VC âncora",
+    contato: "Para onde enviamos o convite da reunião?",
+    perguntas: [
+      {
+        campo: "deals",
+        curto: "Deals nos últimos 12 meses",
+        titulo: "Quantos deals você fez nos últimos 12 meses?",
+        opcoes: [
+          { v: "0", t: "Nenhum ainda" },
+          { v: "1-2", t: "1 a 2" },
+          { v: "3-5", t: "3 a 5" },
+          { v: "6-10", t: "6 a 10" },
+          { v: "10+", t: "Mais de 10" },
+        ],
+      },
+      {
+        campo: "cheque",
+        curto: "Cheque médio",
+        titulo: "Qual é o seu cheque médio por deal?",
+        opcoes: [
+          { v: "ate-50k", t: "Até US$ 50 mil" },
+          { v: "50-250k", t: "De US$ 50 mil a US$ 250 mil" },
+          { v: "250k-1m", t: "De US$ 250 mil a US$ 1 milhão" },
+          { v: "1m+", t: "Acima de US$ 1 milhão" },
+        ],
+      },
+    ],
+    destino: { campo: "cheque", urls: { "ate-50k": AGENDA_URL, "50-250k": AGENDA_URL, "250k-1m": AGENDA_URL, "1m+": AGENDA_URL } },
   },
 ];
 
