@@ -243,6 +243,9 @@ export function Guia() {
 
 export function GuiaStackStartup() {
   const [email, setEmail] = useState("");
+  const [nome, setNome] = useState("");
+  const [zap, setZap] = useState("");
+  const li = useRef("");
   const [hp, setHp] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -252,7 +255,8 @@ export function GuiaStackStartup() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    ig.current = (q.get("ig") || "").slice(0, 40);
+    ig.current = (q.get("ig") || (/instagram/i.test(q.get("utm_source") || "") ? q.get("utm_content") : "") || "").slice(0, 40);
+    li.current = (q.get("li") || "").slice(0, 160);
     for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm.current[k] = v.slice(0, 120); }
     if (!utm.current.utm_source && ig.current) { utm.current.utm_source = "instagram"; utm.current.utm_medium = "direct"; utm.current.utm_campaign = "skill-" + SLUG; }
     try { if (localStorage.getItem(CHAVE)) setLiberado(true); } catch {}
@@ -262,11 +266,12 @@ export function GuiaStackStartup() {
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setErro("");
+    if (!nome.trim() || zap.replace(/\D/g, "").length < 10) { setErro("Preencha o nome e o WhatsApp com DDD."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setErro("Confira o e-mail."); return; }
     setEnviando(true);
     const r = await fetch("/api/skills", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp }),
+      body: JSON.stringify({ skill: SLUG, email: email.trim(), nome: nome.trim(), whatsapp: zap.trim(), li: li.current, ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp }),
     }).then((x) => x.json()).catch(() => ({ ok: false }));
     setEnviando(false);
     if (!r?.ok) { setErro("Não consegui liberar agora. Tente de novo em instantes."); return; }
@@ -292,8 +297,18 @@ export function GuiaStackStartup() {
         <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
           <form onSubmit={enviar} className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
             <h2 className="font-cormorant text-[30px] leading-tight text-graphite">Receba o guia</h2>
-            <p className="mt-2 text-[15px] text-text">Deixe o seu e-mail e ele abre aqui, na hora.</p>
+            <p className="mt-2 text-[15px] text-text">Deixe seus dados e ele abre aqui, na hora.</p>
             <label className="mt-5 block">
+              <span className="mb-2 block text-[14px] text-text">Nome</span>
+              <input autoComplete="name" required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Seu nome"
+                className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+            </label>
+            <label className="mt-3 block">
+              <span className="mb-2 block text-[14px] text-text">WhatsApp</span>
+              <input type="tel" inputMode="tel" autoComplete="tel" required value={zap} onChange={(e) => setZap(e.target.value)} placeholder="(11) 99999-9999"
+                className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+            </label>
+            <label className="mt-3 block">
               <span className="mb-2 block text-[14px] text-text">E-mail</span>
               <input type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com"
                 className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />

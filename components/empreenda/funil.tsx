@@ -20,6 +20,10 @@ function novoEstado(): Estado {
   const q = new URLSearchParams(window.location.search);
   const utm: Record<string, string> = {};
   for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); }
+  const ig = q.get("ig") || (/instagram/i.test(q.get("utm_source") || "") ? q.get("utm_content") : "");
+  if (ig) utm.ig = ig.slice(0, 40);
+  const li = q.get("li");
+  if (li) utm.li = li.slice(0, 160);
   return { visitante: Math.random().toString(36).slice(2, 12), passo: 0, r: {}, utm };
 }
 function lerEstado(): Estado {

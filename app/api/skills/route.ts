@@ -95,6 +95,11 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
   }
+  const nome = limpa(body.nome, 120);
+  const dig = limpa(body.whatsapp, 40).replace(/\D/g, "");
+  const phone = dig.length >= 10 ? (dig.length <= 11 ? "55" + dig : dig) : null;
+  const liBruto = limpa(body.li, 160);
+  const linkedin = !liBruto ? null : /^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(liBruto) ? liBruto : /^[a-z0-9-_%]+$/i.test(liBruto) ? `https://www.linkedin.com/in/${liBruto}` : null;
   const ig = limpa(body.ig, 40).replace(/^@/, "").replace(/[^a-z0-9._]/gi, "") || null;
   const utm = (body.utm && typeof body.utm === "object" ? body.utm : {}) as Record<string, unknown>;
 
@@ -118,15 +123,15 @@ export async function POST(request: Request) {
   };
 
   const achou = await fetch(
-    `${url}/rest/v1/vortex_leads?select=id,metadata,tags,instagram&company_id=eq.${COMPANY_ID}&email=eq.${encodeURIComponent(email)}&order=created_at.desc&limit=1`,
+    `${url}/rest/v1/vortex_leads?select=id,metadata,tags,instagram,name,phone,linkedin&company_id=eq.${COMPANY_ID}&email=eq.${encodeURIComponent(email)}&order=created_at.desc&limit=1`,
     { headers: h },
   ).then((x) => (x.ok ? x.json() : [])).catch(() => []);
-  type Lead = { id: string; metadata: Record<string, unknown> | null; tags: string[] | null; instagram: string | null; email?: string | null };
+  type Lead = { id: string; metadata: Record<string, unknown> | null; tags: string[] | null; instagram: string | null; email?: string | null; name?: string | null; phone?: string | null; linkedin?: string | null };
   let existente = Array.isArray(achou) && achou[0] ? achou[0] as Lead : null;
   if (!existente && ig) {
     // quem veio do Direct de um post já é lead (origem instagram_post, criado pelo n8n): junta pelo @
     const peloIg = await fetch(
-      `${url}/rest/v1/vortex_leads?select=id,metadata,tags,instagram,email&company_id=eq.${COMPANY_ID}&instagram=ilike.${encodeURIComponent(ig)}&order=created_at.asc&limit=1`,
+      `${url}/rest/v1/vortex_leads?select=id,metadata,tags,instagram,email,name,phone,linkedin&company_id=eq.${COMPANY_ID}&instagram=ilike.${encodeURIComponent(ig)}&order=created_at.asc&limit=1`,
       { headers: h },
     ).then((x) => (x.ok ? x.json() : [])).catch(() => []);
     if (Array.isArray(peloIg) && peloIg[0]) existente = peloIg[0] as Lead;
@@ -142,6 +147,10 @@ export async function POST(request: Request) {
     };
     if (ig && !existente.instagram) patch.instagram = ig;
     if (!existente.email) patch.email = email;
+    // nome que veio do formulário substitui o provisório (@ do Instagram ou começo do e-mail)
+    if (nome && (!existente.name || existente.name.startsWith("@") || !existente.name.includes(" ") || existente.name === email.split("@")[0])) patch.name = nome;
+    if (phone && !existente.phone) patch.phone = phone;
+    if (linkedin && !existente.linkedin) patch.linkedin = linkedin;
     const res = await fetch(`${url}/rest/v1/vortex_leads?id=eq.${existente.id}`, { method: "PATCH", headers: { ...h, Prefer: "return=minimal" }, body: JSON.stringify(patch) }).catch(() => null);
     ok = !!res && res.ok;
   } else {
@@ -150,8 +159,8 @@ export async function POST(request: Request) {
       method: "POST", headers: { ...h, Prefer: "return=minimal" },
       body: JSON.stringify({
         company_id: COMPANY_ID, tenant_id: TENANT_ID,
-        name: ig ? `@${ig}` : email.split("@")[0],
-        email, instagram: ig, source: "website", bucket: "captacao", score: 0,
+        name: nome || (ig ? `@${ig}` : email.split("@")[0]),
+        email, phone, linkedin, instagram: ig, source: "website", bucket: "captacao", score: 0,
         automation_paused: true,
         tags: ["skills", tag, ig ? "instagram" : null, teste ? "teste" : null].filter(Boolean),
         notes: `Liberou ${skill.nome} em studio.veriddan.com/skills/${slug}${ig ? ` (veio do Instagram, @${ig})` : ""}.`,

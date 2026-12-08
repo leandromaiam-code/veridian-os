@@ -51,6 +51,9 @@ const Check = () => (
 
 function Portao() {
   const [email, setEmail] = useState("");
+  const [nome, setNome] = useState("");
+  const [zap, setZap] = useState("");
+  const li = useRef("");
   const [hp, setHp] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -61,7 +64,8 @@ function Portao() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    ig.current = (q.get("ig") || "").slice(0, 40);
+    ig.current = (q.get("ig") || (/instagram/i.test(q.get("utm_source") || "") ? q.get("utm_content") : "") || "").slice(0, 40);
+    li.current = (q.get("li") || "").slice(0, 160);
     for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm.current[k] = v.slice(0, 120); }
     if (!utm.current.utm_source && ig.current) { utm.current.utm_source = "instagram"; utm.current.utm_medium = "direct"; utm.current.utm_campaign = "skill-" + SLUG; }
     if (/windows/i.test(navigator.userAgent)) setSo("windows");
@@ -72,11 +76,12 @@ function Portao() {
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setErro("");
+    if (!nome.trim() || zap.replace(/\D/g, "").length < 10) { setErro("Preencha o nome e o WhatsApp com DDD."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setErro("Confira o e-mail."); return; }
     setEnviando(true);
     const r = await fetch("/api/skills", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp }),
+      body: JSON.stringify({ skill: SLUG, email: email.trim(), nome: nome.trim(), whatsapp: zap.trim(), li: li.current, ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp }),
     }).then((x) => x.json()).catch(() => ({ ok: false }));
     setEnviando(false);
     if (!r?.ok || !r.download) { setErro("Não consegui liberar agora. Tente de novo em instantes."); return; }
@@ -120,7 +125,17 @@ function Portao() {
     <form onSubmit={enviar} className="rounded-[28px] border border-line bg-surface p-6 shadow-[0_30px_80px_-40px_rgba(11,74,55,.45)] sm:p-8">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Skill grátis</p>
       <h2 className="mt-3 font-cormorant text-[30px] leading-[1.08] text-graphite">Receba a skill</h2>
-      <p className="mt-3 text-[14.5px] leading-relaxed text-text">Deixe o seu e-mail e o download, com as instruções de uso, aparece aqui na hora.</p>
+      <p className="mt-3 text-[14.5px] leading-relaxed text-text">Deixe seus dados e o download, com as instruções de uso, aparece aqui na hora.</p>
+      <label className="mt-6 block">
+        <span className="sr-only">Nome</span>
+        <input autoComplete="name" required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Seu nome"
+          className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+      </label>
+      <label className="mt-6 block">
+        <span className="sr-only">WhatsApp</span>
+        <input type="tel" inputMode="tel" autoComplete="tel" required value={zap} onChange={(e) => setZap(e.target.value)} placeholder="(11) 99999-9999"
+          className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+      </label>
       <label className="mt-6 block">
         <span className="sr-only">E-mail</span>
         <input type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com"

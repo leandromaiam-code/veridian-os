@@ -89,11 +89,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
 
+  const u0 = (body.utm && typeof body.utm === "object" ? body.utm : {}) as Record<string, unknown>;
+  const ig = limpa(u0.ig, 40).replace(/^@/, "").replace(/[^a-z0-9._]/gi, "") || null;
+  const liBruto = limpa(u0.li, 160);
+  const linkedin = !liBruto ? null : /^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(liBruto) ? liBruto : /^[a-z0-9-_%]+$/i.test(liBruto) ? `https://www.linkedin.com/in/${liBruto}` : null;
+
   // Acha o lead deste visitante (ou da mesma pessoa) no projeto.
-  const conds = [visitante && `metadata->empreenda->>visitante.eq.${encodeURIComponent(visitante)}`, email && `email.eq.${encodeURIComponent(email)}`, phone && `phone.eq.${encodeURIComponent(phone)}`].filter(Boolean);
-  let existente: { id: string; metadata: Record<string, unknown> | null; tags: string[] | null; name: string; phone: string | null; email: string | null } | null = null;
+  const conds = [visitante && `metadata->empreenda->>visitante.eq.${encodeURIComponent(visitante)}`, email && `email.eq.${encodeURIComponent(email)}`, phone && `phone.eq.${encodeURIComponent(phone)}`, ig && `instagram.ilike.${encodeURIComponent(ig)}`].filter(Boolean);
+  let existente: { id: string; metadata: Record<string, unknown> | null; tags: string[] | null; name: string; phone: string | null; email: string | null; instagram?: string | null; linkedin?: string | null } | null = null;
   if (conds.length) {
-    const achou = await fetch(`${url}/rest/v1/vortex_leads?select=id,metadata,tags,name,phone,email&company_id=eq.${COMPANY_ID}&or=(${conds.join(",")})&order=created_at.desc&limit=1`, { headers: h })
+    const achou = await fetch(`${url}/rest/v1/vortex_leads?select=id,metadata,tags,name,phone,email,instagram,linkedin&company_id=eq.${COMPANY_ID}&or=(${conds.join(",")})&order=created_at.desc&limit=1`, { headers: h })
       .then((x) => (x.ok ? x.json() : [])).catch(() => []);
     existente = Array.isArray(achou) && achou[0] ? achou[0] : null;
   }
@@ -122,6 +127,8 @@ export async function POST(request: Request) {
     if (nome) patch.name = nome;
     if (email) patch.email = email;
     if (phone) patch.phone = phone;
+    if (ig && !existente.instagram) patch.instagram = ig;
+    if (linkedin && !existente.linkedin) patch.linkedin = linkedin;
     const res = await fetch(`${url}/rest/v1/vortex_leads?id=eq.${existente.id}`, { method: "PATCH", headers: { ...h, Prefer: "return=minimal" }, body: JSON.stringify(patch) }).catch(() => null);
     ok = !!res && res.ok;
   } else {
@@ -129,7 +136,7 @@ export async function POST(request: Request) {
     const res = await fetch(`${url}/rest/v1/vortex_leads`, {
       method: "POST", headers: { ...h, Prefer: "return=minimal" },
       body: JSON.stringify({
-        company_id: COMPANY_ID, tenant_id: TENANT_ID, name: nomeLead, email, phone, segment: area,
+        company_id: COMPANY_ID, tenant_id: TENANT_ID, name: nomeLead, email, phone, instagram: ig, linkedin, segment: area,
         source: "website", bucket: "captacao", score: nota(r), tags, notes,
         metadata: {
           origem: "empreenda-com-ia",

@@ -50,6 +50,9 @@ const Check = () => (
 
 function Portao() {
   const [email, setEmail] = useState("");
+  const [nome, setNome] = useState("");
+  const [zap, setZap] = useState("");
+  const li = useRef("");
   const [hp, setHp] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -59,7 +62,8 @@ function Portao() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    ig.current = (q.get("ig") || "").slice(0, 40);
+    ig.current = (q.get("ig") || (/instagram/i.test(q.get("utm_source") || "") ? q.get("utm_content") : "") || "").slice(0, 40);
+    li.current = (q.get("li") || "").slice(0, 160);
     for (const k of ["utm_source", "utm_medium", "utm_campaign"]) { const v = q.get(k); if (v) utm.current[k] = v.slice(0, 120); }
     if (!utm.current.utm_source && ig.current) { utm.current.utm_source = "instagram"; utm.current.utm_medium = "direct"; utm.current.utm_campaign = "skill-" + SLUG + "-en"; }
     try { const s = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (s?.comandos?.length) setLiberado(s); } catch {}
@@ -69,11 +73,12 @@ function Portao() {
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setErro("");
+    if (!nome.trim() || zap.replace(/\D/g, "").length < 10) { setErro("Fill in your name and WhatsApp with country code."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setErro("Please check the email."); return; }
     setEnviando(true);
     const r = await fetch("/api/skills", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ skill: SLUG, email: email.trim(), ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp, lang: "en" }),
+      body: JSON.stringify({ skill: SLUG, email: email.trim(), nome: nome.trim(), whatsapp: zap.trim(), li: li.current, ig: ig.current, utm: utm.current, referrer: document.referrer || "", website: hp, lang: "en" }),
     }).then((x) => x.json()).catch(() => ({ ok: false }));
     setEnviando(false);
     if (!r?.ok || !r.comandos) { setErro("Could not unlock it right now. Please try again in a moment."); return; }
@@ -122,6 +127,16 @@ function Portao() {
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Installation</p>
       <h2 className="mt-3 font-cormorant text-[30px] leading-[1.08] text-graphite">Get the install command</h2>
       <p className="mt-3 text-[14.5px] leading-relaxed text-text">Leave your email and the step-by-step shows up right here.</p>
+      <label className="mt-6 block">
+        <span className="sr-only">Name</span>
+        <input autoComplete="name" required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Your name"
+          className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+      </label>
+      <label className="mt-6 block">
+        <span className="sr-only">WhatsApp</span>
+        <input type="tel" inputMode="tel" autoComplete="tel" required value={zap} onChange={(e) => setZap(e.target.value)} placeholder="+1 555 000 0000"
+          className="block w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-graphite outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-green focus:shadow-[0_0_0_5px_rgba(15,93,69,.08)]" />
+      </label>
       <label className="mt-6 block">
         <span className="sr-only">Email</span>
         <input type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com"
