@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SERVICOS, rotulo, servicoDe, type Servico } from "@/lib/links";
+import { SERVICOS, IMERSAO, rotulo, servicoDe, type Servico } from "@/lib/links";
 import { whatsappUrl } from "@/lib/i18n";
 
 /* Página de links da Veriddan. Cada serviço abre uma qualificação curta
@@ -100,7 +100,10 @@ const CURTO: Record<string, string> = {
   "crm-erp": "CRM/ERP sob medida",
   aceleracao: "Aceleração de Startups",
   empreenda: "Empreenda com IA",
+  imersao: "Imersão IA · Projeto Real",
 };
+
+const LISTA: Servico[] = [{ ...IMERSAO, href: "/pt/imersao", chamada: "2 turmas em janeiro · ao vivo" }, ...SERVICOS];
 
 /* Luz que segue o ponteiro (mouse ou dedo) e onda no clique/toque. */
 function Efeitos() {
@@ -173,8 +176,8 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
           <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.55] text-white/60">IA aplicada a negócios, do dono da empresa à equipe.</p>
         </Em>
         <nav className="mt-[clamp(22px,4.5vh,40px)] flex flex-col gap-2.5">
-          {SERVICOS.map((s, i) => {
-            const destaque = !!s.href;
+          {LISTA.map((s, i) => {
+            const destaque = s.slug === "imersao";
             const cls = `lk-btn group relative flex w-full items-center gap-4 overflow-hidden rounded-[18px] py-3 pl-4 pr-3 text-left ${destaque ? "lk-dest" : ""}`;
             const conteudo = (
               <>
@@ -196,7 +199,7 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             );
           })}
         </nav>
-        <Em i={SERVICOS.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-white/30">studio.veriddan.com</p></Em>
+        <Em i={LISTA.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-white/30">studio.veriddan.com</p></Em>
       </main>
       <style>{`
         .lk-em{animation:lk-em .8s cubic-bezier(.22,1,.36,1) both}
