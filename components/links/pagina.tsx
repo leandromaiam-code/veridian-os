@@ -93,39 +93,98 @@ function Progresso({ idx, total, onVoltar, verde }: { idx: number; total: number
 
 /* --------------------------------- links -------------------------------- */
 
+const CURTO: Record<string, string> = {
+  mentoria: "Mentoria de IA para Negócios",
+  "in-company": "Treinamentos in company",
+  "departamento-ia": "Departamento de IA",
+  "crm-erp": "CRM/ERP sob medida",
+  aceleracao: "Aceleração de Startups",
+  empreenda: "Empreenda com IA",
+};
+
+/* Luz que segue o ponteiro (mouse ou dedo) e onda no clique/toque. */
+function Efeitos() {
+  const luz = useRef<HTMLDivElement>(null);
+  const anel = useRef<HTMLDivElement>(null);
+  const ondas = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let x = window.innerWidth / 2, y = window.innerHeight * 0.35, lx = x, ly = y, ax = x, ay = y, raf = 0, ativo = false;
+    const fino = window.matchMedia("(pointer: fine)").matches;
+    const loop = () => {
+      lx += (x - lx) * 0.08; ly += (y - ly) * 0.08;
+      ax += (x - ax) * 0.22; ay += (y - ay) * 0.22;
+      if (luz.current) luz.current.style.transform = `translate3d(${lx - 260}px,${ly - 260}px,0)`;
+      if (anel.current) anel.current.style.transform = `translate3d(${ax - 18}px,${ay - 18}px,0)`;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const mover = (e: PointerEvent) => {
+      x = e.clientX; y = e.clientY;
+      if (!ativo) { ativo = true; luz.current?.classList.add("on"); if (fino) anel.current?.classList.add("on"); }
+      const card = (e.target as HTMLElement).closest<HTMLElement>(".lk-btn");
+      if (card) { const r = card.getBoundingClientRect(); card.style.setProperty("--x", `${e.clientX - r.left}px`); card.style.setProperty("--y", `${e.clientY - r.top}px`); }
+    };
+    const tocar = (e: PointerEvent) => {
+      mover(e);
+      anel.current?.classList.add("down");
+      const box = ondas.current; if (!box) return;
+      for (let k = 0; k < 2; k++) {
+        const o = document.createElement("span");
+        o.className = "lk-onda"; o.style.left = `${e.clientX}px`; o.style.top = `${e.clientY}px`; o.style.animationDelay = `${k * 120}ms`;
+        box.appendChild(o); setTimeout(() => o.remove(), 1100);
+      }
+    };
+    const soltar = () => anel.current?.classList.remove("down");
+    window.addEventListener("pointermove", mover, { passive: true });
+    window.addEventListener("pointerdown", tocar, { passive: true });
+    window.addEventListener("pointerup", soltar, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", mover); window.removeEventListener("pointerdown", tocar); window.removeEventListener("pointerup", soltar); };
+  }, []);
+  return (
+    <>
+      <div ref={luz} aria-hidden className="lk-luz" />
+      <div ref={anel} aria-hidden className="lk-anel" />
+      <div ref={ondas} aria-hidden className="pointer-events-none fixed inset-0 z-50" />
+    </>
+  );
+}
+
 function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Record<string, string> }) {
   const qs = new URLSearchParams(utm).toString();
   return (
-    <Moldura>
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-14 pt-14">
+    <div className="lk-palco relative min-h-[100svh] overflow-hidden text-white">
+      <div aria-hidden className="lk-aurora" />
+      <div aria-hidden className="lk-grade" />
+      <div aria-hidden className="lk-grao" />
+      <Efeitos />
+      <main className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[420px] flex-col px-5 pb-8 pt-[clamp(28px,7vh,64px)]">
         <Em i={0} className="flex flex-col items-center text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt="Veriddan" className="h-16 w-16 rounded-2xl bg-white object-contain p-2 shadow-[0_20px_40px_-24px_rgba(11,74,55,.6)] ring-1 ring-line" />
-          <h1 className="mt-5 font-cormorant text-[34px] leading-none tracking-[-0.01em] text-graphite">Veriddan</h1>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-green">AI Studio</p>
-          <p className="mt-4 max-w-[30ch] text-[15px] leading-[1.55] text-text">IA aplicada a negócios, do dono da empresa à equipe. Escolha por onde quer começar.</p>
+          <div className="lk-logo relative grid h-[84px] w-[84px] place-items-center">
+            <span aria-hidden className="lk-halo absolute inset-0 rounded-full" />
+            <span aria-hidden className="absolute inset-[3px] rounded-full bg-[#06261d] shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_18px_50px_-10px_rgba(212,184,134,.35)]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO} alt="Veriddan" className="relative h-[46px] w-[46px] object-contain drop-shadow-[0_4px_14px_rgba(212,184,134,.35)]" />
+          </div>
+          <h1 className="lk-titulo mt-5 font-cormorant text-[42px] leading-none tracking-[-0.01em]">Veriddan</h1>
+          <p className="mt-3 flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.32em] text-gold-soft/90">
+            <span className="h-px w-7 bg-gradient-to-r from-transparent to-gold-soft/60" />AI Studio<span className="h-px w-7 bg-gradient-to-l from-transparent to-gold-soft/60" />
+          </p>
+          <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.55] text-white/60">IA aplicada a negócios, do dono da empresa à equipe.</p>
         </Em>
-        <nav className="mt-9 flex flex-col gap-3.5">
+        <nav className="mt-[clamp(22px,4.5vh,40px)] flex flex-col gap-2.5">
           {SERVICOS.map((s, i) => {
             const destaque = !!s.href;
-            const cls = `lk-card group relative block w-full overflow-hidden rounded-[24px] bg-gradient-to-br px-6 pb-5 pt-5 text-left text-white transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 active:scale-[.985] ${
-              destaque
-                ? "from-[#0a3d2e] via-green-3 to-green shadow-[0_34px_70px_-30px_rgba(11,74,55,.95)] ring-1 ring-gold/55"
-                : "from-green-3 to-[#0d5340] shadow-[0_26px_56px_-30px_rgba(11,74,55,.85)] ring-1 ring-white/10 hover:shadow-[0_34px_70px_-30px_rgba(11,74,55,.95)]"
-            }`;
+            const cls = `lk-btn group relative flex w-full items-center gap-4 overflow-hidden rounded-[18px] py-3 pl-4 pr-3 text-left ${destaque ? "lk-dest" : ""}`;
             const conteudo = (
               <>
-                <span aria-hidden className="lk-brilho pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[.13] to-transparent" style={{ animationDelay: `${1.4 + i * 0.9}s` }} />
-                <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(212,184,134,.22),transparent_65%)] transition-transform duration-700 group-hover:scale-125" />
-                <span className="relative flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-gold-soft">
-                  <span className="lk-pulso h-1.5 w-1.5 rounded-full bg-gold-soft" style={{ animationDelay: `${i * 0.3}s` }} />{s.chamada}
+                <span aria-hidden className="lk-spot" />
+                <span className="relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-gold-soft/70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative min-w-0 flex-1">
+                  <span className="block truncate font-cormorant text-[20.5px] leading-[1.15] text-white">{CURTO[s.slug] ?? s.titulo}</span>
+                  <span className="mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45 transition-colors duration-300 group-hover:text-gold-soft/85">{s.chamada}</span>
                 </span>
-                <span className="relative mt-2.5 block font-cormorant text-[25px] leading-[1.1] tracking-[-0.005em]">{s.titulo}</span>
-                <span className="relative mt-2 block text-[14px] leading-[1.5] text-white/78">{s.descricao}</span>
-                <span className="relative mt-4 flex items-center justify-between gap-3 border-t border-white/12 pt-3.5">
-                  <span className="text-[14.5px] font-medium tracking-[0.01em] text-white">{s.cta}</span>
-                  <span className={`lk-seta flex h-9 w-9 flex-none items-center justify-center rounded-full transition-[transform,background-color] duration-300 group-hover:translate-x-1 ${destaque ? "bg-gold-soft text-green-3" : "bg-white/12 text-gold-soft group-hover:bg-white/20"}`}><Seta /></span>
-                </span>
+                <span className="lk-ir relative grid h-9 w-9 flex-none place-items-center rounded-full"><Seta /></span>
               </>
             );
             return (
@@ -137,9 +196,49 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             );
           })}
         </nav>
-        <Em i={SERVICOS.length + 1}><p className="mt-10 text-center text-[12.5px] text-muted">studio.veriddan.com</p></Em>
+        <Em i={SERVICOS.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-white/30">studio.veriddan.com</p></Em>
       </main>
-    </Moldura>
+      <style>{`
+        .lk-em{animation:lk-em .8s cubic-bezier(.22,1,.36,1) both}
+        @keyframes lk-em{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+        .lk-palco{background:#041c16}
+        .lk-aurora{position:fixed;inset:-20%;pointer-events:none;background:
+          radial-gradient(40% 35% at 20% 15%,rgba(18,120,88,.55),transparent 70%),
+          radial-gradient(35% 30% at 85% 30%,rgba(212,184,134,.16),transparent 70%),
+          radial-gradient(45% 40% at 60% 95%,rgba(11,74,55,.8),transparent 70%);
+          filter:blur(30px);animation:lk-aurora 18s ease-in-out infinite alternate}
+        @keyframes lk-aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3%,-2%,0) rotate(4deg)}100%{transform:translate3d(-3%,3%,0) rotate(-3deg)}}
+        .lk-grade{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent)}
+        .lk-grao{position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        .lk-luz{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s;background:radial-gradient(circle,rgba(212,184,134,.16),rgba(18,120,88,.10) 40%,transparent 68%);mix-blend-mode:screen}
+        .lk-luz.on{opacity:1}
+        .lk-anel{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;pointer-events:none;z-index:60;opacity:0;border:1px solid rgba(233,217,188,.55);transition:opacity .4s,scale .25s cubic-bezier(.22,1,.36,1),background-color .25s}
+        .lk-anel.on{opacity:1}
+        .lk-anel.down{scale:.6;background:rgba(233,217,188,.18)}
+        .lk-onda{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid rgba(233,217,188,.75);animation:lk-onda .9s cubic-bezier(.22,1,.36,1) both}
+        @keyframes lk-onda{from{transform:scale(1);opacity:1}to{transform:scale(11);opacity:0}}
+        .lk-halo{background:conic-gradient(from 0deg,rgba(233,217,188,0),rgba(233,217,188,.9),rgba(18,120,88,.6),rgba(233,217,188,0) 70%);animation:lk-gira 7s linear infinite}
+        .lk-logo::after{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(212,184,134,.22),transparent 65%);animation:lk-respira 4.5s ease-in-out infinite;pointer-events:none}
+        @keyframes lk-gira{to{transform:rotate(360deg)}}
+        @keyframes lk-respira{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+        .lk-titulo{background:linear-gradient(100deg,#fff 30%,#e9d9bc 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-reflexo 7s ease-in-out infinite}
+        @keyframes lk-reflexo{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+        .lk-btn{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -22px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
+        .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 40%,rgba(255,255,255,.04) 60%,rgba(233,217,188,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:background .45s}
+        .lk-btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px -20px rgba(0,0,0,.9),0 0 0 1px rgba(233,217,188,.08)}
+        .lk-btn:hover::before{background:linear-gradient(135deg,rgba(233,217,188,.75),rgba(233,217,188,.12) 45%,rgba(18,120,88,.25) 70%,rgba(233,217,188,.55))}
+        .lk-btn:active{transform:scale(.982)}
+        .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(233,217,188,.16),transparent 60%)}
+        .lk-btn:hover .lk-spot{opacity:1}
+        .lk-ir{color:#e9d9bc;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(233,217,188,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s,color .35s}
+        .lk-btn:hover .lk-ir{transform:translateX(3px);background:#e9d9bc;color:#0b4a37}
+        .lk-dest{background:linear-gradient(120deg,rgba(212,184,134,.2),rgba(18,120,88,.28) 55%,rgba(255,255,255,.04))}
+        .lk-dest::before{background:linear-gradient(120deg,rgba(233,217,188,.85),rgba(233,217,188,.15) 40%,rgba(233,217,188,.15) 60%,rgba(233,217,188,.7))}
+        .lk-dest .lk-ir{background:#e9d9bc;color:#0b4a37}
+        .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
+        @media (prefers-reduced-motion: reduce){.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
+      `}</style>
+    </div>
   );
 }
 
