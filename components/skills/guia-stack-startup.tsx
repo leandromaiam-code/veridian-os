@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* Guia do reel "Comente STARTUP" de 01/12/2026: como conectar a stack no Claude Code.
+/* Guia dos reels "Comente STARTUP": 20 itens do site real (reel de 08/12/2026) e a stack no Claude Code (reel de 01/12/2026).
  * O guia aparece depois do e-mail (POST /api/skills grava o lead no Vortex). */
 
 const SLUG = "guia-stack-startup";
@@ -80,11 +80,140 @@ function Cartao({ item, n, so }: { item: Item; n: number; so: "mac" | "windows" 
   );
 }
 
+
+const ITENS: { t: string; d: string }[] = [
+  {
+  "t": "Página 404 personalizada",
+  "d": "Link quebrado não pode cair numa tela genérica. Página 404 com a sua marca, um botão de volta para a home e o CTA principal."
+  },
+  {
+  "t": "CTA above the fold",
+  "d": "O botão principal (agendar, comprar, falar no WhatsApp) aparece na primeira tela, sem rolar."
+  },
+  {
+  "t": "Meta title por página",
+  "d": "Cada página com um title único de até ~60 caracteres, com a palavra-chave no começo. É o que aparece no Google e na aba do navegador."
+  },
+  {
+  "t": "Meta description por página",
+  "d": "Uma description única de até ~155 caracteres por página, escrita para dar vontade de clicar."
+  },
+  {
+  "t": "Imagem Open Graph",
+  "d": "Imagem 1200x630 (og:image) para o link aparecer bonito no WhatsApp, LinkedIn e Instagram. Sem ela, o link sai sem prévia."
+  },
+  {
+  "t": "Favicon set",
+  "d": "Ícone em todos os tamanhos: favicon.ico, 32x32, apple-touch-icon 180x180 e o do manifest para Android."
+  },
+  {
+  "t": "robots.txt",
+  "d": "Diz ao Google o que pode e o que não pode ser indexado, e aponta para o sitemap."
+  },
+  {
+  "t": "sitemap xml",
+  "d": "Lista de todas as páginas (sitemap.xml) enviada no Google Search Console. Sem ele, o Google demora a achar o site."
+  },
+  {
+  "t": "Alt text em toda imagem",
+  "d": "Descrição curta em cada imagem: acessibilidade para leitor de tela e SEO no Google Imagens."
+  },
+  {
+  "t": "Mobile breakpoints",
+  "d": "Testar em 375, 768 e 1280 px. A maior parte das visitas vem do celular; texto cortado e botão fora da tela matam a conversão."
+  },
+  {
+  "t": "CTA sticky no mobile",
+  "d": "No celular, o botão principal fica fixo no rodapé da tela enquanto a pessoa rola."
+  },
+  {
+  "t": "Loading states",
+  "d": "Skeleton ou spinner enquanto carrega, e botão desabilitado depois do clique. Evita clique duplo e a sensação de site travado."
+  },
+  {
+  "t": "Form error states",
+  "d": "Mensagem de erro clara ao lado do campo (e-mail inválido, campo obrigatório), sem apagar o que a pessoa já digitou."
+  },
+  {
+  "t": "Thank-you page",
+  "d": "Depois do envio, uma página de obrigado com o próximo passo. É nela que entra o evento de conversão do Meta Ads e do Google Ads."
+  },
+  {
+  "t": "Política de privacidade",
+  "d": "Obrigatória pela LGPD se você coleta qualquer dado (nome, e-mail, telefone, cookies). Link no rodapé."
+  },
+  {
+  "t": "Termos de uso",
+  "d": "Regras de uso do site ou do produto. Obrigatório se você vende, tem login ou área de membros."
+  },
+  {
+  "t": "Cookie banner",
+  "d": "Aviso de cookies com opção de aceitar ou recusar antes de disparar pixel e analytics (LGPD)."
+  },
+  {
+  "t": "Analytics instalado",
+  "d": "Google Analytics 4 ou similar, mais o Pixel da Meta, com os eventos de conversão configurados. Sem dado, não dá para melhorar."
+  },
+  {
+  "t": "Endereço de contato real",
+  "d": "E-mail, telefone ou WhatsApp e endereço/CNPJ de verdade no rodapé. Gera confiança e pesa no Google."
+  },
+  {
+  "t": "Domínio próprio com HTTPS",
+  "d": "Nada de site em subdomínio de plataforma (.vercel.app, .lovable.app). Domínio seu, com certificado SSL e redirecionamento de www."
+  }
+  ];
+const PROMPT_20 = "Revise este projeto contra os 20 itens desta lista e implemente os que faltam, um por vez, me mostrando o que mudou em cada um.";
+const PDF_20 = "/guias/20-itens-site-real.pdf";
+
+function VinteItens() {
+  const [feitos, setFeitos] = useState<number[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { try { setFeitos(JSON.parse(localStorage.getItem("veriddan-20-itens") || "[]")); } catch {} }, []);
+  const marcar = (i: number) => setFeitos((f) => { const n = f.includes(i) ? f.filter((x) => x !== i) : [...f, i]; try { localStorage.setItem("veriddan-20-itens", JSON.stringify(n)); } catch {} return n; });
+  const pct = Math.round((feitos.length / ITENS.length) * 100);
+  return (
+    <section className="mx-auto max-w-3xl px-5 pb-6 sm:px-8">
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-green">Parte 1</p>
+      <h2 className="mt-2 font-cormorant text-[38px] leading-tight text-graphite">Os 20 itens que fazem o seu site parecer real</h2>
+      <p className="mt-2 text-[15px] leading-relaxed text-text">Revise antes de publicar qualquer site feito com IA (Lovable, Bolt, v0, Claude Code, Cursor). Marque o que você já tem.</p>
+      <div className="sticky top-0 z-10 -mx-5 mt-5 bg-studio/90 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+        <div className="flex items-center justify-between text-[14px]"><span className="text-graphite">{feitos.length} de {ITENS.length} prontos</span><a href={PDF_20} download="Guia - 20 coisas que deixam seu site vibe coded REAL.pdf" className="text-green underline decoration-green/30 underline-offset-4 hover:decoration-green">Baixar em PDF</a></div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-green transition-[width] duration-500" style={{ width: `${pct}%` }} /></div>
+      </div>
+      <ol className="mt-3 space-y-2.5">
+        {ITENS.map((it, i) => {
+          const ok = feitos.includes(i);
+          return (
+            <li key={it.t}>
+              <button type="button" onClick={() => marcar(i)} aria-pressed={ok}
+                className={`flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors sm:p-5 ${ok ? "border-green/40 bg-mint" : "border-line bg-surface hover:border-green/30"}`}>
+                <span className={`mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full border text-[11px] ${ok ? "border-green bg-green text-white" : "border-line font-mono text-muted"}`}>
+                  {ok ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg> : i + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className={`block text-[16px] font-medium ${ok ? "text-green-3" : "text-graphite"}`}>{it.t}</span>
+                  <span className="mt-1 block text-[14.5px] leading-relaxed text-text">{it.d}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <h3 className="mt-8 text-[17px] font-medium text-graphite">Prompt pronto</h3>
+      <p className="mt-1 text-[15px] text-text">Cole na IA que fez o seu site:</p>
+      <Codigo texto={PROMPT_20} />
+      <p className="mt-14 font-mono text-[11px] uppercase tracking-[0.2em] text-green">Parte 2</p>
+      <h2 className="mt-2 font-cormorant text-[38px] leading-tight text-graphite">Monte o setup: a stack da startup no Claude Code</h2>
+    </section>
+  );
+}
+
 export function Guia() {
   const [so, setSo] = useState<"mac" | "windows">("mac");
   useEffect(() => { if (/Win/i.test(navigator.userAgent)) setSo("windows"); }, []);
   return (
-    <section id="guia" className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
+    <section id="guia" className="mx-auto max-w-3xl px-5 pb-20 pt-4 sm:px-8">
       <div className="flex gap-2" role="group" aria-label="Sistema">
         {(["mac", "windows"] as const).map((s) => (
           <button key={s} type="button" aria-pressed={so === s} onClick={() => setSo(s)}
@@ -156,10 +285,10 @@ export function GuiaStackStartup() {
         </a>
       </header>
       <section className="mx-auto max-w-3xl px-5 pb-10 pt-4 sm:px-8 lg:pt-10">
-        <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">A stack da sua startup dentro do Claude Code</h1>
-        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-text">Para que serve cada ferramenta do post, por que a sua startup precisa dela e o comando para ligar no Claude Code.</p>
+        <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">O guia da sua startup: site real e stack no Claude Code</h1>
+        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-text">Os 20 itens que fazem um site feito com IA parecer real e, depois, como ligar cada ferramenta da stack no Claude Code.</p>
       </section>
-      {liberado ? <Guia /> : (
+      {liberado ? <><VinteItens /><Guia /></> : (
         <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
           <form onSubmit={enviar} className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
             <h2 className="font-cormorant text-[30px] leading-tight text-graphite">Receba o guia</h2>

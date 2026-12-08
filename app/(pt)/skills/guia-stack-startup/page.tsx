@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { GuiaStackStartup } from "@/components/skills/guia-stack-startup";
 
 export const metadata: Metadata = {
-  title: "A stack da sua startup no Claude Code · Veriddan",
-  description: "Como conectar Supabase, Vercel, Stripe, GitHub e as outras ferramentas da stack no Claude Code, com o comando de cada uma.",
+  title: "Guia STARTUP: 20 itens do site real e a stack no Claude Code · Veriddan",
+  description: "Os 20 itens que fazem um site feito com IA parecer real e como conectar Supabase, Vercel, Stripe, GitHub e o resto da stack no Claude Code.",
   alternates: { canonical: "/skills/guia-stack-startup" },
 };
 
