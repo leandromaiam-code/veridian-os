@@ -69,7 +69,16 @@ export function Moldura({ children, servico, onVoltar }: { children: React.React
         @keyframes lk-pulso{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(212,184,134,.55)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(212,184,134,0)}}
         .lk-seta{animation:lk-seta 2.8s ease-in-out infinite}
         @keyframes lk-seta{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
-        @media (prefers-reduced-motion: reduce){.lk-em,.lk-brilho,.lk-pulso,.lk-seta{animation:none}}
+        .lk-anel.preso{border-color:rgba(184,146,90,.9);box-shadow:0 0 0 4px rgba(184,146,90,.12),0 0 30px rgba(184,146,90,.35)}
+        .lk-part{position:absolute;border-radius:50%;pointer-events:none}
+        .lk-intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#f2f3f0;pointer-events:none;animation:lk-cortina .75s cubic-bezier(.76,0,.24,1) 1s both}
+        @keyframes lk-cortina{to{clip-path:inset(0 0 100% 0)}}
+        .lk-intro-logo{animation:lk-ilogo .8s cubic-bezier(.22,1,.36,1) both}
+        @keyframes lk-ilogo{from{opacity:0;transform:scale(.6) rotate(-20deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+        .lk-intro-nome{animation:lk-em .7s cubic-bezier(.22,1,.36,1) .15s both}
+        .lk-intro-barra{transform-origin:left;animation:lk-barra .9s cubic-bezier(.65,0,.35,1) .1s both}
+        @keyframes lk-barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+        @media (prefers-reduced-motion: reduce){.lk-intro{display:none}.lk-em,.lk-brilho,.lk-pulso,.lk-seta{animation:none}}
       `}</style>
     </div>
   );
@@ -105,40 +114,71 @@ const CURTO: Record<string, string> = {
 
 const LISTA: Servico[] = [{ ...IMERSAO, href: "/pt/imersao", chamada: "2 turmas em janeiro · ao vivo" }, ...SERVICOS];
 
-/* Luz que segue o ponteiro (mouse ou dedo) e onda no clique/toque. */
+/* Ponteiro (mouse ou dedo): luz que segue, anel que abraça o botão em foco,
+ * botões que reagem à proximidade (ímã + inclinação 3D), os outros recuam,
+ * e uma explosão de partículas no clique/toque. */
 function Efeitos() {
   const luz = useRef<HTMLDivElement>(null);
   const anel = useRef<HTMLDivElement>(null);
   const ondas = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let x = window.innerWidth / 2, y = window.innerHeight * 0.35, lx = x, ly = y, ax = x, ay = y, raf = 0, ativo = false;
     const fino = window.matchMedia("(pointer: fine)").matches;
+    let x = -999, y = -999, lx = window.innerWidth / 2, ly = window.innerHeight * 0.35;
+    let ax = lx, ay = ly, aw = 36, ah = 36, ar = 18, raf = 0, ativo = false, alvo: HTMLElement | null = null;
     const loop = () => {
-      lx += (x - lx) * 0.08; ly += (y - ly) * 0.08;
-      ax += (x - ax) * 0.22; ay += (y - ay) * 0.22;
-      if (luz.current) luz.current.style.transform = `translate3d(${lx - 260}px,${ly - 260}px,0)`;
-      if (anel.current) anel.current.style.transform = `translate3d(${ax - 18}px,${ay - 18}px,0)`;
+      lx += (x - lx) * 0.07; ly += (y - ly) * 0.07;
+      if (luz.current) luz.current.style.transform = `translate3d(${lx - 300}px,${ly - 300}px,0)`;
+      const btns = document.querySelectorAll<HTMLElement>(".lk-btn");
+      const nav = document.querySelector<HTMLElement>(".lk-nav");
+      alvo = null;
+      btns.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dentro = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        const dx = x - cx, dy = y - cy;
+        const p = Math.max(0, 1 - Math.hypot(dx * 0.6, dy) / 190);
+        if (dentro) alvo = b;
+        const k = dentro ? 1 : 0;
+        b.style.setProperty("--p", p.toFixed(3));
+        b.style.setProperty("--tx", `${(dx / r.width) * 14 * p}px`);
+        b.style.setProperty("--ty", `${(dy / r.height) * 6 * p}px`);
+        b.style.setProperty("--rx", `${(-dy / r.height) * 10 * k}deg`);
+        b.style.setProperty("--ry", `${(dx / r.width) * 8 * k}deg`);
+        b.style.setProperty("--x", `${x - r.left}px`); b.style.setProperty("--y", `${y - r.top}px`);
+        b.classList.toggle("foco", dentro);
+      });
+      nav?.classList.toggle("tem-foco", !!alvo);
+      let tx = x - 18, ty = y - 18, tw = 36, th = 36, tr = 18;
+      if (alvo) { const r = (alvo as HTMLElement).getBoundingClientRect(); tx = r.left - 6; ty = r.top - 6; tw = r.width + 12; th = r.height + 12; tr = 24; }
+      const f = alvo ? 0.25 : 0.3;
+      ax += (tx - ax) * f; ay += (ty - ay) * f; aw += (tw - aw) * f; ah += (th - ah) * f; ar += (tr - ar) * f;
+      const a = anel.current;
+      if (a) { a.style.transform = `translate3d(${ax}px,${ay}px,0)`; a.style.width = `${aw}px`; a.style.height = `${ah}px`; a.style.borderRadius = `${ar}px`; a.classList.toggle("preso", !!alvo); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     const mover = (e: PointerEvent) => {
       x = e.clientX; y = e.clientY;
-      if (!ativo) { ativo = true; luz.current?.classList.add("on"); if (fino) anel.current?.classList.add("on"); }
-      const card = (e.target as HTMLElement).closest<HTMLElement>(".lk-btn");
-      if (card) { const r = card.getBoundingClientRect(); card.style.setProperty("--x", `${e.clientX - r.left}px`); card.style.setProperty("--y", `${e.clientY - r.top}px`); }
+      if (!ativo) { ativo = true; ax = x - 18; ay = y - 18; luz.current?.classList.add("on"); if (fino) anel.current?.classList.add("on"); }
     };
     const tocar = (e: PointerEvent) => {
       mover(e);
       anel.current?.classList.add("down");
       const box = ondas.current; if (!box) return;
-      for (let k = 0; k < 2; k++) {
-        const o = document.createElement("span");
-        o.className = "lk-onda"; o.style.left = `${e.clientX}px`; o.style.top = `${e.clientY}px`; o.style.animationDelay = `${k * 120}ms`;
-        box.appendChild(o); setTimeout(() => o.remove(), 1100);
+      const o = document.createElement("span");
+      o.className = "lk-onda"; o.style.left = `${e.clientX}px`; o.style.top = `${e.clientY}px`;
+      box.appendChild(o); setTimeout(() => o.remove(), 1000);
+      for (let k = 0; k < 14; k++) {
+        const d = document.createElement("span");
+        const ang = (Math.PI * 2 * k) / 14 + Math.random() * 0.4, dist = 50 + Math.random() * 70, tam = 3 + Math.random() * 5;
+        d.className = "lk-part"; d.style.left = `${e.clientX}px`; d.style.top = `${e.clientY}px`; d.style.width = d.style.height = `${tam}px`;
+        d.style.background = k % 3 ? "#b8925a" : "#0f5d45";
+        box.appendChild(d);
+        d.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),calc(-50% + ${Math.sin(ang) * dist}px)) scale(0)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => d.remove();
       }
     };
-    const soltar = () => anel.current?.classList.remove("down");
+    const soltar = (e: PointerEvent) => { anel.current?.classList.remove("down"); if (e.pointerType !== "mouse") { x = -999; y = -999; } };
     window.addEventListener("pointermove", mover, { passive: true });
     window.addEventListener("pointerdown", tocar, { passive: true });
     window.addEventListener("pointerup", soltar, { passive: true });
@@ -153,15 +193,35 @@ function Efeitos() {
   );
 }
 
+/* Abertura: o símbolo aparece, a linha carrega e a cortina sobe. */
+function Abertura() {
+  return (
+    <div aria-hidden className="lk-intro">
+      <div className="flex flex-col items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOGO} alt="" className="lk-intro-logo h-16 w-16 object-contain" />
+        <span className="lk-intro-nome mt-4 font-cormorant text-[22px] tracking-[0.34em] text-graphite">VERIDDAN</span>
+        <span className="mt-4 block h-px w-36 overflow-hidden bg-green/15"><span className="lk-intro-barra block h-full w-full bg-gradient-to-r from-green to-[#b8925a]" /></span>
+      </div>
+    </div>
+  );
+}
+
 function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Record<string, string> }) {
   const qs = new URLSearchParams(utm).toString();
+  const [pronto, setPronto] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setPronto(true), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1050);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div className="lk-palco relative min-h-[100svh] overflow-hidden text-graphite">
       <div aria-hidden className="lk-aurora" />
       <div aria-hidden className="lk-grade" />
       <div aria-hidden className="lk-grao" />
       <Efeitos />
-      <main className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[420px] flex-col px-5 pb-8 pt-[clamp(28px,7vh,64px)]">
+      <Abertura />
+      {pronto && <main className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[420px] flex-col px-5 pb-8 pt-[clamp(28px,7vh,64px)]">
         <Em i={0} className="flex justify-center">
           <div className="flex items-center gap-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -172,7 +232,7 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             </span>
           </div>
         </Em>
-        <nav className="mt-[clamp(26px,5vh,44px)] flex flex-col gap-2.5">
+        <nav className="lk-nav mt-[clamp(26px,5vh,44px)] flex flex-col gap-2.5 [perspective:900px]">
           {LISTA.map((s, i) => {
             const destaque = s.slug === "imersao";
             const cls = `lk-btn group relative flex w-full items-center gap-4 overflow-hidden rounded-[18px] py-3 pl-4 pr-3 text-left ${destaque ? "lk-dest" : ""}`;
@@ -197,7 +257,7 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
           })}
         </nav>
         <Em i={LISTA.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-muted">studio.veriddan.com</p></Em>
-      </main>
+      </main>}
       <style>{`
         .lk-em{animation:lk-em .8s cubic-bezier(.22,1,.36,1) both}
         @keyframes lk-em{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -225,9 +285,12 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
         @keyframes lk-reflexo{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
         .lk-btn{background:linear-gradient(160deg,#0f5d45,#0b4a37 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 32px -18px rgba(11,74,55,.9);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
         .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .45s}
-        .lk-btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 44px -18px rgba(11,74,55,.95)}
+        .lk-btn{transform:translate3d(var(--tx,0),var(--ty,0),0) rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(calc(1 + var(--p,0)*.025));transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .45s,opacity .45s,filter .45s;will-change:transform}
+        .lk-nav.tem-foco .lk-btn:not(.foco){opacity:.5;filter:saturate(.5) blur(.6px);scale:.97}
+        .lk-btn.foco{transition:transform .18s ease-out,box-shadow .45s,opacity .45s,filter .45s}
+        .lk-btn.foco,.lk-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 44px -18px rgba(11,74,55,.95)}
         .lk-btn:hover::before{box-shadow:inset 0 0 0 1.5px rgba(212,184,134,.7)}
-        .lk-btn:active{transform:scale(.982)}
+        .lk-btn:active{scale:.975}
         .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(200px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 60%)}
         .lk-btn:hover .lk-spot{opacity:1}
         .lk-num{color:rgba(255,255,255,.45)}
