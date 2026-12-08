@@ -179,10 +179,10 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             const conteudo = (
               <>
                 <span aria-hidden className="lk-spot" />
-                <span className="relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-gold-soft/70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-[#a8844f]">{String(i + 1).padStart(2, "0")}</span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="block truncate font-cormorant text-[20.5px] leading-[1.15] text-white">{CURTO[s.slug] ?? s.titulo}</span>
-                  <span className="mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45 transition-colors duration-300 group-hover:text-gold-soft/85">{s.chamada}</span>
+                  <span className="block truncate font-cormorant text-[20.5px] font-medium leading-[1.15] text-[#0b2e24]">{CURTO[s.slug] ?? s.titulo}</span>
+                  <span className="mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#0b4a37]/55 transition-colors duration-300 group-hover:text-[#0b4a37]">{s.chamada}</span>
                 </span>
                 <span className="lk-ir relative grid h-9 w-9 flex-none place-items-center rounded-full"><Seta /></span>
               </>
@@ -223,19 +223,19 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
         @keyframes lk-respira{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
         .lk-titulo{background:linear-gradient(100deg,#fff 30%,#e9d9bc 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-reflexo 7s ease-in-out infinite}
         @keyframes lk-reflexo{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
-        .lk-btn{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -22px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
-        .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 40%,rgba(255,255,255,.04) 60%,rgba(233,217,188,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:background .45s}
-        .lk-btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px -20px rgba(0,0,0,.9),0 0 0 1px rgba(233,217,188,.08)}
-        .lk-btn:hover::before{background:linear-gradient(135deg,rgba(233,217,188,.75),rgba(233,217,188,.12) 45%,rgba(18,120,88,.25) 70%,rgba(233,217,188,.55))}
+        .lk-btn{background:linear-gradient(180deg,#fbf8f1,#efe7d6);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(255,255,255,.25),0 18px 40px -16px rgba(0,0,0,.85),0 0 0 1px rgba(233,217,188,.35);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
+        .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(168,132,79,.25);transition:box-shadow .45s}
+        .lk-btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 26px 50px -18px rgba(0,0,0,.9),0 0 0 1px rgba(233,217,188,.9),0 0 34px -6px rgba(233,217,188,.45)}
+        .lk-btn:hover::before{box-shadow:inset 0 0 0 1.5px rgba(168,132,79,.6)}
         .lk-btn:active{transform:scale(.982)}
-        .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(233,217,188,.16),transparent 60%)}
+        .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(200px circle at var(--x,50%) var(--y,50%),rgba(18,120,88,.14),transparent 60%)}
         .lk-btn:hover .lk-spot{opacity:1}
-        .lk-ir{color:#e9d9bc;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(233,217,188,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s,color .35s}
-        .lk-btn:hover .lk-ir{transform:translateX(3px);background:#e9d9bc;color:#0b4a37}
-        .lk-dest{background:linear-gradient(120deg,rgba(212,184,134,.2),rgba(18,120,88,.28) 55%,rgba(255,255,255,.04))}
-        .lk-dest::before{background:linear-gradient(120deg,rgba(233,217,188,.85),rgba(233,217,188,.15) 40%,rgba(233,217,188,.15) 60%,rgba(233,217,188,.7))}
-        .lk-dest .lk-ir{background:#e9d9bc;color:#0b4a37}
-        .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
+        .lk-ir{color:#fbf8f1;background:#0b4a37;box-shadow:0 6px 14px -6px rgba(11,74,55,.8);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s}
+        .lk-btn:hover .lk-ir{transform:translateX(3px);background:#0f5d45}
+        .lk-dest{background:linear-gradient(115deg,#f3e2bd,#d9b97f 55%,#c9a464)}
+        .lk-dest::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+        .lk-dest .lk-ir{background:#0b2e24}
+        .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
         @media (prefers-reduced-motion: reduce){.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
       `}</style>
     </div>
