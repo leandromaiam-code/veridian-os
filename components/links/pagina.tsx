@@ -96,7 +96,7 @@ function Progresso({ idx, total, onVoltar, verde }: { idx: number; total: number
 const CURTO: Record<string, string> = {
   mentoria: "Mentoria de IA para Negócios",
   "in-company": "Treinamentos in company",
-  "departamento-ia": "Departamento de IA",
+  "departamento-ia": "Implantação Dpto de IA",
   "crm-erp": "CRM/ERP sob medida",
   aceleracao: "Aceleração de Startups",
   empreenda: "Empreenda com IA",
@@ -156,24 +156,24 @@ function Efeitos() {
 function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Record<string, string> }) {
   const qs = new URLSearchParams(utm).toString();
   return (
-    <div className="lk-palco relative min-h-[100svh] overflow-hidden text-white">
+    <div className="lk-palco relative min-h-[100svh] overflow-hidden text-graphite">
       <div aria-hidden className="lk-aurora" />
       <div aria-hidden className="lk-grade" />
       <div aria-hidden className="lk-grao" />
       <Efeitos />
       <main className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[420px] flex-col px-5 pb-8 pt-[clamp(28px,7vh,64px)]">
         <Em i={0} className="flex flex-col items-center text-center">
-          <div className="lk-logo relative grid h-[84px] w-[84px] place-items-center">
+          <div className="lk-logo relative grid h-[88px] w-[88px] place-items-center">
             <span aria-hidden className="lk-halo absolute inset-0 rounded-full" />
-            <span aria-hidden className="absolute inset-[3px] rounded-full bg-[#06261d] shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_18px_50px_-10px_rgba(212,184,134,.35)]" />
+            <span aria-hidden className="absolute inset-[2.5px] rounded-full bg-white shadow-[0_20px_44px_-18px_rgba(11,74,55,.55)]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO} alt="Veriddan" className="relative h-[46px] w-[46px] object-contain drop-shadow-[0_4px_14px_rgba(212,184,134,.35)]" />
+            <img src={LOGO} alt="Veriddan" className="relative h-[54px] w-[54px] object-contain" />
           </div>
           <h1 className="lk-titulo mt-5 font-cormorant text-[42px] leading-none tracking-[-0.01em]">Veriddan</h1>
-          <p className="mt-3 flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.32em] text-gold-soft/90">
-            <span className="h-px w-7 bg-gradient-to-r from-transparent to-gold-soft/60" />AI Studio<span className="h-px w-7 bg-gradient-to-l from-transparent to-gold-soft/60" />
+          <p className="mt-3 flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.32em] text-green">
+            <span className="h-px w-7 bg-gradient-to-r from-transparent to-green/50" />AI Studio<span className="h-px w-7 bg-gradient-to-l from-transparent to-green/50" />
           </p>
-          <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.55] text-white/60">IA aplicada a negócios, do dono da empresa à equipe.</p>
+          <p className="mt-4 max-w-[32ch] text-[14px] leading-[1.55] text-text">IA aplicada a negócios, do dono da empresa à equipe.</p>
         </Em>
         <nav className="mt-[clamp(22px,4.5vh,40px)] flex flex-col gap-2.5">
           {LISTA.map((s, i) => {
@@ -182,10 +182,10 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             const conteudo = (
               <>
                 <span aria-hidden className="lk-spot" />
-                <span className="lk-num relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-[#a8844f]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="lk-num relative w-6 flex-none font-mono text-[11px] tracking-[0.06em]">{String(i + 1).padStart(2, "0")}</span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="block truncate font-cormorant text-[20.5px] font-medium leading-[1.15] text-[#0b2e24]">{CURTO[s.slug] ?? s.titulo}</span>
-                  <span className="lk-sub mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#0b4a37]/55 transition-colors duration-300 group-hover:text-[#0b4a37]">{s.chamada}</span>
+                  <span className="lk-tit block truncate font-cormorant text-[20.5px] font-medium leading-[1.15]">{CURTO[s.slug] ?? s.titulo}</span>
+                  <span className="lk-sub mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em]">{s.chamada}</span>
                 </span>
                 <span className="lk-ir relative grid h-9 w-9 flex-none place-items-center rounded-full"><Seta /></span>
               </>
@@ -199,47 +199,51 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             );
           })}
         </nav>
-        <Em i={LISTA.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-white/30">studio.veriddan.com</p></Em>
+        <Em i={LISTA.length + 1} className="mt-auto pt-8"><p className="text-center font-mono text-[10px] uppercase tracking-[0.28em] text-muted">studio.veriddan.com</p></Em>
       </main>
       <style>{`
         .lk-em{animation:lk-em .8s cubic-bezier(.22,1,.36,1) both}
         @keyframes lk-em{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-        .lk-palco{background:#041c16}
+        .lk-palco{background:#f2f3f0}
         .lk-aurora{position:fixed;inset:-20%;pointer-events:none;background:
-          radial-gradient(40% 35% at 20% 15%,rgba(18,120,88,.55),transparent 70%),
-          radial-gradient(35% 30% at 85% 30%,rgba(212,184,134,.16),transparent 70%),
-          radial-gradient(45% 40% at 60% 95%,rgba(11,74,55,.8),transparent 70%);
-          filter:blur(30px);animation:lk-aurora 18s ease-in-out infinite alternate}
+          radial-gradient(38% 32% at 15% 10%,rgba(15,93,69,.13),transparent 70%),
+          radial-gradient(34% 30% at 88% 25%,rgba(184,146,90,.16),transparent 70%),
+          radial-gradient(45% 38% at 55% 100%,rgba(15,93,69,.10),transparent 70%);
+          filter:blur(24px);animation:lk-aurora 18s ease-in-out infinite alternate}
         @keyframes lk-aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3%,-2%,0) rotate(4deg)}100%{transform:translate3d(-3%,3%,0) rotate(-3deg)}}
-        .lk-grade{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent)}
-        .lk-grao{position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-        .lk-luz{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s;background:radial-gradient(circle,rgba(212,184,134,.16),rgba(18,120,88,.10) 40%,transparent 68%);mix-blend-mode:screen}
+        .lk-grade{position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:linear-gradient(rgba(11,74,55,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,74,55,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent)}
+        .lk-grao{position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        .lk-luz{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s;background:radial-gradient(circle,rgba(184,146,90,.16),rgba(15,93,69,.07) 40%,transparent 68%)}
         .lk-luz.on{opacity:1}
-        .lk-anel{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;pointer-events:none;z-index:60;opacity:0;border:1px solid rgba(233,217,188,.55);transition:opacity .4s,scale .25s cubic-bezier(.22,1,.36,1),background-color .25s}
+        .lk-anel{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;pointer-events:none;z-index:60;opacity:0;border:1.5px solid rgba(15,93,69,.55);transition:opacity .4s,scale .25s cubic-bezier(.22,1,.36,1),background-color .25s}
         .lk-anel.on{opacity:1}
-        .lk-anel.down{scale:.6;background:rgba(233,217,188,.18)}
-        .lk-onda{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid rgba(233,217,188,.75);animation:lk-onda .9s cubic-bezier(.22,1,.36,1) both}
+        .lk-anel.down{scale:.6;background:rgba(184,146,90,.25)}
+        .lk-onda{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid rgba(184,146,90,.85);animation:lk-onda .9s cubic-bezier(.22,1,.36,1) both}
         @keyframes lk-onda{from{transform:scale(1);opacity:1}to{transform:scale(11);opacity:0}}
-        .lk-halo{background:conic-gradient(from 0deg,rgba(233,217,188,0),rgba(233,217,188,.9),rgba(18,120,88,.6),rgba(233,217,188,0) 70%);animation:lk-gira 7s linear infinite}
-        .lk-logo::after{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(212,184,134,.22),transparent 65%);animation:lk-respira 4.5s ease-in-out infinite;pointer-events:none}
+        .lk-halo{background:conic-gradient(from 0deg,rgba(184,146,90,0),rgba(184,146,90,.95),rgba(15,93,69,.7),rgba(184,146,90,0) 70%);animation:lk-gira 7s linear infinite}
+        .lk-logo::after{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(184,146,90,.22),transparent 65%);animation:lk-respira 4.5s ease-in-out infinite;pointer-events:none;z-index:-1}
         @keyframes lk-gira{to{transform:rotate(360deg)}}
         @keyframes lk-respira{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-        .lk-titulo{background:linear-gradient(100deg,#fff 30%,#e9d9bc 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-reflexo 7s ease-in-out infinite}
+        .lk-titulo{background:linear-gradient(100deg,#1c2420 30%,#b8925a 50%,#1c2420 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-reflexo 7s ease-in-out infinite}
         @keyframes lk-reflexo{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
-        .lk-btn{background:linear-gradient(180deg,#fbf8f1,#efe7d6);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(255,255,255,.25),0 18px 40px -16px rgba(0,0,0,.85),0 0 0 1px rgba(233,217,188,.35);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
-        .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(168,132,79,.25);transition:box-shadow .45s}
-        .lk-btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 26px 50px -18px rgba(0,0,0,.9),0 0 0 1px rgba(233,217,188,.9),0 0 34px -6px rgba(233,217,188,.45)}
-        .lk-btn:hover::before{box-shadow:inset 0 0 0 1.5px rgba(168,132,79,.6)}
+        .lk-btn{background:linear-gradient(160deg,#0f5d45,#0b4a37 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 32px -18px rgba(11,74,55,.9);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;isolation:isolate}
+        .lk-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .45s}
+        .lk-btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 44px -18px rgba(11,74,55,.95)}
+        .lk-btn:hover::before{box-shadow:inset 0 0 0 1.5px rgba(212,184,134,.7)}
         .lk-btn:active{transform:scale(.982)}
-        .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(200px circle at var(--x,50%) var(--y,50%),rgba(18,120,88,.14),transparent 60%)}
+        .lk-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(200px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 60%)}
         .lk-btn:hover .lk-spot{opacity:1}
-        .lk-ir{color:#fbf8f1;background:#0b4a37;box-shadow:0 6px 14px -6px rgba(11,74,55,.8);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s}
-        .lk-btn:hover .lk-ir{transform:translateX(3px);background:#0f5d45}
-        .lk-dest{background:linear-gradient(115deg,#f3e2bd,#d9b97f 55%,#c9a464)}
-        .lk-dest::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
-        .lk-dest .lk-ir{background:#0b2e24}
+        .lk-num{color:rgba(255,255,255,.45)}
+        .lk-tit{color:#fff}
+        .lk-sub{color:rgba(255,255,255,.55);transition:color .3s}
+        .lk-btn:hover .lk-sub{color:rgba(255,255,255,.85)}
+        .lk-ir{color:#fff;background:rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s,color .35s}
+        .lk-btn:hover .lk-ir{transform:translateX(3px);background:#fff;color:#0b4a37}
+        .lk-dest{background:linear-gradient(115deg,#e3c78f,#c9a464 60%,#b8925a)}
         .lk-dest .lk-num,.lk-dest .lk-sub{color:#4a3510}
-        .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
+        .lk-dest .lk-tit{color:#1c2420}
+        .lk-dest .lk-ir{background:#0b4a37;color:#fff}
+        .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
         @media (prefers-reduced-motion: reduce){.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
       `}</style>
     </div>
