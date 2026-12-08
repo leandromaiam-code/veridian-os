@@ -182,10 +182,10 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
             const conteudo = (
               <>
                 <span aria-hidden className="lk-spot" />
-                <span className="relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-[#a8844f]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="lk-num relative w-6 flex-none font-mono text-[11px] tracking-[0.06em] text-[#a8844f]">{String(i + 1).padStart(2, "0")}</span>
                 <span className="relative min-w-0 flex-1">
                   <span className="block truncate font-cormorant text-[20.5px] font-medium leading-[1.15] text-[#0b2e24]">{CURTO[s.slug] ?? s.titulo}</span>
-                  <span className="mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#0b4a37]/55 transition-colors duration-300 group-hover:text-[#0b4a37]">{s.chamada}</span>
+                  <span className="lk-sub mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#0b4a37]/55 transition-colors duration-300 group-hover:text-[#0b4a37]">{s.chamada}</span>
                 </span>
                 <span className="lk-ir relative grid h-9 w-9 flex-none place-items-center rounded-full"><Seta /></span>
               </>
@@ -238,6 +238,7 @@ function Links({ onEscolher, utm }: { onEscolher: (s: Servico) => void; utm: Rec
         .lk-dest{background:linear-gradient(115deg,#f3e2bd,#d9b97f 55%,#c9a464)}
         .lk-dest::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
         .lk-dest .lk-ir{background:#0b2e24}
+        .lk-dest .lk-num,.lk-dest .lk-sub{color:#4a3510}
         .lk-dest::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:250% 100%;animation:lk-reflexo 5s ease-in-out infinite}
         @media (prefers-reduced-motion: reduce){.lk-em,.lk-aurora,.lk-halo,.lk-logo::after,.lk-titulo,.lk-dest::after{animation:none}}
       `}</style>
