@@ -290,7 +290,7 @@ export function GuiaStackStartup() {
         </a>
       </header>
       <section className="mx-auto max-w-3xl px-5 pb-10 pt-4 sm:px-8 lg:pt-10">
-        <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">O guia da sua startup: site real e stack no Claude Code</h1>
+        <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">O guia da sua startup: SaaS real e stack no Claude Code</h1>
         <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.6] text-text">Os 20 itens que fazem um site feito com IA parecer real e, depois, como ligar cada ferramenta da stack no Claude Code.</p>
       </section>
       {liberado ? <><VinteItens /><Guia /></> : (
