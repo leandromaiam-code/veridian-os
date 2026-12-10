@@ -326,8 +326,8 @@ export const ANO_2027: Servico = {
       curto: "Quer",
       titulo: "Como você quer começar 2027?",
       opcoes: [
-        { v: "empresa", t: "Aplicar agentes de IA na minha empresa" },
-        { v: "capacitar", t: "Me capacitar em agentes de IA" },
+        { v: "capacitar", t: "Quero participar da imersão" },
+        { v: "empresa", t: "Quero que a Veriddan implemente para mim" },
       ],
     },
   ],
@@ -350,8 +350,8 @@ export const ANO_2027_EN: Servico = {
       curto: "Wants",
       titulo: "How do you want to start 2027?",
       opcoes: [
-        { v: "empresa", t: "Put AI agents to work in my company" },
-        { v: "capacitar", t: "Learn to build AI agents" },
+        { v: "capacitar", t: "I want to join the immersion" },
+        { v: "empresa", t: "I want Veriddan to implement it for me" },
       ],
     },
   ],
