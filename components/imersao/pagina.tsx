@@ -139,6 +139,26 @@ function Conta({ v }: { v: string }) {
   return <span ref={ref}>{v}</span>;
 }
 
+/* Preço que desce rápido de um valor maior até o preço final quando aparece. */
+function Desce({ de, para }: { de: number; para: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const fmt = (n: number) => n.toLocaleString("pt-BR");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.textContent = fmt(de);
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      let t0 = 0;
+      const f = (ts: number) => { if (!t0) t0 = ts; const k = Math.min(1, (ts - t0) / 700); const n = de - (de - para) * (1 - Math.pow(1 - k, 3)); el.textContent = fmt(k < 1 ? Math.round(n / 100) * 100 : para); if (k < 1) raf = requestAnimationFrame(f); };
+      raf = requestAnimationFrame(f);
+    }, { threshold: 0.4 });
+    io.observe(el); return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [de, para]);
+  return <span ref={ref}>{fmt(para)}</span>;
+}
+
 /* Inclinação 3D que segue o mouse (vitrine do hero do portfólio). */
 function Inclina({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -578,7 +598,7 @@ export function PaginaImersao() {
                   <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma que você escolher</span>
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className="text-[22px] font-semibold tracking-[-0.03em] text-graphite">R$</span>
-                    <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Conta v="8.000" /></span>
+                    <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Desce de={25000} para={8000} /></span>
                   </div>
                   <span className="mt-2 block text-[14px] text-muted">por vaga · vagas limitadas</span>
                   <span className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-green-2/25 bg-green-2/[.08] px-4 py-2 text-[15px] font-semibold tracking-[-0.01em] text-green-2">
