@@ -158,9 +158,9 @@ export const ERPS: Erp[] = [
   "custo": "Por projeto, sem licença por usuário",
   "fiscal": "Integra um emissor fiscal homologado",
   "custom": "Total: o sistema segue o seu processo",
-  "ia": "Agentes fazem a entrada de dados, a conferência e os relatórios",
-  "melhor": "Quem não quer adaptar a empresa ao sistema",
-  "atencao": "Escolher quem constrói e mantém com o mesmo cuidado de escolher um ERP"
+  "ia": "Agentes lançam, conferem e geram os relatórios. A equipe revisa e aprova",
+  "melhor": "Empresa cujo jeito de vender, comprar e entregar é o diferencial, e que hoje completa o ERP com planilhas",
+  "atencao": "Definir desde o início quem mantém. Código e dados ficam em nome da empresa"
  }
 ];
 export const AG_COLS: [string, string][] = [["conecta", "Como o agente se conecta"], ["consultar", "Consultar dados"], ["lancar", "Criar e alterar registros"], ["relatorios", "Rodar relatórios e buscas"], ["proprias", "Ações próprias da empresa"], ["permissoes", "Permissões"]];
