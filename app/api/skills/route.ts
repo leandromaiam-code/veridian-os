@@ -47,6 +47,10 @@ const SKILLS: Record<string, { nome: string; liberar: (email: string) => Liberac
     nome: "guia da stack de startup no Claude Code",
     liberar: () => ({}),
   },
+  "matriz-erp": {
+    nome: "matriz comparativa de ERPs",
+    liberar: () => ({ download: "/guias/matriz-comparativa-erps.pdf" }),
+  },
   "mvp-plan-agent": {
     nome: "mvp-plan-agent, skill de especificação de produto para o Claude Code",
     liberar: (email) => {
@@ -101,6 +105,7 @@ export async function POST(request: Request) {
   const liBruto = limpa(body.li, 160);
   const linkedin = !liBruto ? null : /^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(liBruto) ? liBruto : /^[a-z0-9-_%]+$/i.test(liBruto) ? `https://www.linkedin.com/in/${liBruto}` : null;
   const ig = limpa(body.ig, 40).replace(/^@/, "").replace(/[^a-z0-9._]/gi, "") || null;
+  const faturamento = limpa(body.faturamento, 60) || null;
   const utm = (body.utm && typeof body.utm === "object" ? body.utm : {}) as Record<string, unknown>;
 
   const url = process.env.LEADS_SUPABASE_URL;
@@ -111,11 +116,14 @@ export async function POST(request: Request) {
   const referrer = limpa(body.referrer, 300);
   const canal = canalDe(limpa(utm.utm_source, 120), referrer);
   // Tag no padrão "Tipo · Tema" (Vortex): identifica a ação que trouxe o lead.
-  const NOMES: Record<string, string> = { superagent: "SuperAgent", "self-learning-agent": "Self-learning agent", "guia-stack-startup": "Guia stack de startup", "mvp-plan-agent": "MVP plan agent", "planejamento-de-conteudo": "Planejamento de conteúdo", "especificacao-de-produto": "Especificação de produto", "content-planner-agent": "Content planner agent" };
-  const tag = `Skill · ${NOMES[slug] ?? slug.replace(/-/g, " ")}`;
+  const NOMES: Record<string, string> = { superagent: "SuperAgent", "self-learning-agent": "Self-learning agent", "guia-stack-startup": "Guia stack de startup", "mvp-plan-agent": "MVP plan agent", "planejamento-de-conteudo": "Planejamento de conteúdo", "especificacao-de-produto": "Especificação de produto", "content-planner-agent": "Content planner agent", "matriz-erp": "Matriz de ERPs" };
+  // materiais que não são skill entram como Site (ex.: a matriz do carrossel "ERP is dead?")
+  const tipo = slug === "matriz-erp" ? "Site" : "Skill";
+  const tag = `${tipo} · ${NOMES[slug] ?? slug.replace(/-/g, " ")}`;
   const registro = {
     skill: slug,
     instagram: ig,
+    ...(faturamento ? { faturamento } : {}),
     liberado_em: new Date().toISOString(),
     utm_source: limpa(utm.utm_source, 120) || null,
     utm_medium: limpa(utm.utm_medium, 120) || null,
@@ -142,7 +150,7 @@ export async function POST(request: Request) {
     const meta = existente.metadata || {};
     const skills = { ...((meta.skills as Record<string, unknown>) || {}), [slug]: registro };
     const patch: Record<string, unknown> = {
-      metadata: { ...meta, skills, ...(!meta.canal && canal ? { canal, canal_por: registro.utm_source ? "utm" : "referrer" } : {}) },
+      metadata: { ...meta, skills, ...(faturamento ? { faturamento } : {}), ...(!meta.canal && canal ? { canal, canal_por: registro.utm_source ? "utm" : "referrer" } : {}) },
       tags: Array.from(new Set([...(existente.tags || []), "skills", tag])),
     };
     if (ig && !existente.instagram) patch.instagram = ig;
@@ -166,6 +174,7 @@ export async function POST(request: Request) {
         notes: `Liberou ${skill.nome} em studio.veriddan.com/skills/${slug}${ig ? ` (veio do Instagram, @${ig})` : ""}.`,
         metadata: {
           origem: `skill:${slug}`, landing_page: `https://studio.veriddan.com/skills/${slug}`, skills: { [slug]: registro },
+          ...(faturamento ? { faturamento } : {}),
           ...(canal ? { canal, canal_por: registro.utm_source ? "utm" : "referrer" } : {}),
         },
       }),
