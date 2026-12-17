@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CRITERIOS, ERPS, FAIXAS, PERGUNTAS } from "./matriz-erp-dados";
+import { AG_COLS, AG_LEGENDA, AGENTE, CRITERIOS, ERPS, FAIXAS, PERGUNTAS } from "./matriz-erp-dados";
 
 /* Matriz comparativa de ERPs: material do carrossel "ERP is dead?" (comente SISTEMA, 17/12/2026).
  * A matriz abre depois do formulário (POST /api/skills grava o lead no Vortex com a faixa de faturamento).
@@ -11,10 +11,25 @@ const SLUG = "matriz-erp";
 const CHAVE = "veriddan-skill-" + SLUG;
 const LOGO = "/assets/logos/veriddan-mark.png";
 const PDF = "/guias/matriz-comparativa-erps.pdf";
-const PARTES: { titulo: string; chaves: string[] }[] = [
-  { titulo: "Porte, prazo, investimento e fiscal", chaves: ["porte", "prazo", "custo", "fiscal", "custom"] },
-  { titulo: "IA, agentes e quando cada um faz sentido", chaves: ["agentes", "ia", "melhor", "atencao"] },
+const PARTES: { titulo: string; aba: string; chaves: string[] }[] = [
+  { titulo: "Porte, prazo, investimento e fiscal", aba: "Porte, prazo e fiscal", chaves: ["porte", "prazo", "custo", "fiscal", "custom"] },
+  { titulo: "O que um agente de IA externo consegue fazer no ERP", aba: "O que o agente externo faz", chaves: [] },
+  { titulo: "IA nativa e quando cada um faz sentido", aba: "IA nativa e indicação", chaves: ["ia", "melhor", "atencao"] },
 ];
+
+function Selo({ v }: { v: string }) {
+  const base = v.split(":")[0].split(",")[0];
+  const cor = base === "Pronto" ? "bg-green text-white" : base === "Por integração" ? "bg-linen text-graphite" : base === "Lançado" ? "bg-[#ecdcbc] text-[#6e5426]" : "bg-line text-muted";
+  let resto = v.slice(base.length).replace(/^[:,]\s*/, "").trim();
+  const rotulo = base === "Lançado" ? "Lançado, confirmar escopo" : base;
+  if (base === "Lançado") resto = "";
+  return (
+    <span>
+      <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium ${cor}`}>{rotulo}</span>
+      {resto && <span className="mt-1 block">{resto.charAt(0).toUpperCase() + resto.slice(1)}</span>}
+    </span>
+  );
+}
 
 function registrar(evento: string, utm: Record<string, string>) {
   try {
@@ -30,7 +45,8 @@ const campo = "block w-full rounded-2xl border border-line bg-white px-5 py-4 te
 function Matriz({ faixa }: { faixa: number }) {
   const [parte, setParte] = useState(0);
   const p = PARTES[parte];
-  const cols = CRITERIOS.filter(([k]) => p.chaves.includes(k));
+  const agente = parte === 1;
+  const cols: [string, string][] = agente ? AG_COLS : CRITERIOS.filter(([k]) => p.chaves.includes(k));
   const indicado = (f: number[]) => faixa >= 0 && f.includes(faixa);
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
@@ -57,7 +73,7 @@ function Matriz({ faixa }: { faixa: number }) {
         {PARTES.map((x, i) => (
           <button key={x.titulo} type="button" aria-pressed={parte === i} onClick={() => setParte(i)}
             className={`rounded-full px-4 py-2.5 text-[14px] ${parte === i ? "bg-green-3 text-white" : "border border-line bg-surface text-text"}`}>
-            {i === 0 ? "Porte, prazo e fiscal" : "IA e agentes"}
+            {x.aba}
           </button>
         ))}
       </div>
@@ -78,7 +94,9 @@ function Matriz({ faixa }: { faixa: number }) {
                   {indicado(r.faixas) && <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-green align-middle" aria-label="Indicado para o seu porte" />}
                   {r.nome}
                 </td>
-                {cols.map(([k]) => (
+                {cols.map(([k]) => agente ? (
+                  <td key={k} className="px-4 py-3.5 text-[14px] leading-relaxed text-text">{k === "conecta" || k === "permissoes" ? AGENTE[r.id][k] : <Selo v={AGENTE[r.id][k]} />}</td>
+                ) : (
                   <td key={k} className={`px-4 py-3.5 text-[14px] leading-relaxed ${k === "custo" ? "font-mono font-medium text-green" : "text-text"}`}>{String(r[k] ?? "")}</td>
                 ))}
               </tr>
@@ -86,6 +104,12 @@ function Matriz({ faixa }: { faixa: number }) {
           </tbody>
         </table>
       </div>
+      {agente && (
+        <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-text">
+          {AG_LEGENDA.map(([n, d]) => <li key={n}><Selo v={n === "Lançado, confirmar escopo" ? "Lançado" : n} /> <span className="ml-1">{d}</span></li>)}
+          <li className="text-muted">Agente externo: Claude, ChatGPT ou um agente próprio da empresa operando o ERP. Toda API permite isso; a diferença é se a ponte já vem pronta ou precisa ser construída.</li>
+        </ul>
+      )}
       <p className="mt-3 text-[13px] leading-relaxed text-muted">Investimento relativo (licença e implantação), de $ a $$$$, e varia com usuários e escopo. Prazos típicos para escopo padrão. Recursos de IA conferidos em dezembro de 2026: confirme a versão contratada com o fornecedor. MCP é o padrão aberto que permite a assistentes como Claude e ChatGPT consultar e operar um sistema com as permissões do usuário.</p>
 
       <div className="mx-auto mt-14 max-w-3xl rounded-[28px] bg-green-3 p-6 text-white sm:p-8">
@@ -153,7 +177,7 @@ export function MatrizErp() {
       </header>
       <section className="mx-auto max-w-3xl px-5 pb-10 pt-4 sm:px-8 lg:pt-10">
         <h1 className="font-cormorant text-[42px] leading-[1.04] tracking-[-0.015em] text-graphite sm:text-[56px]">Matriz comparativa de ERPs</h1>
-        <p className="mt-5 max-w-[58ch] text-[17px] leading-[1.6] text-text">Oito sistemas do mercado e a opção sob medida lado a lado: porte, prazo, investimento, fiscal brasileiro, personalização e se agentes de IA conseguem operar o sistema.</p>
+        <p className="mt-5 max-w-[58ch] text-[17px] leading-[1.6] text-text">Oito sistemas do mercado e a opção sob medida lado a lado: porte, prazo, investimento, fiscal brasileiro, personalização e o que um agente de IA externo consegue fazer em cada sistema.</p>
       </section>
       {liberado ? <Matriz faixa={faixa} /> : (
         <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
