@@ -115,7 +115,8 @@ function Matriz({ faixa }: { faixa: number }) {
       <div className="mx-auto mt-14 max-w-3xl rounded-[28px] bg-green-3 p-6 text-white sm:p-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9bd86]">Próximo passo</p>
         <h2 className="mt-2 font-cormorant text-[32px] leading-tight">Quer ajuda para decidir ou implantar em dias?</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-white/85">A Veriddan implanta com agentes que avaliam seus processos, desenham a estrutura, carregam os parâmetros, migram os dados e medem a qualidade do uso. Em muitos casos, recomendamos um sistema sob medida para os seus processos. Responda a mensagem que te trouxe até aqui e fale com o Leandro.</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-white/85">A Veriddan implanta com agentes que avaliam seus processos, desenham a estrutura, carregam os parâmetros, migram os dados e medem a qualidade do uso. Em muitos casos, recomendamos um sistema sob medida para os seus processos.</p>
+        <a href="/pt/links?s=crm-erp&utm_source=matriz-erp&utm_medium=site" className="mt-6 inline-block rounded-full bg-[#b8925a] px-7 py-4 text-[15px] font-semibold text-graphite transition-opacity hover:opacity-90">QUERO AJUDA COM ERP →</a>
       </div>
     </section>
   );
