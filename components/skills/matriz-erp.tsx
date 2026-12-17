@@ -95,7 +95,7 @@ function Matriz({ faixa }: { faixa: number }) {
                   {r.nome}
                 </td>
                 {cols.map(([k]) => agente ? (
-                  <td key={k} className="px-4 py-3.5 text-[14px] leading-relaxed text-text">{k === "conecta" || k === "permissoes" ? AGENTE[r.id][k] : <Selo v={AGENTE[r.id][k]} />}</td>
+                  <td key={k} className={`px-4 py-3.5 text-[14px] leading-relaxed text-text ${k === "conecta" ? "min-w-[240px]" : k === "permissoes" ? "min-w-[180px]" : "min-w-[150px]"}`}>{k === "conecta" || k === "permissoes" ? AGENTE[r.id][k] : <Selo v={AGENTE[r.id][k]} />}</td>
                 ) : (
                   <td key={k} className={`px-4 py-3.5 text-[14px] leading-relaxed ${k === "custo" ? "font-mono font-medium text-green" : "text-text"}`}>{String(r[k] ?? "")}</td>
                 ))}
