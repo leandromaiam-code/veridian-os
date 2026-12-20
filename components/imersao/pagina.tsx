@@ -13,10 +13,10 @@ import { Formulario, lerUtm, registrar } from "@/components/links/pagina";
 
 const LOGO = "https://heqrvpoebkmliwnslxpi.supabase.co/storage/v1/object/public/brand-assets/workspaces/veridian/logo.png";
 const PAGINA = "/pt/imersao";
-const INICIO = Date.parse("2027-01-07T00:00:00-03:00");
+const INICIO = Date.parse("2027-01-28T00:00:00-03:00");
 
 const FAIXA = [
-  { v: "2", t: "Turmas ao vivo em janeiro" },
+  { v: "3", t: "Dias ao vivo: 28, 29 e 30/01" },
   { v: "1", t: "Projeto real, do início ao fim" },
   { v: "14", t: "Produtos com IA entregues" },
   { v: "47", t: "Automações em produção" },
@@ -40,8 +40,7 @@ const CONSTROI = [
 ];
 
 const TURMAS = [
-  { n: "Turma 1", dias: "7, 8 e 9 de janeiro" },
-  { n: "Turma 2", dias: "28, 29 e 30 de janeiro" },
+  { n: "Turma de janeiro", dias: "28, 29 e 30 de janeiro" },
 ];
 
 const PROGRAMA = [
@@ -72,7 +71,7 @@ const TRAJETORIA = [
 ];
 
 const INCLUI = [
-  "Encontros ao vivo no Zoom, na turma que você escolher",
+  "Encontros ao vivo no Zoom, em 28, 29 e 30 de janeiro",
   "Projeto real de AI Agent na indústria, do início ao fim",
   "Material de apoio para levar à sua empresa",
   "Certificado de 40 horas emitido pela Veriddan AI Studio",
@@ -83,7 +82,7 @@ const FAQ = [
   { q: "Como funciona o certificado?", a: "Ao final você recebe o certificado de 40 horas emitido pela Veriddan AI Studio. A carga horária soma os encontros ao vivo e o material de apoio." },
   { q: "Qual é o investimento?", a: "R$ 8.000 por vaga, com pagamento em até 12x. As vagas são limitadas e os detalhes o Leandro passa direto no WhatsApp para quem registrar interesse." },
   { q: "E se não for o que eu esperava?", a: "Satisfação garantida ou o seu dinheiro de volta. Basta pedir antes da emissão do certificado e devolvemos o valor." },
-  { q: "O que acontece depois que eu registro interesse?", a: "Você escolhe a turma, responde quatro perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
+  { q: "O que acontece depois que eu registro interesse?", a: "Você responde algumas perguntas rápidas e o Leandro te chama no WhatsApp com os detalhes da turma. Registrar interesse não gera compromisso." },
 ];
 
 const FLUXO = ["Dados da operação", "AI Agent", "Sistemas da empresa", "Decisão com aprovação"];
@@ -370,7 +369,7 @@ export function PaginaImersao() {
           <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-32 text-center md:pt-40">
             <Revela>
               <span className="inline-flex items-center gap-2.5 rounded-full border border-black/[.08] bg-white/80 px-4 py-1.5 text-[13px] font-medium text-text">
-                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 2 turmas em janeiro
+                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 28 a 30 de janeiro
               </span>
             </Revela>
             <Revela d={60}>
@@ -461,14 +460,14 @@ export function PaginaImersao() {
         {/* 03 · programa */}
         <section id="programa" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
           <Revela><Rotulo n="03" t="Programa" /></Revela>
-          <Revela d={60}><h2 className={`${H} mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Duas turmas, um projeto do início ao fim.</h2></Revela>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <Revela d={60}><h2 className={`${H} mt-6 max-w-[18ch] text-[36px] leading-[1.05] sm:text-[52px]`}>Três dias, um projeto do início ao fim.</h2></Revela>
+          <div className="mt-10 grid gap-4">
             {TURMAS.map((t, i) => (
               <Revela key={t.n} d={i * 70}>
                 <div className="im-spot im-card relative overflow-hidden rounded-[22px] border border-black/[.08] bg-white/70 p-7">
                   <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">{t.n} · ao vivo no Zoom</span>
                   <span className="mt-3 block text-[26px] font-semibold leading-[1.15] tracking-[-0.04em] text-graphite sm:text-[30px]">{t.dias}</span>
-                  <span className="mt-2 block text-[14px] text-muted">Você escolhe a turma no formulário.</span>
+                  <span className="mt-2 block text-[14px] text-muted">Três encontros ao vivo, com o projeto do início ao fim.</span>
                 </div>
               </Revela>
             ))}
@@ -595,7 +594,7 @@ export function PaginaImersao() {
               <Revela d={140}>
                 <div className="im-spot im-card relative overflow-hidden rounded-[28px] border border-black/[.08] bg-white p-8 sm:p-10">
                   <Feixe />
-                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma que você escolher</span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma de 28 a 30 de janeiro</span>
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className="text-[22px] font-semibold tracking-[-0.03em] text-graphite">R$</span>
                     <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Desce de={25000} para={8000} /></span>
@@ -643,7 +642,7 @@ export function PaginaImersao() {
             <div aria-hidden className="im-anel" />
             <div aria-hidden className="im-anel im-anel-2" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(126,226,184,.14),transparent)]" />
-            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">Turma 1: 7 a 9 · Turma 2: 28 a 30 de janeiro · Zoom</span>
+            <span className="relative font-mono text-[11px] uppercase tracking-[.2em] text-[#7ee2b8]">28, 29 e 30 de janeiro · Zoom</span>
             <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px]">Comece o ano preparado para essa nova era.</h2>
             <p className="relative mx-auto mt-6 max-w-[42ch] text-[16px] leading-[1.6] text-white/70">Registre seu interesse e o Leandro fala com você pelo WhatsApp com os detalhes da turma.</p>
             <Botao onClick={() => abrir("final")} className="relative mt-10" />

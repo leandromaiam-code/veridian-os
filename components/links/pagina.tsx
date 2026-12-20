@@ -104,7 +104,7 @@ const CURTO: Record<string, string> = {
   imersao: "Imersão IA · Projeto Real",
 };
 
-const LISTA: Servico[] = [{ ...IMERSAO, href: "/pt/imersao", chamada: "2 turmas em janeiro · ao vivo" }, ...SERVICOS];
+const LISTA: Servico[] = [{ ...IMERSAO, href: "/pt/imersao", chamada: "28 a 30 de janeiro · ao vivo" }, ...SERVICOS];
 
 /* Ponteiro (mouse ou dedo): luz que segue, anel que abraça o botão em foco,
  * botões que reagem à proximidade (ímã + inclinação 3D), os outros recuam,
