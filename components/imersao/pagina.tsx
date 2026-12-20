@@ -16,7 +16,7 @@ const PAGINA = "/pt/imersao";
 const INICIO = Date.parse("2027-01-28T00:00:00-03:00");
 
 const FAIXA = [
-  { v: "3", t: "Dias ao vivo: 28, 29 e 30/01" },
+  { v: "3", t: "Dias ao vivo: 28, 29 e 30 de janeiro" },
   { v: "1", t: "Projeto real, do início ao fim" },
   { v: "14", t: "Produtos com IA entregues" },
   { v: "47", t: "Automações em produção" },
@@ -369,7 +369,7 @@ export function PaginaImersao() {
           <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-32 text-center md:pt-40">
             <Revela>
               <span className="inline-flex items-center gap-2.5 rounded-full border border-black/[.08] bg-white/80 px-4 py-1.5 text-[13px] font-medium text-text">
-                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 28 a 30 de janeiro
+                <span className="im-dot h-1.5 w-1.5 rounded-full bg-green-2" />Imersão ao vivo · 28, 29 e 30 de janeiro
               </span>
             </Revela>
             <Revela d={60}>
@@ -594,7 +594,7 @@ export function PaginaImersao() {
               <Revela d={140}>
                 <div className="im-spot im-card relative overflow-hidden rounded-[28px] border border-black/[.08] bg-white p-8 sm:p-10">
                   <Feixe />
-                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma de 28 a 30 de janeiro</span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[.18em] text-green-2">Vaga na turma de 28, 29 e 30 de janeiro</span>
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className="text-[22px] font-semibold tracking-[-0.03em] text-graphite">R$</span>
                     <span className="text-[68px] font-semibold leading-none tracking-[-0.06em] text-graphite"><Desce de={25000} para={8000} /></span>
