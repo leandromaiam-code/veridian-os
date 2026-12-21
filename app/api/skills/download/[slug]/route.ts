@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { conferir } from "@/lib/skills/download";
 import { CONTENT_PLANNER_AGENT_ZIP_B64 } from "@/lib/skills/content-planner-agent-zip";
+import { EFFECTS_ZIP_B64 } from "@/lib/skills/effects-zip";
 import { MVP_PLAN_AGENT_ZIP_B64 } from "@/lib/skills/mvp-plan-agent-zip";
 
 /* GET /api/skills/download/<slug>?e=&k= — entrega o .zip da skill para o link
@@ -10,6 +11,7 @@ const ARQUIVOS: Record<string, { b64: string; nome: string }> = {
   "content-planner-agent": { b64: CONTENT_PLANNER_AGENT_ZIP_B64, nome: "content-planner-agent.zip" },
   // Links assinados antes da troca de nome continuam baixando a skill.
   "planejamento-de-conteudo": { b64: CONTENT_PLANNER_AGENT_ZIP_B64, nome: "content-planner-agent.zip" },
+  "effects": { b64: EFFECTS_ZIP_B64, nome: "effects.zip" },
   "mvp-plan-agent": { b64: MVP_PLAN_AGENT_ZIP_B64, nome: "mvp-plan-agent.zip" },
 };
 

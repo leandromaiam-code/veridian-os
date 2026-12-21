@@ -39,6 +39,19 @@ const SKILLS: Record<string, { nome: string; liberar: (email: string) => Liberac
       };
     },
   },
+  "effects": {
+    nome: "effects, skill de edição de vídeo para o Claude Code",
+    liberar: (email) => {
+      const url = linkDeDownload("effects", email);
+      return {
+        download: url,
+        comandos: {
+          mac: `curl -fsSL "${url}" -o /tmp/effects.zip && mkdir -p ~/.claude/skills && unzip -o /tmp/effects.zip -d ~/.claude/skills`,
+          windows: `iwr "${url}" -OutFile "$env:TEMP\\effects.zip"; Expand-Archive "$env:TEMP\\effects.zip" "$HOME\\.claude\\skills" -Force`,
+        },
+      };
+    },
+  },
   "superagent": {
     nome: "guia de implantação do SuperAgent",
     liberar: () => ({}),
@@ -116,7 +129,7 @@ export async function POST(request: Request) {
   const referrer = limpa(body.referrer, 300);
   const canal = canalDe(limpa(utm.utm_source, 120), referrer);
   // Tag no padrão "Tipo · Tema" (Vortex): identifica a ação que trouxe o lead.
-  const NOMES: Record<string, string> = { superagent: "SuperAgent", "self-learning-agent": "Self-learning agent", "guia-stack-startup": "Guia stack de startup", "mvp-plan-agent": "MVP plan agent", "planejamento-de-conteudo": "Planejamento de conteúdo", "especificacao-de-produto": "Especificação de produto", "content-planner-agent": "Content planner agent", "matriz-erp": "Matriz de ERPs" };
+  const NOMES: Record<string, string> = { superagent: "SuperAgent", "self-learning-agent": "Self-learning agent", "guia-stack-startup": "Guia stack de startup", "mvp-plan-agent": "MVP plan agent", "planejamento-de-conteudo": "Planejamento de conteúdo", "especificacao-de-produto": "Especificação de produto", "content-planner-agent": "Content planner agent", "matriz-erp": "Matriz de ERPs", effects: "Efeitos de vídeo" };
   // materiais que não são skill entram como Site (ex.: a matriz do carrossel "ERP is dead?")
   const tipo = slug === "matriz-erp" ? "Site" : "Skill";
   const tag = `${tipo} · ${NOMES[slug] ?? slug.replace(/-/g, " ")}`;
